@@ -10,7 +10,6 @@ declare global {
 			nonce: string;
 		};
 		boostify_blocks_global_variables?: Record<string, any>;
-		boostify_blocks_urls?: Record<string, string>;
 	}
 }
 
@@ -103,4 +102,5 @@ export interface UnifiedBlockItem {
 	settingKey?: string;
 	demoKey?: string;
 	demoUrl?: string;
+	documentationUrl?: string;
 }

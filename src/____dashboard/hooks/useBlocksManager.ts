@@ -99,6 +99,7 @@ export function useBlocksManager({
 				settingKey: ext.settingKey,
 				demoKey: extKey,
 				demoUrl: demoBase ? `${demoBase}/${extKey}` : undefined,
+				documentationUrl: ext.documentationUrl,
 			});
 		});
 

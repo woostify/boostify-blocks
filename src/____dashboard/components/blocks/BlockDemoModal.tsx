@@ -338,6 +338,17 @@ const BlockDemoModal: FC<BlockDemoModalProps> = ({
 										</div>
 
 										<div className="bb-demo-footer-actions">
+											{block.documentationUrl && (
+												<a
+													href={block.documentationUrl}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="bb-demo-action-btn"
+												>
+													<span>{__("Documentation", "boostify-blocks")}</span>
+													<ArrowTopRightOnSquareIcon width={15} height={15} />
+												</a>
+											)}
 											{(Boolean(activeLiveHtml) || hasValidRemoteImage) && activePattern?.link && (
 												<a
 													href={activePattern.link}
