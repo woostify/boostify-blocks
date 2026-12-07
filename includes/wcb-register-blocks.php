@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-editor-defaults.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-posts-grid.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-products.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-ajax-for-block-form.php';
 // 
 
@@ -466,6 +467,16 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
             [
                 "render_callback"     => "boostify_blocks_block_icon_render_callback",
                 "ancestor"              => (($boostify_blocks_enable_disable['boostify-blocks/boostify-icon'] ?? "") !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                "view_script_handles" => []
+            ]
+        );
+
+        // NAV MENU BLOCK (dynamic, Interactivity API)
+        register_block_type(
+            BOOSTIFY_BLOCKS_BUILD_PATH . '/block-nav-menu',
+            [
+                "render_callback"     => "boostify_blocks_block_nav_menu_render_callback",
+                "ancestor"            => (($boostify_blocks_enable_disable['boostify-blocks/nav-menu'] ?? "") !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
                 "view_script_handles" => []
             ]
         );

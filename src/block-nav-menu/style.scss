@@ -1,0 +1,408 @@
+// Nav Menu block — front end + editor.
+// Markup: includes/wcb-render-callback-for-block-nav-menu.php (front end) and
+// src/block-nav-menu/MenuPreview.tsx (editor) share the same classes.
+// Per-block values arrive as CSS custom properties set by GlobalCss.tsx /
+// includes/blocks/block-nav-menu/frontend.css.php.
+
+$wcb-nav-desktop-max: 1023.98px; // below media_desktop (1024px)
+$wcb-nav-mobile-max: 767.98px; // below media_tablet (768px)
+
+.wcb-nav-menu__wrap {
+	--wcb-nav-gap: 2rem;
+	--wcb-nav-accent: #1e6fd9;
+	position: relative;
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	button {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+		line-height: 1;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	.wcb-nav-menu__svg {
+		display: block;
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+	}
+
+	// -------------------------------------------------------------- Drawer
+	// Outside the off-canvas breakpoint the drawer is a plain wrapper.
+	.wcb-nav-menu__toggle,
+	.wcb-nav-menu__backdrop,
+	.wcb-nav-menu__panel-header {
+		display: none;
+	}
+
+	// -------------------------------------------------------------- List
+	.wcb-nav-menu__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: var(--wcb-nav-justify, flex-start);
+		gap: 0 var(--wcb-nav-gap);
+	}
+
+	.wcb-nav-menu__item {
+		position: relative;
+	}
+
+	.wcb-nav-menu__row {
+		display: flex;
+		align-items: center;
+		gap: 0.35em;
+	}
+
+	.wcb-nav-menu__link {
+		display: block;
+		flex: 1 1 auto;
+		padding: 0.5em 0;
+		color: var(--wcb-nav-color, inherit);
+		text-decoration: none;
+		transition: color 0.2s ease;
+	}
+
+	.wcb-nav-menu__submenu-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25em;
+		height: 1.25em;
+		color: var(--wcb-nav-color, inherit);
+		font-size: 0.85em;
+
+		.wcb-nav-menu__chevron {
+			transition: transform 0.2s ease;
+		}
+	}
+
+	.wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__row .wcb-nav-menu__chevron {
+		transform: rotate(180deg);
+	}
+
+	// -------------------------------------------------------------- Dropdown
+	.wcb-nav-menu__submenu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 1000;
+		min-width: var(--wcb-nav-sub-width, 220px);
+		padding: 0.5rem 0;
+		border: 1px solid rgba(0, 0, 0, 0.08);
+		border-radius: 8px;
+		background: var(--wcb-nav-sub-bg, #fff);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(6px);
+		transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+
+		// Nested levels fly out to the side.
+		.wcb-nav-menu__submenu {
+			top: calc(-0.5rem - 1px);
+			left: 100%;
+		}
+
+		.wcb-nav-menu__row {
+			padding: 0 1rem 0 1.25rem;
+			transition: background-color 0.2s ease;
+		}
+
+		.wcb-nav-menu__link {
+			padding: 0.6em 0;
+			color: var(--wcb-nav-sub-color, var(--wcb-nav-color, inherit));
+			white-space: nowrap;
+		}
+
+		.wcb-nav-menu__submenu-toggle {
+			color: var(--wcb-nav-sub-color, var(--wcb-nav-color, inherit));
+		}
+
+		.wcb-nav-menu__chevron {
+			transform: rotate(-90deg);
+		}
+
+		.wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__row .wcb-nav-menu__chevron {
+			transform: rotate(-90deg);
+		}
+
+		.wcb-nav-menu__item:hover > .wcb-nav-menu__row,
+		.wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__row {
+			background: var(--wcb-nav-sub-bg-hover, rgba(0, 0, 0, 0.04));
+		}
+	}
+
+	.wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__submenu {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	&.wcb-nav-menu--open-on-hover .wcb-nav-menu__item:hover > .wcb-nav-menu__submenu,
+	&.wcb-nav-menu--open-on-hover .wcb-nav-menu__item:focus-within > .wcb-nav-menu__submenu {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	// -------------------------------------------------------------- Colors
+	.wcb-nav-menu__link:hover,
+	.wcb-nav-menu__link:focus-visible,
+	.wcb-nav-menu__item:hover > .wcb-nav-menu__row > .wcb-nav-menu__link,
+	.wcb-nav-menu__item:hover > .wcb-nav-menu__row > .wcb-nav-menu__submenu-toggle {
+		color: var(--wcb-nav-color-hover, var(--wcb-nav-accent));
+	}
+
+	.wcb-nav-menu__submenu .wcb-nav-menu__item:hover > .wcb-nav-menu__row > .wcb-nav-menu__link,
+	.wcb-nav-menu__submenu .wcb-nav-menu__item:hover > .wcb-nav-menu__row > .wcb-nav-menu__submenu-toggle {
+		color: var(--wcb-nav-sub-color-hover, var(--wcb-nav-color-hover, var(--wcb-nav-accent)));
+	}
+
+	.current-menu-item > .wcb-nav-menu__row > .wcb-nav-menu__link,
+	.current-menu-ancestor > .wcb-nav-menu__row > .wcb-nav-menu__link,
+	.current-menu-ancestor > .wcb-nav-menu__row > .wcb-nav-menu__submenu-toggle {
+		color: var(--wcb-nav-color-active, var(--wcb-nav-accent));
+	}
+
+	.wcb-menu-highlight > .wcb-nav-menu__row > .wcb-nav-menu__link {
+		color: var(--wcb-nav-color-highlight, #c62828);
+	}
+
+	// Submenu icon hidden: keep the button for keyboard users, show it on focus.
+	&.wcb-nav-menu--no-submenu-icon .wcb-nav-menu__submenu-toggle:not(:focus-visible) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+
+	// -------------------------------------------------------------- Vertical
+	.wcb-nav-menu__title {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		padding: 0.6em 0;
+		font-weight: 600;
+		font-size: 1.1em;
+	}
+
+	&.wcb-nav-menu--vertical {
+		.wcb-nav-menu__list {
+			flex-direction: column;
+			flex-wrap: nowrap;
+			align-items: stretch;
+			gap: var(--wcb-nav-gap-vertical, 0);
+		}
+
+		.wcb-nav-menu__list > .wcb-nav-menu__item > .wcb-nav-menu__row {
+			justify-content: space-between;
+		}
+
+		.wcb-nav-menu__list > .wcb-nav-menu__item > .wcb-nav-menu__row .wcb-nav-menu__chevron {
+			transform: rotate(-90deg);
+		}
+
+		.wcb-nav-menu__list > .wcb-nav-menu__item > .wcb-nav-menu__submenu {
+			top: 0;
+			left: 100%;
+		}
+	}
+}
+
+// ------------------------------------------------------------------ Drawer
+@mixin wcb-nav-menu-offcanvas {
+	.wcb-nav-menu__toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--wcb-nav-toggle-color, var(--wcb-nav-color, inherit));
+		font-size: var(--wcb-nav-toggle-size, 24px);
+	}
+
+	.wcb-nav-menu__drawer {
+		position: fixed;
+		inset: 0;
+		z-index: 99999;
+		visibility: hidden;
+		pointer-events: none;
+		transition: visibility 0.3s;
+	}
+
+	.wcb-nav-menu__backdrop {
+		display: block;
+		position: absolute;
+		inset: 0;
+		background: var(--wcb-nav-overlay, rgba(0, 0, 0, 0.45));
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+
+	.wcb-nav-menu__panel {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: var(--wcb-nav-drawer-width, 320px);
+		max-width: 85vw;
+		padding: 1.25rem 1.5rem 2rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--wcb-nav-drawer-bg, #fff);
+		color: var(--wcb-nav-drawer-color, inherit);
+		box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+		transform: translateX(-100%);
+		transition: transform 0.3s ease;
+	}
+
+	&.is-menu-open,
+	.is-menu-open {
+		.wcb-nav-menu__drawer {
+			visibility: visible;
+			pointer-events: auto;
+		}
+
+		.wcb-nav-menu__backdrop {
+			opacity: 1;
+		}
+
+		.wcb-nav-menu__panel {
+			transform: none;
+		}
+	}
+
+	.wcb-nav-menu__panel-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 0.75rem;
+		font-weight: 600;
+		font-size: 1.1em;
+	}
+
+	.wcb-nav-menu__close {
+		display: inline-flex;
+		font-size: 22px;
+	}
+
+	.wcb-nav-menu__list {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 0;
+	}
+
+	.wcb-nav-menu__row {
+		justify-content: space-between;
+		padding: 0;
+		background: none;
+	}
+
+	.wcb-nav-menu__link {
+		padding: 0.65em 0;
+		color: var(--wcb-nav-drawer-color, var(--wcb-nav-color, inherit));
+		white-space: normal;
+	}
+
+	// Accordion submenus.
+	.wcb-nav-menu__submenu,
+	.wcb-nav-menu__submenu .wcb-nav-menu__submenu,
+	&.wcb-nav-menu--vertical .wcb-nav-menu__list > .wcb-nav-menu__item > .wcb-nav-menu__submenu {
+		display: none;
+		position: static;
+		min-width: 0;
+		padding: 0 0 0 1rem;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition: none;
+	}
+
+	.wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__submenu {
+		display: block;
+	}
+
+	.wcb-nav-menu__submenu .wcb-nav-menu__item:hover > .wcb-nav-menu__row,
+	.wcb-nav-menu__submenu .wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__row {
+		background: none;
+	}
+
+	.wcb-nav-menu__submenu .wcb-nav-menu__link {
+		padding: 0.55em 0;
+		opacity: 0.85;
+	}
+
+	// Same chevron as desktop: points down, flips up when the accordion opens.
+	// The button stays visible here even with the submenu icon turned off,
+	// since it is the only way to open an accordion.
+	.wcb-nav-menu__submenu-toggle,
+	&.wcb-nav-menu--no-submenu-icon .wcb-nav-menu__submenu-toggle:not(:focus-visible) {
+		position: relative;
+		width: 2em;
+		height: 2em;
+		overflow: visible;
+		clip: auto;
+		font-size: 1em;
+	}
+
+	// Override the sideways chevrons of dropdown / vertical layouts at every level.
+	.wcb-nav-menu__item .wcb-nav-menu__row > .wcb-nav-menu__submenu-toggle .wcb-nav-menu__chevron {
+		transform: none;
+	}
+
+	.wcb-nav-menu__item.is-submenu-open > .wcb-nav-menu__row > .wcb-nav-menu__submenu-toggle .wcb-nav-menu__chevron {
+		transform: rotate(180deg);
+	}
+}
+
+.wcb-nav-menu__wrap.wcb-nav-menu--overlay-always {
+	@include wcb-nav-menu-offcanvas;
+}
+
+@media (max-width: $wcb-nav-desktop-max) {
+
+	.wcb-nav-menu__wrap.wcb-nav-menu--overlay-tablet {
+		@include wcb-nav-menu-offcanvas;
+	}
+}
+
+@media (max-width: $wcb-nav-mobile-max) {
+
+	.wcb-nav-menu__wrap.wcb-nav-menu--overlay-mobile {
+		@include wcb-nav-menu-offcanvas;
+	}
+}
+
+// Lock page scroll while a drawer is open.
+html.wcb-nav-menu-is-open,
+html.wcb-nav-menu-is-open body {
+	overflow: hidden;
+}
