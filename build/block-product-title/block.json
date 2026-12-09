@@ -1,0 +1,122 @@
+{
+  "apiVersion": 2,
+  "name": "boostify-blocks/product-title",
+  "title": "Product Title",
+  "category": "boostify-blocks",
+  "icon": "tag",
+  "description": "Display the name of the current WooCommerce product.",
+  "keywords": [
+    "woocommerce",
+    "product",
+    "heading"
+  ],
+  "textdomain": "boostify-blocks",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "attributes": {
+    "tagName": {
+      "type": "string",
+      "enum": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "div",
+        "p",
+        "span"
+      ],
+      "default": "h1"
+    },
+    "textAlign": {
+      "type": "string",
+      "enum": [
+        "",
+        "left",
+        "center",
+        "right",
+        "justify"
+      ],
+      "default": ""
+    },
+    "tabletAlign": {
+      "type": "string",
+      "enum": [
+        "",
+        "left",
+        "center",
+        "right",
+        "justify"
+      ],
+      "default": ""
+    },
+    "mobileAlign": {
+      "type": "string",
+      "enum": [
+        "",
+        "left",
+        "center",
+        "right",
+        "justify"
+      ],
+      "default": ""
+    },
+    "uniqueId": {
+      "type": "string"
+    },
+    "styles_heading": {
+      "type": "object"
+    },
+    "styles_background": {
+      "type": "object"
+    },
+    "styles_dimensions": {
+      "type": "object"
+    },
+    "style": {
+      "type": "object"
+    },
+    "textColor": {
+      "type": "string"
+    },
+    "backgroundColor": {
+      "type": "string"
+    },
+    "gradient": {
+      "type": "string"
+    },
+    "fontSize": {
+      "type": "string"
+    },
+    "fontFamily": {
+      "type": "string"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}
