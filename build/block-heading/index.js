@@ -6685,6 +6685,7 @@ const WCB_HEADING_PANEL_HEADING_DEMO = {
 const WcbHeadingPanelHeading = ({
   panelHeading = WCB_HEADING_PANEL_HEADING_DEMO,
   setAttr__panelHeading,
+  showMarginBottom = true,
   initialOpen,
   onToggle,
   opened
@@ -6731,7 +6732,7 @@ const WcbHeadingPanelHeading = ({
         textShadow
       });
     }
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_components_controls_MySpacingSizesControl_MySpacingSizesControl__WEBPACK_IMPORTED_MODULE_9__["default"], {
+  }), showMarginBottom && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_components_controls_MySpacingSizesControl_MySpacingSizesControl__WEBPACK_IMPORTED_MODULE_9__["default"], {
     onChange: value => {
       setAttr__panelHeading({
         ...panelHeading,
