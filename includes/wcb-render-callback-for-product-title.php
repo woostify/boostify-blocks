@@ -9,19 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 /** Return the title markup and preserve WordPress block styling. */
 function boostify_blocks_render_product_title( $attributes, $content, $block ) {
-	$product_id = absint( $block->context['postId'] ?? 0 );
-
-	// A product loop supplies its own ID. Store Builder previews use the main product query.
-	if ( ! $product_id || 'product' !== get_post_type( $product_id ) ) {
-		$product_id = is_singular( 'product' ) ? get_queried_object_id() : 0;
-	}
-
-	if ( ! $product_id || post_password_required( $product_id ) ) {
-		return '';
-	}
-
-	$product_post = get_post( $product_id );
-	if ( ! $product_post || ( 'publish' !== $product_post->post_status && ! current_user_can( 'read_post', $product_id ) ) ) {
+	$product_post = boostify_blocks_get_context_product_post( $block );
+	if ( ! $product_post ) {
 		return '';
 	}
 

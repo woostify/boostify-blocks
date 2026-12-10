@@ -1,0 +1,23 @@
+{
+	"apiVersion": 2,
+	"name": "boostify-blocks/product-price",
+	"title": "Product Price",
+	"category": "boostify-blocks",
+	"icon": "money-alt",
+	"description": "Display the price of the current WooCommerce product.",
+	"keywords": ["woocommerce", "product", "price"],
+	"textdomain": "boostify-blocks",
+	"usesContext": ["postId", "postType"],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"alignment": { "type": "object" },
+		"styles_price": { "type": "object" },
+		"styles_original_price": { "type": "object" },
+		"saleGap": { "type": "object" },
+		"styles_dimensions": { "type": "object" }
+	},
+	"supports": { "html": false, "anchor": true },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

@@ -58,8 +58,3 @@ export interface ProductTitleAttributes {
 	fontSize?: string;
 	fontFamily?: string;
 }
-
-export interface ProductContext {
-	postId?: number;
-	postType?: string;
-}

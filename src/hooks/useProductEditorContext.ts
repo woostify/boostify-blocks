@@ -1,9 +1,13 @@
 import { store as coreDataStore } from "@wordpress/core-data";
 import { useSelect } from "@wordpress/data";
 import { decodeEntities } from "@wordpress/html-entities";
-import type { ProductContext } from "./types";
+export interface ProductContext {
+	postId?: number;
+	postType?: string;
+}
 
-interface ProductTitlePreview {
+interface ProductEditorContext {
+	productId?: number;
 	title?: string;
 	loading?: boolean;
 }
@@ -46,12 +50,12 @@ interface ProductDataStore {
 	): boolean;
 }
 
-export default function useProductTitle({
+export default function useProductEditorContext({
 	postId,
 	postType,
-}: ProductContext): ProductTitlePreview {
+}: ProductContext): ProductEditorContext {
 	return useSelect(
-		(select): ProductTitlePreview => {
+		(select): ProductEditorContext => {
 			const editor = select("core/editor") as PostEditor | undefined;
 			const editorId = editor?.getCurrentPostId();
 			const editorType = editor?.getCurrentPostType();
@@ -60,7 +64,10 @@ export default function useProductTitle({
 			).wstEditorSettings;
 
 			if (editorType === "product" && (!postId || editorId === postId)) {
-				return { title: editor?.getEditedPostAttribute("title") };
+				return {
+					productId: editorId,
+					title: editor?.getEditedPostAttribute("title"),
+				};
 			}
 
 			let productId = postType === "product" ? postId : undefined;
@@ -88,7 +95,10 @@ export default function useProductTitle({
 				...args,
 			);
 			if (record && (!isTemplatePreview || record.status === "publish")) {
-				return { title: decodeEntities(record.title?.rendered || "") };
+				return {
+					productId,
+					title: decodeEntities(record.title?.rendered || ""),
+				};
 			}
 			if (!core.hasFinishedResolution("getEntityRecord", args)) {
 				return { loading: true };
@@ -108,6 +118,7 @@ export default function useProductTitle({
 				...fallbackArgs,
 			);
 			return {
+				productId: fallback?.status === "publish" ? fallbackId : undefined,
 				title:
 					fallback?.status === "publish"
 						? decodeEntities(fallback.title?.rendered || "")
