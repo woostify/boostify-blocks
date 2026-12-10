@@ -1,0 +1,111 @@
+/*!**********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/components/controls/MySpacingSizesControl/styles.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************/
+.MySpacingSizesControl .components-base-control__field {
+  margin-bottom: 0;
+}
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/block-product-images/editor.scss ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+.wp-block-boostify-blocks-product-images .components-placeholder {
+  min-height: 160px;
+}
+
+.wcb-product-images-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wcb-product-images-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wcb-product-images-preview__main {
+  position: relative;
+  min-width: 0;
+}
+.wcb-product-images-preview__item {
+  position: relative;
+  margin: 0;
+}
+.wcb-product-images-preview__item img {
+  border-radius: var(--wcb-pi-radius, 0);
+}
+.wcb-product-images-preview__thumbs {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+}
+.wcb-product-images-preview__thumb {
+  position: relative;
+  flex: 0 0 var(--wcb-pi-thumb-width, 80px);
+  width: var(--wcb-pi-thumb-width, 80px);
+}
+.wcb-product-images-preview__thumb img {
+  border: 1px solid transparent;
+  border-radius: var(--wcb-pi-thumb-radius, 0);
+}
+.wcb-product-images-preview__thumb.is-selected img {
+  border-color: var(--wcb-pi-thumb-active-color, #555);
+}
+.wcb-product-images-preview__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.wcb-product-images-preview__thumb .wcb-product-images-preview__play {
+  width: 24px;
+  height: 24px;
+}
+.wcb-product-images-preview__badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 4px 10px;
+  background: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wcb-product-images-preview__badge.is-out-of-stock {
+  top: auto;
+  bottom: 15px;
+}
+.wcb-product-images-preview__note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.wcb-product-images-preview--vertical.has-thumbnails {
+  flex-direction: row-reverse;
+  align-items: flex-start;
+}
+.wcb-product-images-preview--vertical.has-thumbnails .wcb-product-images-preview__main {
+  flex: 1 1 auto;
+}
+.wcb-product-images-preview--vertical.has-thumbnails .wcb-product-images-preview__thumbs {
+  flex: 0 0 var(--wcb-pi-thumb-width, 80px);
+  flex-direction: column;
+}
+.wcb-product-images-preview--column .wcb-product-images-preview__main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.wcb-product-images-preview--grid .wcb-product-images-preview__main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+/*# sourceMappingURL=index.css.map*/

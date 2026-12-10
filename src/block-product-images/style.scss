@@ -1,0 +1,37 @@
+// Product Images block: the gallery markup and base styles come from the
+// Woostify theme (.product-gallery, style.css). These rules only fit the
+// gallery to the block and apply the block's style settings.
+.wcb-product-images__wrap {
+	// Theme sizes .product-gallery as the left half of the product page; inside
+	// a block the column decides the width.
+	.product-gallery {
+		float: none;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.product-images .image-item img {
+		border-radius: var(--wcb-pi-radius, 0);
+	}
+
+	.product-thumbnail-images {
+		.thumbnail-item {
+			max-width: var(--wcb-pi-thumb-width, 80px);
+		}
+
+		img {
+			border-radius: var(--wcb-pi-thumb-radius, 0);
+		}
+
+		.thumbnail-item.is-selected.is-nav-selected img {
+			border-color: var(--wcb-pi-thumb-active-color, #555);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.product-gallery.vertical-style.has-product-thumbnails .product-thumbnail-images {
+			width: var(--wcb-pi-thumb-width, 80px);
+			min-width: var(--wcb-pi-thumb-width, 80px);
+		}
+	}
+}
