@@ -1,0 +1,21 @@
+@each $alignment in left, center, right, justify {
+	.wp-block-boostify-blocks-product-title.wcb-product-title-align-#{$alignment} {
+		text-align: $alignment;
+	}
+}
+
+@media (max-width: 1024px) {
+	@each $alignment in left, center, right, justify {
+		.wp-block-boostify-blocks-product-title.wcb-product-title-tablet-#{$alignment} {
+			text-align: $alignment;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	@each $alignment in left, center, right, justify {
+		.wp-block-boostify-blocks-product-title.wcb-product-title-mobile-#{$alignment} {
+			text-align: $alignment;
+		}
+	}
+}
