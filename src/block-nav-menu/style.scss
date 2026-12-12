@@ -110,7 +110,7 @@ $wcb-nav-mobile-max: 767.98px; // below media_tablet (768px)
 		left: 0;
 		z-index: 1000;
 		min-width: var(--wcb-nav-sub-width, 220px);
-		padding: 0.5rem 0;
+		padding: 0;
 		border: 1px solid rgba(0, 0, 0, 0.08);
 		border-radius: 8px;
 		background: var(--wcb-nav-sub-bg, #fff);
@@ -122,8 +122,22 @@ $wcb-nav-mobile-max: 767.98px; // below media_tablet (768px)
 
 		// Nested levels fly out to the side.
 		.wcb-nav-menu__submenu {
-			top: calc(-0.5rem - 1px);
+			top: -1px;
 			left: 100%;
+		}
+
+		// Hover background fills edge to edge: first / last rows follow the
+		// submenu's rounded corners so it never pokes out of them.
+		> .wcb-nav-menu__item:first-child,
+		> .wcb-nav-menu__item:first-child > .wcb-nav-menu__row {
+			border-top-left-radius: inherit;
+			border-top-right-radius: inherit;
+		}
+
+		> .wcb-nav-menu__item:last-child,
+		> .wcb-nav-menu__item:last-child > .wcb-nav-menu__row {
+			border-bottom-left-radius: inherit;
+			border-bottom-right-radius: inherit;
 		}
 
 		.wcb-nav-menu__row {
