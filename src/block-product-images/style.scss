@@ -10,8 +10,27 @@
 		max-width: 100%;
 	}
 
+	// The theme leaves the image at its natural (woocommerce_single) size; in a
+	// column wider than that it sat left while the arrows stuck to the slide
+	// edges. Fill the slide like the editor preview does.
 	.product-images .image-item img {
+		display: block;
+		width: 100%;
+		height: auto;
 		border-radius: var(--wcb-pi-radius, 0);
+	}
+
+	// On hover the theme's EasyZoom lays .easyzoom-flyout (white, square)
+	// over the image; round it too so the corners don't vanish while zooming.
+	.product-images .image-item .easyzoom-flyout {
+		border-radius: var(--wcb-pi-radius, 0);
+	}
+
+	// The zoom image must keep its own (larger) size.
+	.product-images .image-item .easyzoom-flyout img {
+		width: auto;
+		max-width: none;
+		border-radius: 0;
 	}
 
 	.product-thumbnail-images {
@@ -19,7 +38,12 @@
 			max-width: var(--wcb-pi-thumb-width, 80px);
 		}
 
+		// Thumbnails are the small woocommerce_gallery_thumbnail size (about
+		// 100px); without this they never grow past it, whatever the width.
 		img {
+			display: block;
+			width: 100%;
+			height: auto;
 			border-radius: var(--wcb-pi-thumb-radius, 0);
 		}
 
