@@ -4,7 +4,7 @@
 	}
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
 	@each $alignment in left, center, right, justify {
 		.wp-block-boostify-blocks-product-title.wcb-product-title-tablet-#{$alignment} {
 			text-align: $alignment;

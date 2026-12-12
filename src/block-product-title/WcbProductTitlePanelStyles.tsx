@@ -2,9 +2,9 @@ import WcbHeadingPanelHeading from "../block-heading/WcbHeadingPanelHeading";
 import WcbHeadingPanelBackground from "../block-heading/WcbHeadingPanelBackground";
 import WcbHeadingPanelDimension from "../block-heading/WcbHeadingPanelDimension";
 import { getLegacyStyle, getPanelValues } from "./styles";
-import type { LegacyBlockStyle } from "./types";
+import type { LegacyBlockStyle } from "./attributes";
 import type { BlockEditProps } from "@wordpress/blocks";
-import type { ProductTitleAttributes } from "./types";
+import type { ProductTitleAttributes } from "./attributes";
 
 type Props = Pick<
 	BlockEditProps<ProductTitleAttributes>,

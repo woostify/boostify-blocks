@@ -3,10 +3,10 @@ import { __ } from "@wordpress/i18n";
 import MyHeadingTagControl from "../components/controls/MyHeadingTagControl/MyHeadingTagControl";
 import MyTextAlignControl from "../components/controls/MyTextAlignControl/MyTextAlignControl";
 import useGetDeviceType from "../hooks/useGetDeviceType";
-import type { TitleTag } from "./types";
+import type { TitleTag } from "./attributes";
 import metadata from "./block.json";
 import type { BlockEditProps } from "@wordpress/blocks";
-import type { ProductTitleAttributes } from "./types";
+import type { ProductTitleAttributes } from "./attributes";
 
 type Props = Pick<
 	BlockEditProps<ProductTitleAttributes>,
@@ -19,7 +19,7 @@ const alignmentFields = {
 	Mobile: "mobileAlign",
 } as const;
 
-export default function WcbProductTitlePanelContent({
+export default function WcbProductTitlePanelGeneral({
 	attributes,
 	setAttributes,
 }: Props) {

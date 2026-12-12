@@ -1,13 +1,16 @@
 import { registerBlockType } from "@wordpress/blocks";
 import { tag } from "@wordpress/icons";
 import Edit from "./Edit";
+import save from "./Save";
+import attributes from "./attributes";
 import metadata from "./block.json";
 import "./style.scss";
 
-// WordPress provides the metadata and preserves server-side support for saved styles.
+// Keep WordPress style supports on the server for older Product Title blocks.
 registerBlockType(metadata.name, {
 	icon: tag,
 	supports: { html: false, anchor: true },
 	edit: Edit,
-	save: () => null,
+	save,
+	attributes,
 });

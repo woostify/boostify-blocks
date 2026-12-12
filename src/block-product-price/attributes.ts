@@ -1,3 +1,4 @@
+import metadata from "./block.json";
 import type { HasResponsive } from "../components/controls/MyBackgroundControl/types";
 import type { MyTypographyControlData } from "../components/controls/MyTypographyControl/types";
 import type { TextColorControlData } from "../components/controls/MyTextColorControl/MyTextColorControl";
@@ -19,3 +20,6 @@ export interface ProductPriceAttributes {
 	saleGap?: HasResponsive<string>;
 	styles_dimensions?: WCB_HEADING_PANEL_DIMENSION;
 }
+
+// WordPress also reads this schema when registering the block in PHP.
+export default metadata.attributes;

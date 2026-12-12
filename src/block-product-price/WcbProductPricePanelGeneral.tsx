@@ -3,14 +3,14 @@ import type { BlockEditProps } from "@wordpress/blocks";
 import { __ } from "@wordpress/i18n";
 import MyTextAlignControl from "../components/controls/MyTextAlignControl/MyTextAlignControl";
 import useGetDeviceType from "../hooks/useGetDeviceType";
-import type { ProductPriceAttributes } from "./types";
+import type { ProductPriceAttributes } from "./attributes";
 
 type Props = Pick<
 	BlockEditProps<ProductPriceAttributes>,
 	"attributes" | "setAttributes"
 >;
 
-export default function WcbProductPricePanelContent({
+export default function WcbProductPricePanelGeneral({
 	attributes,
 	setAttributes,
 }: Props) {
