@@ -23,7 +23,7 @@ export default function GlobalCss({ uniqueId, attributes }: Props) {
 		styles_dimensions: sizes,
 	} = attributes;
 	// Override the theme's editor heading rules without affecting unstyled titles.
-	const selector = `.wp-block-boostify-blocks-product-title.product_title.${uniqueId}`;
+	const selector = `.block-editor-block-list__block.wp-block-boostify-blocks-product-title.product_title.${uniqueId}`;
 	const text = `${selector} > .wcb-product-title__text`;
 	const typography = heading?.typography;
 	const color = heading?.textColor;
@@ -42,10 +42,14 @@ export default function GlobalCss({ uniqueId, attributes }: Props) {
 		for (const device of devices) {
 			const value = values?.[device];
 			if (value != null && value !== "") {
-				rules[device][property] =
+				const cssValue =
 					property !== "lineHeight" && Number.isFinite(Number(value))
 						? `${value}px`
 						: value;
+				// Respect the block's margins when Gutenberg adds canvas layout margins.
+				rules[device][property] = property.startsWith("margin-")
+					? `${cssValue} !important`
+					: cssValue;
 			}
 		}
 	}

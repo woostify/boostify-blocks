@@ -74,6 +74,7 @@ export default function WcbProductTitlePanelStyles({
 				setAttr__={updateBackground}
 			/>
 			<WcbHeadingPanelDimension
+				inheritSides
 				panelData={panels.dimensions}
 				setAttr__={updateDimensions}
 			/>

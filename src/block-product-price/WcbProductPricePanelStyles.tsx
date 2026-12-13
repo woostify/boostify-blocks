@@ -78,6 +78,7 @@ export default function WcbProductPricePanelStyles({
 				);
 			})}
 			<WcbHeadingPanelDimension
+				inheritSides
 				panelData={attributes.styles_dimensions ?? defaultDimensions}
 				setAttr__={(styles_dimensions) => setAttributes({ styles_dimensions })}
 				initialOpen={false}

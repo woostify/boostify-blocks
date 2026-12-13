@@ -21,6 +21,9 @@ class WCB_Assets_Generator {
 	 */
 	const PAGE_ASSETS_META_KEY = '_wcb_page_assets';
 
+	/** Version of the generated CSS format. */
+	const CSS_GENERATION_VERSION = 2;
+
 	/**
 	 * Default cooldown time (in seconds) before re-attempting failed asset regeneration on front-end.
 	 *
@@ -160,6 +163,7 @@ class WCB_Assets_Generator {
 		$meta = array(
 			'wcb_version'       => BOOSTIFY_BLOCKS_VERSION,
 			'asset_version'     => WCB_Post_Assets::get_global_asset_version(),
+			'css_generation'    => self::CSS_GENERATION_VERSION,
 			'updated_at'        => time(),
 			'generation_failed' => (bool) $generation_failed,
 			'last_attempt'      => time(),
@@ -199,7 +203,7 @@ class WCB_Assets_Generator {
 		}
 
 		// If version changed, always allow retry.
-		if ( empty( $meta['wcb_version'] ) || BOOSTIFY_BLOCKS_VERSION !== $meta['wcb_version'] ) {
+		if ( empty( $meta['wcb_version'] ) || BOOSTIFY_BLOCKS_VERSION !== $meta['wcb_version'] || self::CSS_GENERATION_VERSION !== (int) ( $meta['css_generation'] ?? 0 ) ) {
 			return true;
 		}
 
@@ -238,7 +242,7 @@ class WCB_Assets_Generator {
 		}
 
 		// Plugin version changed — regenerate.
-		if ( BOOSTIFY_BLOCKS_VERSION !== $meta['wcb_version'] ) {
+		if ( BOOSTIFY_BLOCKS_VERSION !== $meta['wcb_version'] || self::CSS_GENERATION_VERSION !== (int) ( $meta['css_generation'] ?? 0 ) ) {
 			return true;
 		}
 

@@ -5,14 +5,20 @@
  * @package Boostify_Blocks
  */
 
-defined( 'ABSPATH' ) || exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! is_string( $unique_id ) || ! preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {
 	return array();
 }
 
-$css = array();
-WCB_Block_Helper::init_css_accumulator( $css );
+$css = array(
+	'desktop' => array(),
+	'tablet'  => array(),
+	'mobile'  => array(),
+);
+
 $selector = '.wp-block-boostify-blocks-product-price.' . $unique_id;
 $price = $selector . ' .wcb-product-price__amount';
 foreach ( array( 'styles_price' => ' .woocommerce-Price-amount:not(del *)', 'styles_original_price' => ' del .woocommerce-Price-amount' ) as $key => $suffix ) {
@@ -29,11 +35,16 @@ $alignment = array_intersect_key( (array) ( $attr['alignment'] ?? array() ), arr
 $alignment = array_filter( $alignment, static function ( $value ) {
 	return in_array( $value, array( 'left', 'center', 'right' ), true );
 } );
-WCB_Block_Helper::add_responsive_css( $css, $selector, 'text-align', $alignment );
+if ( $alignment ) {
+	WCB_Block_Helper::add_responsive_css( $css, $selector, 'text-align', $alignment );
+}
 
 $dimensions = $attr['styles_dimensions']['dimension'] ?? array();
 WCB_Block_Helper::add_dimension_css( $css, $selector, 'margin', $dimensions['margin'] ?? array() );
 WCB_Block_Helper::add_dimension_css( $css, $selector, 'padding', $dimensions['padding'] ?? array() );
-WCB_Block_Helper::add_responsive_css( $css, $price . ' del', 'margin-inline-end', $attr['saleGap'] ?? array(), 'px' );
+$sale_gap = $attr['saleGap'] ?? array();
+if ( array() !== $sale_gap ) {
+	WCB_Block_Helper::add_responsive_css( $css, $price . ' del', 'margin-inline-end', $sale_gap, 'px' );
+}
 
 return WCB_Block_Helper::generate_all_css( $css, '' );
