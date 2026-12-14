@@ -1,3 +1,4 @@
+import metadata from "./block.json";
 import type { CSSProperties } from "react";
 import type { WCB_HEADING_PANEL_HEADING } from "../block-heading/WcbHeadingPanelHeading";
 import type { WCB_HEADING_PANEL_BACKGROUND } from "../block-heading/WcbHeadingPanelBackground";
@@ -58,3 +59,6 @@ export interface ProductTitleAttributes {
 	fontSize?: string;
 	fontFamily?: string;
 }
+
+// WordPress also reads this schema when registering the block in PHP.
+export default metadata.attributes;

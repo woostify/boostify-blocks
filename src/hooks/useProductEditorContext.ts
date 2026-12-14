@@ -21,6 +21,7 @@ interface StoreBuilderSettings {
 interface ProductRecord {
 	title?: { rendered?: string };
 	status?: string;
+	content?: { protected?: boolean };
 }
 
 interface PostEditor {
@@ -34,7 +35,7 @@ interface PostEditor {
 		| undefined;
 }
 
-const titleQuery = { _fields: "id,title,status" };
+const titleQuery = { _fields: "id,title,status,content.protected" };
 type ProductQuery = [
 	kind: "postType",
 	name: "product",
@@ -48,6 +49,10 @@ interface ProductDataStore {
 		selector: "getEntityRecord",
 		args: ProductQuery,
 	): boolean;
+}
+
+function isPreviewProduct(record?: ProductRecord | null) {
+	return record?.status === "publish" && !record.content?.protected;
 }
 
 export default function useProductEditorContext({
@@ -94,7 +99,7 @@ export default function useProductEditorContext({
 			const record: ProductRecord | null | undefined = core.getEntityRecord(
 				...args,
 			);
-			if (record && (!isTemplatePreview || record.status === "publish")) {
+			if (record && (!isTemplatePreview || isPreviewProduct(record))) {
 				return {
 					productId,
 					title: decodeEntities(record.title?.rendered || ""),
@@ -117,12 +122,10 @@ export default function useProductEditorContext({
 			const fallback: ProductRecord | null | undefined = core.getEntityRecord(
 				...fallbackArgs,
 			);
+			const canPreview = isPreviewProduct(fallback);
 			return {
-				productId: fallback?.status === "publish" ? fallbackId : undefined,
-				title:
-					fallback?.status === "publish"
-						? decodeEntities(fallback.title?.rendered || "")
-						: "",
+				productId: canPreview ? fallbackId : undefined,
+				title: canPreview ? decodeEntities(fallback?.title?.rendered || "") : "",
 				loading: !core.hasFinishedResolution("getEntityRecord", fallbackArgs),
 			};
 		},

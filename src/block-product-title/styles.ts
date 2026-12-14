@@ -4,7 +4,7 @@ import { WCB_HEADING_PANEL_BACKGROUND_DEMO } from "../block-heading/WcbHeadingPa
 import { WCB_HEADING_PANEL_DIMENSION_DEMO } from "../block-heading/WcbHeadingPanelDimension";
 import { FONT_APPEARANCE_OPTIONS } from "../components/controls/SelectFontAppearance";
 import type { DimensionSettings } from "../components/controls/MyDimensionsControl/types";
-import type { LegacyBlockStyle, ProductTitleAttributes } from "./types";
+import type { LegacyBlockStyle, ProductTitleAttributes } from "./attributes";
 
 const sides = ["top", "right", "bottom", "left"] as const;
 type Side = (typeof sides)[number];

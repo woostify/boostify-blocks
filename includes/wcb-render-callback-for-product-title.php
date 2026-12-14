@@ -24,7 +24,7 @@ function boostify_blocks_render_product_title( $attributes, $content, $block ) {
 		$tag = 'h1';
 	}
 
-	$classes = array( 'product_title', 'entry-title' );
+	$classes = array( 'product_title' );
 	$unique_id = $attributes['uniqueId'] ?? '';
 	if ( is_string( $unique_id ) && preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {
 		$classes[] = $unique_id;

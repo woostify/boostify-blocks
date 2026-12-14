@@ -1,41 +1,17 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import type { BlockEditProps } from "@wordpress/blocks";
-import { Placeholder, Spinner } from "@wordpress/components";
-import { __ } from "@wordpress/i18n";
-import type { ComponentType } from "react";
-// @ts-expect-error The installed WordPress ServerSideRender package ships without types.
-import ServerSideRender from "@wordpress/server-side-render";
 import HOCInspectorControls, {
 	type InspectorControlsTabs,
 } from "../components/HOCInspectorControls";
 import MyCacheProvider from "../components/MyCacheProvider";
 import useProductBlockId from "../hooks/useProductBlockId";
-import useProductEditorContext, {
-	type ProductContext,
-} from "../hooks/useProductEditorContext";
-import WcbProductPricePanelContent from "./WcbProductPricePanelContent";
+import Preview from "./Preview";
+import type { ProductContext } from "../hooks/useProductEditorContext";
+import WcbProductPricePanelGeneral from "./WcbProductPricePanelGeneral";
 import WcbProductPricePanelStyles from "./WcbProductPricePanelStyles";
 import GlobalCss from "./GlobalCss";
 import metadata from "./block.json";
-import type { ProductPriceAttributes } from "./types";
-
-const PricePreview: ComponentType<{
-	block: string;
-	urlQueryArgs: { post_id: number };
-	EmptyResponsePlaceholder: ComponentType;
-}> = ServerSideRender;
-
-function EmptyPrice() {
-	return (
-		<Placeholder
-			label={__("Product Price", "boostify-blocks")}
-			instructions={__(
-				"Select a preview product with a price.",
-				"boostify-blocks",
-			)}
-		/>
-	);
-}
+import type { ProductPriceAttributes } from "./attributes";
 
 export default function Edit({
 	attributes,
@@ -43,9 +19,6 @@ export default function Edit({
 	clientId,
 	context,
 }: BlockEditProps<ProductPriceAttributes>) {
-	const { productId, loading } = useProductEditorContext(
-		context as ProductContext,
-	);
 	const uniqueId = useProductBlockId(
 		metadata.name,
 		clientId,
@@ -67,7 +40,7 @@ export default function Edit({
 		switch (name) {
 			case "General":
 				return (
-					<WcbProductPricePanelContent
+					<WcbProductPricePanelGeneral
 						attributes={attributes}
 						setAttributes={setAttributes}
 					/>
@@ -89,18 +62,7 @@ export default function Edit({
 			<HOCInspectorControls uniqueId={uniqueId} renderTabPanels={renderTab} />
 			<GlobalCss uniqueId={uniqueId} attributes={attributes} />
 			<div {...props}>
-				{loading ? (
-					<Spinner />
-				) : productId ? (
-					<PricePreview
-						key={productId}
-						block={metadata.name}
-						urlQueryArgs={{ post_id: productId }}
-						EmptyResponsePlaceholder={EmptyPrice}
-					/>
-				) : (
-					<EmptyPrice />
-				)}
+				<Preview context={context as ProductContext} />
 			</div>
 		</MyCacheProvider>
 	);

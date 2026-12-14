@@ -12,7 +12,7 @@ import WcbHeadingPanelDimension, {
 } from "../block-heading/WcbHeadingPanelDimension";
 import useGetDeviceType from "../hooks/useGetDeviceType";
 import getValueFromAttrsResponsives from "../utils/getValueFromAttrsResponsives";
-import type { PriceTextStyle, ProductPriceAttributes } from "./types";
+import type { PriceTextStyle, ProductPriceAttributes } from "./attributes";
 
 type Props = Pick<
 	BlockEditProps<ProductPriceAttributes>,
@@ -78,6 +78,7 @@ export default function WcbProductPricePanelStyles({
 				);
 			})}
 			<WcbHeadingPanelDimension
+				inheritSides
 				panelData={attributes.styles_dimensions ?? defaultDimensions}
 				setAttr__={(styles_dimensions) => setAttributes({ styles_dimensions })}
 				initialOpen={false}

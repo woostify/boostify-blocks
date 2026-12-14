@@ -1,20 +1,17 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import type { BlockEditProps } from "@wordpress/blocks";
-import { Spinner } from "@wordpress/components";
-import { __ } from "@wordpress/i18n";
 import HOCInspectorControls, {
 	type InspectorControlsTabs,
 } from "../components/HOCInspectorControls";
 import MyCacheProvider from "../components/MyCacheProvider";
 import useProductBlockId from "../hooks/useProductBlockId";
 import { getLegacyStyle } from "./styles";
-import WcbProductTitlePanelContent from "./WcbProductTitlePanelContent";
+import WcbProductTitlePanelGeneral from "./WcbProductTitlePanelGeneral";
 import WcbProductTitlePanelStyles from "./WcbProductTitlePanelStyles";
 import GlobalCss from "./GlobalCss";
-import useProductEditorContext, {
-	type ProductContext,
-} from "../hooks/useProductEditorContext";
-import type { ProductTitleAttributes, TitleTag } from "./types";
+import Preview from "./Preview";
+import type { ProductContext } from "../hooks/useProductEditorContext";
+import type { ProductTitleAttributes, TitleTag } from "./attributes";
 import metadata from "./block.json";
 
 const { tagName: tagSchema } = metadata.attributes;
@@ -25,8 +22,6 @@ export default function Edit({
 	clientId,
 }: BlockEditProps<ProductTitleAttributes>) {
 	const { tagName, textAlign, tabletAlign, mobileAlign } = attributes;
-	const product = useProductEditorContext(context as ProductContext);
-
 	const uniqueId = useProductBlockId(
 		metadata.name,
 		clientId,
@@ -38,7 +33,6 @@ export default function Edit({
 	const Heading: TitleTag = tagSchema.enum.includes(tagName) ? tagName : "h1";
 	const classes = [
 		"product_title",
-		"entry-title",
 		uniqueId,
 		textAlign && `wcb-product-title-align-${textAlign}`,
 		tabletAlign && `wcb-product-title-tablet-${tabletAlign}`,
@@ -52,7 +46,7 @@ export default function Edit({
 		switch (name) {
 			case "General":
 				return (
-					<WcbProductTitlePanelContent
+					<WcbProductTitlePanelGeneral
 						attributes={attributes}
 						setAttributes={setAttributes}
 					/>
@@ -74,13 +68,7 @@ export default function Edit({
 			<HOCInspectorControls uniqueId={uniqueId} renderTabPanels={renderTab} />
 			<GlobalCss uniqueId={uniqueId} attributes={attributes} />
 			<Heading {...props}>
-				<span className="wcb-product-title__text">
-					{product.loading ? (
-						<Spinner />
-					) : (
-						product.title || __("Product title", "boostify-blocks")
-					)}
-				</span>
+				<Preview context={context as ProductContext} />
 			</Heading>
 		</MyCacheProvider>
 	);
