@@ -17,6 +17,26 @@ interface Props {
 	setAttrs__dimensions: (data: MyDimensionsNoGapControlData) => void;
 	paddingMin?: number;
 	marginMin?: number;
+	inheritSides?: boolean;
+}
+
+function getInheritedValues(
+	values: MyDimensionsNoGapControlData["padding"] | undefined,
+	device: ResponsiveDevices,
+): Partial<DimensionSettings> {
+	if (device === "Desktop") {
+		return {};
+	}
+	const inherited = { ...values?.Desktop };
+	if (device === "Mobile" && values?.Tablet) {
+		for (const side of ["top", "right", "bottom", "left"] as const) {
+			const value = values.Tablet[side];
+			if (value != null && value !== "") {
+				inherited[side] = value;
+			}
+		}
+	}
+	return inherited;
 }
 
 const MyDimensionsNoGapControl: FC<Props> = ({
@@ -25,6 +45,7 @@ const MyDimensionsNoGapControl: FC<Props> = ({
 	setAttrs__dimensions,
 	paddingMin = 0,
 	marginMin = -99999,
+	inheritSides = false,
 }) => {
 	const deviceType: ResponsiveDevices = useGetDeviceType() || "Desktop";
 	//
@@ -70,7 +91,8 @@ const MyDimensionsNoGapControl: FC<Props> = ({
 						{__("Padding", "boostify-blocks")}
 					</MyLabelControl>
 				}
-				values={padding || {}}
+				values={(inheritSides ? paddingProps?.[deviceType] : padding) || {}}
+				inheritedValues={inheritSides ? getInheritedValues(paddingProps, deviceType) : undefined}
 				onChange={handleChangePadding}
 				min={paddingMin}
 			/>
@@ -80,7 +102,8 @@ const MyDimensionsNoGapControl: FC<Props> = ({
 						{__("Margin", "boostify-blocks")}
 					</MyLabelControl>
 				}
-				values={margin || {}}
+				values={(inheritSides ? marginProps?.[deviceType] : margin) || {}}
+				inheritedValues={inheritSides ? getInheritedValues(marginProps, deviceType) : undefined}
 				onChange={handleChangeMargin}
 				min={marginMin}
 			/>
