@@ -1,0 +1,37 @@
+<?php
+/**
+ * Render the price of the current WooCommerce product.
+ *
+ * @package Boostify_Blocks
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Use WooCommerce price markup, including sale, range and tax formatting. */
+function boostify_blocks_render_product_price( $attributes, $content, $block ) {
+	$post = boostify_blocks_get_context_product_post( $block );
+	$product = $post ? wc_get_product( $post->ID ) : false;
+	if ( ! $product ) {
+		return '';
+	}
+
+	$price = $product->get_price_html();
+	if ( '' === trim( $price ) ) {
+		return '';
+	}
+
+	$classes = array( 'wcb-product-price__wrap' );
+	foreach ( array( 'Desktop' => 'desktop', 'Tablet' => 'tablet', 'Mobile' => 'mobile' ) as $device => $suffix ) {
+		$alignment = $attributes['alignment'][ $device ] ?? '';
+		if ( in_array( $alignment, array( 'left', 'center', 'right' ), true ) ) {
+			$classes[] = "wcb-product-price-{$suffix}-{$alignment}";
+		}
+	}
+
+	$html = sprintf(
+		'<p class="%1$s">%2$s</p>',
+		esc_attr( 'wcb-product-price__amount ' . apply_filters( 'woocommerce_product_price_class', 'price' ) ),
+		wp_kses_post( $price )
+	);
+	return boostify_blocks_render_product_wrapper( 'div', implode( ' ', $classes ), $attributes, $content, $html );
+}
