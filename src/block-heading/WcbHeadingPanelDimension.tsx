@@ -29,6 +29,7 @@ interface Props
 	extends Pick<PanelBody.Props, "onToggle" | "opened" | "initialOpen"> {
 	panelData: WCB_HEADING_PANEL_DIMENSION;
 	setAttr__: (data: WCB_HEADING_PANEL_DIMENSION) => void;
+	inheritSides?: boolean;
 }
 
 const WcbHeadingPanelDimension: FC<Props> = ({
@@ -37,6 +38,7 @@ const WcbHeadingPanelDimension: FC<Props> = ({
 	initialOpen,
 	onToggle,
 	opened,
+	inheritSides,
 }) => {
 	const { dimension } = panelData;
 
@@ -50,6 +52,7 @@ const WcbHeadingPanelDimension: FC<Props> = ({
 		>
 			<MyDimensionsNoGapControl
 				dimensionControl={dimension}
+				inheritSides={inheritSides}
 				setAttrs__dimensions={(dimension) => setAttr__({ dimension })}
 			/>
 		</PanelBody>

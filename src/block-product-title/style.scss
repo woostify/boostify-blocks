@@ -1,0 +1,28 @@
+// Match the WooCommerce title defaults in both the editor and storefront.
+.wp-block-boostify-blocks-product-title.product_title,
+.editor-styles-wrapper .wp-block-boostify-blocks-product-title.product_title {
+	font-weight: 500;
+	margin-block: 0;
+}
+
+@each $alignment in left, center, right, justify {
+	.wp-block-boostify-blocks-product-title.wcb-product-title-align-#{$alignment} {
+		text-align: $alignment;
+	}
+}
+
+@media (max-width: 1023px) {
+	@each $alignment in left, center, right, justify {
+		.wp-block-boostify-blocks-product-title.wcb-product-title-tablet-#{$alignment} {
+			text-align: $alignment;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	@each $alignment in left, center, right, justify {
+		.wp-block-boostify-blocks-product-title.wcb-product-title-mobile-#{$alignment} {
+			text-align: $alignment;
+		}
+	}
+}
