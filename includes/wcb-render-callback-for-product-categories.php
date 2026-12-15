@@ -32,19 +32,10 @@ function boostify_blocks_render_product_categories( $attributes, $content, $bloc
 		$label = '' !== $custom_label ? $custom_label : _n( 'Category:', 'Categories:', count( $product->get_category_ids() ), 'woocommerce' );
 	}
 
-	$wrapper   = array();
-	$unique_id = $attributes['uniqueId'] ?? '';
-	if ( is_string( $unique_id ) && preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {
-		$wrapper['class'] = $unique_id;
-	}
-	if ( ! empty( $attributes['anchor'] ) && is_string( $attributes['anchor'] ) ) {
-		$wrapper['id'] = $attributes['anchor'];
-	}
-
-	return sprintf(
-		'<div %1$s><p class="wcb-product-categories__terms">%2$s%3$s</p></div>',
-		get_block_wrapper_attributes( $wrapper ),
+	$html = sprintf(
+		'<p class="wcb-product-categories__terms">%1$s%2$s</p>',
 		'' === $label ? '' : '<span class="wcb-product-categories__label">' . esc_html( $label ) . '</span> ',
 		wp_kses_post( $list )
 	);
+	return boostify_blocks_render_product_wrapper( 'div', 'wcb-product-categories__wrap', $attributes, $content, $html );
 }

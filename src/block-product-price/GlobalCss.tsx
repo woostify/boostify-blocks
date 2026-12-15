@@ -1,4 +1,8 @@
+import { memo } from "react";
 import { Global, type CSSObject } from "@emotion/react";
+import { RESPONSIVE_CONDITON_DEMO } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
+import { Z_INDEX_DEMO } from "../components/controls/MyZIndexControl/MyZIndexControl";
+import { getAdvanveDivWrapStyles } from "../block-container/getAdvanveStyles";
 import { DEMO_BOOSTIFYBLOCKS_GLOBAL_VARIABLES } from "../________";
 import getColorAndGradientStyles from "../utils/getColorAndGradientStyles";
 import getTypographyStyles from "../utils/getTypographyStyles";
@@ -26,9 +30,9 @@ function cssLength(value?: string | number): string | undefined {
 }
 
 // Gutenberg uses important margin declarations to position blocks in the canvas.
-function editorMargin(value?: string | number): string | undefined {
+function marginValue(value: string | number | undefined, isEditor: boolean): string | undefined {
 	const length = cssLength(value);
-	return length && `${length} !important`;
+	return isEditor && length ? `${length} !important` : length;
 }
 
 function getPriceStyle(style: PriceTextStyle | undefined, className: string) {
@@ -66,20 +70,55 @@ function getPriceStyle(style: PriceTextStyle | undefined, className: string) {
 	];
 }
 
-export default function GlobalCss({
-	uniqueId,
-	attributes,
-}: {
-	uniqueId: string;
-	attributes: ProductPriceAttributes;
-}) {
-	const selector = `.block-editor-block-list__block.wp-block-boostify-blocks-product-price.${uniqueId}`;
+function GlobalCss(attributes: ProductPriceAttributes & { isEditor?: boolean }) {
+	const { uniqueId, isEditor = false } = attributes;
+	if (!uniqueId) return null;
+	const selector = `.wp-block-boostify-blocks-product-price.${uniqueId}[data-uniqueid="${uniqueId}"]`;
 	const price = `${selector} .wcb-product-price__amount`;
 	const dimensions = attributes.styles_dimensions?.dimension;
+
+	const {
+		advance_motionEffect,
+		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
+		advance_zIndex = Z_INDEX_DEMO,
+	} = attributes;
+	const { Desktop, Tablet, Mobile } = advance_zIndex;
+	const { isHiddenOnDesktop, isHiddenOnTablet, isHiddenOnMobile } =
+		advance_responsiveCondition;
 
 	return (
 		<Global
 			styles={[
+				isEditor && getAdvanveDivWrapStyles({
+					advance_motionEffect,
+					advance_responsiveCondition,
+					advance_zIndex,
+					className: selector,
+					defaultDisplay: "block",
+				}),
+				// PHP includes both endpoints in Tablet and preserves explicit zero values.
+				{
+					[selector]: {
+						position: [Desktop, Tablet, Mobile].some((value) => value != null)
+							? "relative"
+							: undefined,
+						zIndex: Desktop,
+						[`@media (min-width: ${desktop + 1}px)`]: {
+							display: !isEditor && isHiddenOnDesktop ? "none !important" : undefined,
+						},
+						[`@media (min-width: ${tablet}px) and (max-width: ${desktop}px)`]: {
+							zIndex: Tablet ?? Desktop ?? (Mobile != null ? "auto" : undefined),
+							display: !isEditor && isHiddenOnTablet ? "none !important" : undefined,
+							...(isEditor && !isHiddenOnTablet && (isHiddenOnDesktop || isHiddenOnMobile) && {
+								"&::before": { content: "none" },
+							}),
+						},
+						[`@media (max-width: ${tablet - 1}px)`]: {
+							zIndex: Mobile ?? Tablet ?? Desktop,
+							display: !isEditor && isHiddenOnMobile ? "none !important" : undefined,
+						},
+					},
+				},
 				...getPriceStyle(
 					attributes.styles_price,
 					`${price} .woocommerce-Price-amount:not(del *)`,
@@ -98,10 +137,10 @@ export default function GlobalCss({
 							paddingRight: cssLength(padding?.right),
 							paddingBottom: cssLength(padding?.bottom),
 							paddingLeft: cssLength(padding?.left),
-							marginTop: editorMargin(margin?.top),
-							marginRight: editorMargin(margin?.right),
-							marginBottom: editorMargin(margin?.bottom),
-							marginLeft: editorMargin(margin?.left),
+							marginTop: marginValue(margin?.top, isEditor),
+							marginRight: marginValue(margin?.right, isEditor),
+							marginBottom: marginValue(margin?.bottom, isEditor),
+							marginLeft: marginValue(margin?.left, isEditor),
 						};
 					}),
 					[`${price} del`]: getResponsiveStyles((device) => ({
@@ -112,3 +151,5 @@ export default function GlobalCss({
 		/>
 	);
 }
+
+export default memo(GlobalCss);

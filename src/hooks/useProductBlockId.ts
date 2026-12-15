@@ -1,7 +1,7 @@
 import { store as blockEditorStore } from "@wordpress/block-editor";
 import { useSelect } from "@wordpress/data";
 import { useEffect } from "@wordpress/element";
-import { converClientIdToUniqueClass } from "../utils/converUniqueIdToAnphaKey";
+import converUniqueIdToAnphaKey from "../utils/converUniqueIdToAnphaKey";
 
 interface ProductBlockEditor {
 	getClientIdsWithDescendants(): string[];
@@ -33,8 +33,11 @@ export default function useProductBlockId(
 		},
 		[blockName, clientId, savedId],
 	);
+	// Keep legacy IDs. Match Product Images for new blocks and duplicates.
 	const uniqueId =
-		ownsSavedId && savedId ? savedId : converClientIdToUniqueClass(clientId);
+		ownsSavedId && savedId
+			? savedId
+			: converUniqueIdToAnphaKey(`block-${clientId}`);
 	useEffect(() => {
 		if (savedId !== uniqueId) {
 			onChange({ uniqueId });

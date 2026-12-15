@@ -1,3 +1,9 @@
+import AdvancePanelCommon from "../components/AdvancePanelCommon";
+import { MY_MOTION_EFFECT_DEMO } from "../components/controls/MyMotionEffectControl/MyMotionEffectControl";
+import { RESPONSIVE_CONDITON_DEMO } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
+import { Z_INDEX_DEMO } from "../components/controls/MyZIndexControl/MyZIndexControl";
+import useGetDeviceType from "../hooks/useGetDeviceType";
+import useSetBlockPanelInfo from "../hooks/useSetBlockPanelInfo";
 import { useBlockProps } from "@wordpress/block-editor";
 import type { BlockEditProps } from "@wordpress/blocks";
 import HOCInspectorControls, {
@@ -25,8 +31,15 @@ export default function Edit({
 		attributes.uniqueId,
 		setAttributes,
 	);
+	const { handleTogglePanel, tabAdvancesIsPanelOpen } = useSetBlockPanelInfo(uniqueId);
+	const device = useGetDeviceType() ?? "Desktop";
+	const {
+		advance_motionEffect = MY_MOTION_EFFECT_DEMO,
+		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
+		advance_zIndex = Z_INDEX_DEMO,
+	} = attributes;
 	const alignment = attributes.alignment;
-	const classes = [uniqueId];
+	const classes = ["wcb-product-price__wrap", uniqueId];
 	for (const device of ["Desktop", "Tablet", "Mobile"] as const) {
 		if (alignment?.[device]) {
 			classes.push(
@@ -52,6 +65,18 @@ export default function Edit({
 						setAttributes={setAttributes}
 					/>
 				);
+			case "Advances":
+				return (
+					<AdvancePanelCommon
+						key={device}
+						advance_motionEffect={advance_motionEffect}
+						advance_responsiveCondition={advance_responsiveCondition}
+						advance_zIndex={advance_zIndex}
+						handleTogglePanel={handleTogglePanel}
+						tabAdvancesIsPanelOpen={tabAdvancesIsPanelOpen}
+						setAttributes={setAttributes}
+					/>
+				);
 			default:
 				return <></>;
 		}
@@ -60,8 +85,8 @@ export default function Edit({
 	return (
 		<MyCacheProvider uniqueKey={clientId}>
 			<HOCInspectorControls uniqueId={uniqueId} renderTabPanels={renderTab} />
-			<GlobalCss uniqueId={uniqueId} attributes={attributes} />
-			<div {...props}>
+			<GlobalCss {...attributes} uniqueId={uniqueId} isEditor />
+			<div {...props} data-uniqueid={uniqueId}>
 				<Preview context={context as ProductContext} />
 			</div>
 		</MyCacheProvider>

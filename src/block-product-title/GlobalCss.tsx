@@ -1,14 +1,13 @@
+import { memo } from "react";
 import { Global, type CSSObject } from "@emotion/react";
+import { RESPONSIVE_CONDITON_DEMO } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
+import { Z_INDEX_DEMO } from "../components/controls/MyZIndexControl/MyZIndexControl";
+import { getAdvanveDivWrapStyles } from "../block-container/getAdvanveStyles";
 import { DEMO_BOOSTIFYBLOCKS_GLOBAL_VARIABLES } from "../________";
 import getBackgroundColorGradientStyles from "../utils/getBackgroundColorGradientStyles";
 import getColorAndGradientStyles from "../utils/getColorAndGradientStyles";
 import getTypographyStyles from "../utils/getTypographyStyles";
 import type { ProductTitleAttributes } from "./attributes";
-
-interface Props {
-	uniqueId: string;
-	attributes: ProductTitleAttributes;
-}
 
 const devices = ["Desktop", "Tablet", "Mobile"] as const;
 const sides = ["top", "right", "bottom", "left"] as const;
@@ -16,14 +15,15 @@ type ResponsiveValue = Partial<
 	Record<(typeof devices)[number], string | number>
 >;
 
-export default function GlobalCss({ uniqueId, attributes }: Props) {
+function GlobalCss(attributes: ProductTitleAttributes & { isEditor?: boolean }) {
+	const { uniqueId, isEditor = false } = attributes;
+	if (!uniqueId) return null;
 	const {
 		styles_heading: heading,
 		styles_background: bg,
 		styles_dimensions: sizes,
 	} = attributes;
-	// Override the theme's editor heading rules without affecting unstyled titles.
-	const selector = `.block-editor-block-list__block.wp-block-boostify-blocks-product-title.product_title.${uniqueId}`;
+	const selector = `.wp-block-boostify-blocks-product-title.product_title.${uniqueId}[data-uniqueid="${uniqueId}"]`;
 	const text = `${selector} > .wcb-product-title__text`;
 	const typography = heading?.typography;
 	const color = heading?.textColor;
@@ -47,7 +47,7 @@ export default function GlobalCss({ uniqueId, attributes }: Props) {
 						? `${value}px`
 						: value;
 				// Respect the block's margins when Gutenberg adds canvas layout margins.
-				rules[device][property] = property.startsWith("margin-")
+				rules[device][property] = isEditor && property.startsWith("margin-")
 					? `${cssValue} !important`
 					: cssValue;
 			}
@@ -72,9 +72,48 @@ export default function GlobalCss({ uniqueId, attributes }: Props) {
 		}
 	}
 
+	const {
+		advance_motionEffect,
+		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
+		advance_zIndex = Z_INDEX_DEMO,
+	} = attributes;
+	const { Desktop, Tablet, Mobile } = advance_zIndex;
+	const { isHiddenOnDesktop, isHiddenOnTablet, isHiddenOnMobile } =
+		advance_responsiveCondition;
+
 	return (
 		<Global
 			styles={[
+				isEditor && getAdvanveDivWrapStyles({
+					advance_motionEffect,
+					advance_responsiveCondition,
+					advance_zIndex,
+					className: selector,
+					defaultDisplay: attributes.tagName === "span" ? "inline" : "block",
+				}),
+				// PHP includes both endpoints in Tablet and preserves explicit zero values.
+				{
+					[selector]: {
+						position: [Desktop, Tablet, Mobile].some((value) => value != null)
+							? "relative"
+							: undefined,
+						zIndex: Desktop,
+						[`@media (min-width: ${desktop + 1}px)`]: {
+							display: !isEditor && isHiddenOnDesktop ? "none !important" : undefined,
+						},
+						[`@media (min-width: ${tablet}px) and (max-width: ${desktop}px)`]: {
+							zIndex: Tablet ?? Desktop ?? (Mobile != null ? "auto" : undefined),
+							display: !isEditor && isHiddenOnTablet ? "none !important" : undefined,
+							...(isEditor && !isHiddenOnTablet && (isHiddenOnDesktop || isHiddenOnMobile) && {
+								"&::before": { content: "none" },
+							}),
+						},
+						[`@media (max-width: ${tablet - 1}px)`]: {
+							zIndex: Mobile ?? Tablet ?? Desktop,
+							display: !isEditor && isHiddenOnMobile ? "none !important" : undefined,
+						},
+					},
+				},
 				typography &&
 					getTypographyStyles({
 						typography: {
@@ -123,3 +162,5 @@ export default function GlobalCss({ uniqueId, attributes }: Props) {
 		/>
 	);
 }
+
+export default memo(GlobalCss);

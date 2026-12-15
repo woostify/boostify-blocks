@@ -24,11 +24,7 @@ function boostify_blocks_render_product_title( $attributes, $content, $block ) {
 		$tag = 'h1';
 	}
 
-	$classes = array( 'product_title' );
-	$unique_id = $attributes['uniqueId'] ?? '';
-	if ( is_string( $unique_id ) && preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {
-		$classes[] = $unique_id;
-	}
+	$classes = array( 'product_title', 'wcb-product-title__wrap' );
 	foreach ( array( 'textAlign' => 'align', 'tabletAlign' => 'tablet', 'mobileAlign' => 'mobile' ) as $key => $device ) {
 		$alignment = $attributes[ $key ] ?? '';
 		if ( in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true ) ) {
@@ -36,10 +32,6 @@ function boostify_blocks_render_product_title( $attributes, $content, $block ) {
 		}
 	}
 
-	$wrapper = array( 'class' => implode( ' ', $classes ) );
-	if ( ! empty( $attributes['anchor'] ) && is_string( $attributes['anchor'] ) ) {
-		$wrapper['id'] = $attributes['anchor'];
-	}
-
-	return sprintf( '<%1$s %2$s><span class="wcb-product-title__text">%3$s</span></%1$s>', $tag, get_block_wrapper_attributes( $wrapper ), esc_html( $title ) );
+	$html = '<span class="wcb-product-title__text">' . esc_html( $title ) . '</span>';
+	return boostify_blocks_render_product_wrapper( $tag, implode( ' ', $classes ), $attributes, $content, $html );
 }

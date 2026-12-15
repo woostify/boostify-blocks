@@ -46,4 +46,20 @@ $dimensions = $attr['styles_dimensions']['dimension'] ?? array();
 WCB_Block_Helper::add_dimension_css( $css, $wrapper, 'padding', $dimensions['padding'] ?? array() );
 WCB_Block_Helper::add_dimension_css( $css, $wrapper, 'margin', $dimensions['margin'] ?? array() );
 
+$z_index = array_map( 'intval', array_filter( (array) ( $attr['advance_zIndex'] ?? array() ), 'is_numeric' ) );
+$attr['advance_zIndex'] = $z_index;
+WCB_Block_Helper::add_advance_css( $css, $wrapper, $attr );
+
+if ( $z_index ) {
+	$css['desktop'][ $wrapper ]['position'] = 'relative';
+
+	// The shared helper skips equal values, but its tablet query excludes mobile.
+	$desktop = $z_index['Desktop'] ?? $z_index['desktop'] ?? null;
+	$tablet  = $z_index['Tablet'] ?? $z_index['tablet'] ?? $desktop;
+	$mobile  = $z_index['Mobile'] ?? $z_index['mobile'] ?? $tablet;
+	if ( $tablet !== $desktop && $mobile === $tablet ) {
+		$css['mobile'][ $wrapper ]['z-index'] = $mobile;
+	}
+}
+
 return WCB_Block_Helper::generate_all_css( $css, '' );

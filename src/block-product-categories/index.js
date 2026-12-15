@@ -3,6 +3,7 @@ import attributes from "./attributes";
 import metadata from "./block.json";
 import Edit from "./Edit";
 import save from "./Save";
+import deprecated from "./deprecated";
 import "./style.scss";
 
 const productCategoriesIcon = (
@@ -23,4 +24,5 @@ registerBlockType(metadata.name, {
 	attributes,
 	edit: Edit,
 	save,
+	deprecated: deprecated,
 });

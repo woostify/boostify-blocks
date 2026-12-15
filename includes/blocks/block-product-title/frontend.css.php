@@ -57,4 +57,20 @@ if ( 'gradient' === ( $bg['bgType'] ?? '' ) ) {
 	WCB_Block_Helper::add_responsive_css( $css, $selector, 'background-color', $bg['color'] ?? '' );
 }
 
+$z_index = array_map( 'intval', array_filter( (array) ( $attr['advance_zIndex'] ?? array() ), 'is_numeric' ) );
+$attr['advance_zIndex'] = $z_index;
+WCB_Block_Helper::add_advance_css( $css, $selector, $attr );
+
+if ( $z_index ) {
+	$css['desktop'][ $selector ]['position'] = 'relative';
+
+	// The shared helper skips equal values, but its tablet query excludes mobile.
+	$desktop = $z_index['Desktop'] ?? $z_index['desktop'] ?? null;
+	$tablet  = $z_index['Tablet'] ?? $z_index['tablet'] ?? $desktop;
+	$mobile  = $z_index['Mobile'] ?? $z_index['mobile'] ?? $tablet;
+	if ( $tablet !== $desktop && $mobile === $tablet ) {
+		$css['mobile'][ $selector ]['z-index'] = $mobile;
+	}
+}
+
 return WCB_Block_Helper::generate_all_css( $css, '' );

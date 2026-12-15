@@ -16,6 +16,15 @@
     "postType"
   ],
   "attributes": {
+    "advance_motionEffect": {
+      "type": "object"
+    },
+    "advance_responsiveCondition": {
+      "type": "object"
+    },
+    "advance_zIndex": {
+      "type": "object"
+    },
     "uniqueId": {
       "type": "string"
     },

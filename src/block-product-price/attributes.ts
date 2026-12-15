@@ -1,3 +1,6 @@
+import type { MyMotionEffectData } from "../components/controls/MyMotionEffectControl/MyMotionEffectControl";
+import type { MyResponsiveConditionControlData } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
+import type { MyZIndexControlData } from "../components/controls/MyZIndexControl/MyZIndexControl";
 import metadata from "./block.json";
 import type { HasResponsive } from "../components/controls/MyBackgroundControl/types";
 import type { MyTypographyControlData } from "../components/controls/MyTypographyControl/types";
@@ -12,6 +15,9 @@ export interface PriceTextStyle {
 }
 
 export interface ProductPriceAttributes {
+	advance_motionEffect?: MyMotionEffectData;
+	advance_responsiveCondition?: MyResponsiveConditionControlData;
+	advance_zIndex?: MyZIndexControlData;
 	uniqueId?: string;
 	anchor?: string;
 	alignment?: HasResponsive<PriceAlignment>;

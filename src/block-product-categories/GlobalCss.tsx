@@ -1,4 +1,8 @@
+import { memo } from "react";
 import { Global, type CSSObject } from "@emotion/react";
+import { RESPONSIVE_CONDITON_DEMO } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
+import { Z_INDEX_DEMO } from "../components/controls/MyZIndexControl/MyZIndexControl";
+import { getAdvanveDivWrapStyles } from "../block-container/getAdvanveStyles";
 import { DEMO_BOOSTIFYBLOCKS_GLOBAL_VARIABLES } from "../________";
 import getTypographyStyles, {
 	type TypographyDeviceType,
@@ -28,23 +32,58 @@ function cssLength(value?: string | number) {
 	return Number.isFinite(Number(value)) ? `${value}px` : String(value);
 }
 
-export default function GlobalCss({
-	uniqueId,
-	attributes,
-}: {
-	uniqueId: string;
-	attributes: ProductCategoriesAttributes;
-}) {
-	const wrapper = `.block-editor-block-list__block.wp-block-boostify-blocks-product-categories.${uniqueId}`;
+function GlobalCss(attributes: ProductCategoriesAttributes & { isEditor?: boolean }) {
+	const { uniqueId, isEditor = false } = attributes;
+	if (!uniqueId) return null;
+	const wrapper = `.wp-block-boostify-blocks-product-categories.${uniqueId}[data-uniqueid="${uniqueId}"]`;
 	const terms = `${wrapper} .wcb-product-categories__terms`;
 	const link = `${terms} a`;
 	const text = `${terms}, ${link}`;
 	const { alignment, typography, textColor, linkColor, styles_dimensions } =
 		attributes;
 
+	const {
+		advance_motionEffect,
+		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
+		advance_zIndex = Z_INDEX_DEMO,
+	} = attributes;
+	const { Desktop, Tablet, Mobile } = advance_zIndex;
+	const { isHiddenOnDesktop, isHiddenOnTablet, isHiddenOnMobile } =
+		advance_responsiveCondition;
+
 	return (
 		<Global
 			styles={[
+				isEditor && getAdvanveDivWrapStyles({
+					advance_motionEffect,
+					advance_responsiveCondition,
+					advance_zIndex,
+					className: wrapper,
+					defaultDisplay: "block",
+				}),
+				// PHP includes both endpoints in Tablet and preserves explicit zero values.
+				{
+					[wrapper]: {
+						position: [Desktop, Tablet, Mobile].some((value) => value != null)
+							? "relative"
+							: undefined,
+						zIndex: Desktop,
+						[`@media (min-width: ${desktop + 1}px)`]: {
+							display: !isEditor && isHiddenOnDesktop ? "none !important" : undefined,
+						},
+						[`@media (min-width: ${tablet}px) and (max-width: ${desktop}px)`]: {
+							zIndex: Tablet ?? Desktop ?? (Mobile != null ? "auto" : undefined),
+							display: !isEditor && isHiddenOnTablet ? "none !important" : undefined,
+							...(isEditor && !isHiddenOnTablet && (isHiddenOnDesktop || isHiddenOnMobile) && {
+								"&::before": { content: "none" },
+							}),
+						},
+						[`@media (max-width: ${tablet - 1}px)`]: {
+							zIndex: Mobile ?? Tablet ?? Desktop,
+							display: !isEditor && isHiddenOnMobile ? "none !important" : undefined,
+						},
+					},
+				},
 				typography &&
 					getTypographyStyles({
 						className: text,
@@ -67,7 +106,7 @@ export default function GlobalCss({
 								dimensions?.padding?.[device]?.[side],
 							);
 							// Gutenberg gives layout margins priority in the canvas.
-							rules[`margin-${side}`] = margin && `${margin} !important`;
+							rules[`margin-${side}`] = isEditor && margin ? `${margin} !important` : margin;
 						}
 						return rules;
 					}),
@@ -86,3 +125,5 @@ export default function GlobalCss({
 		/>
 	);
 }
+
+export default memo(GlobalCss);

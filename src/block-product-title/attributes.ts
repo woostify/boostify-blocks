@@ -1,3 +1,6 @@
+import type { MyMotionEffectData } from "../components/controls/MyMotionEffectControl/MyMotionEffectControl";
+import type { MyResponsiveConditionControlData } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
+import type { MyZIndexControlData } from "../components/controls/MyZIndexControl/MyZIndexControl";
 import metadata from "./block.json";
 import type { CSSProperties } from "react";
 import type { WCB_HEADING_PANEL_HEADING } from "../block-heading/WcbHeadingPanelHeading";
@@ -43,6 +46,9 @@ export interface LegacyBlockStyle {
 }
 
 export interface ProductTitleAttributes {
+	advance_motionEffect?: MyMotionEffectData;
+	advance_responsiveCondition?: MyResponsiveConditionControlData;
+	advance_zIndex?: MyZIndexControlData;
 	tagName: TitleTag;
 	textAlign: TitleAlignment;
 	tabletAlign: TitleAlignment;

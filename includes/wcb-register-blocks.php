@@ -11,15 +11,12 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-products.
 require BOOSTIFY_BLOCKS_PATH . 'includes/woo/wcb-product-context.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-title.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-price.php';
-<<<<<<< HEAD
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-description.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-meta.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-rating.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-label.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-stock.php';
-=======
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-categories.php';
->>>>>>> 11e129490d4f42e0604bfbd081f9f63455196c87
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-product-images.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-ajax-for-block-form.php';
@@ -86,7 +83,6 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 ]
             );
             register_block_type(
-<<<<<<< HEAD
                 BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-description',
                 [
                     'render_callback' => 'boostify_blocks_render_product_description',
@@ -119,12 +115,13 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 [
                     'render_callback' => 'boostify_blocks_render_product_stock',
                     'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-stock'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
-=======
+                ]
+            );
+            register_block_type(
                 BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-categories',
                 [
                     'render_callback' => 'boostify_blocks_render_product_categories',
                     'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-categories'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
->>>>>>> 11e129490d4f42e0604bfbd081f9f63455196c87
                 ]
             );
             register_block_type(
