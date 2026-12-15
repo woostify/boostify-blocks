@@ -128,6 +128,18 @@ const classes: {
 		D: ".wcb-icon__wrap.wcb-update-div",
 		C: React.lazy(() => import("../block-icon/GlobalCss")),
 	},
+	{
+		// Nav Menu: GlobalCss only; interactions come from the Interactivity
+		// API store (public/js/nav-menu/boostify-blocks-nav-menu-view.js).
+		D: ".wcb-nav-menu__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-nav-menu/GlobalCss")),
+	},
+	{
+		// Product Images: GlobalCss only; the gallery scripts come from the
+		// Woostify theme (product-images.js, easyzoom, photoswipe).
+		D: ".wcb-product-images__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-product-images/GlobalCss")),
+	},
 ];
 declare global {
 	interface Window {

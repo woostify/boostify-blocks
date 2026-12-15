@@ -1,0 +1,103 @@
+$justify: (
+	left: flex-start,
+	center: center,
+	right: flex-end,
+);
+$star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.1 6.5 7.1 1-5.2 4.9 1.3 7.1L12 17.9l-6.3 3.4L7 14.2 1.8 9.3l7.1-1z'/%3E%3C/svg%3E");
+
+@mixin wcb-product-rating-align($device) {
+	@each $alignment, $position in $justify {
+		.wp-block-boostify-blocks-product-rating.wcb-product-rating-#{$device}-#{$alignment} {
+			text-align: $alignment;
+
+			.woocommerce-product-rating {
+				justify-content: $position;
+			}
+		}
+	}
+}
+
+// Five stars in a row, sized by the font size of .star-rating.
+@mixin wcb-product-rating-stars($color) {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: auto;
+	inset-inline-start: 0;
+	float: none;
+	width: 5em;
+	height: 1em;
+	font-size: inherit;
+	opacity: 1;
+	background-color: $color;
+	mask: $star 0 0 / 1em 1em repeat-x;
+}
+
+.wp-block-boostify-blocks-product-rating {
+
+	div.woocommerce-product-rating {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 5px 10px;
+		// WooCommerce and themes add a bottom margin with stronger selectors; the
+		// Dimension panel owns the spacing, on the wrapper.
+		margin: 0 !important;
+
+		// WooCommerce's clearfix would become flex items.
+		&::before,
+		&::after {
+			content: none;
+		}
+	}
+
+	// Themes draw the stars with an icon font at a fixed pixel size. Draw them
+	// here instead, so they scale and look the same in the editor.
+	.woocommerce-product-rating div.star-rating {
+		position: relative;
+		flex: none;
+		float: none;
+		overflow: hidden;
+		width: 5em;
+		height: 1em;
+		margin: 0;
+		font-size: 16px;
+		line-height: 1;
+		letter-spacing: 0;
+
+		&::before {
+			@include wcb-product-rating-stars(#d5d8dc);
+		}
+
+		// Its width is the rating; the padding pushes its text out of view.
+		> span {
+			position: absolute;
+			top: 0;
+			left: auto;
+			inset-inline-start: 0;
+			float: none;
+			overflow: hidden;
+			padding: 1.5em 0 0;
+			font-size: inherit;
+
+			&::before {
+				@include wcb-product-rating-stars(#ffc400);
+			}
+
+			// WooCommerce's stars also match the rating count inside.
+			span::before {
+				content: none;
+			}
+		}
+	}
+}
+
+@include wcb-product-rating-align(desktop);
+
+@media (max-width: 1024px) {
+	@include wcb-product-rating-align(tablet);
+}
+
+@media (max-width: 767px) {
+	@include wcb-product-rating-align(mobile);
+}
