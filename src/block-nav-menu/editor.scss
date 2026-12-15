@@ -1,0 +1,11 @@
+// Editor-only tweaks for the Nav Menu block.
+.wp-block-boostify-blocks-nav-menu {
+	.components-placeholder {
+		min-height: 120px;
+	}
+
+	// Links are previews only.
+	.wcb-nav-menu__link {
+		cursor: default;
+	}
+}
