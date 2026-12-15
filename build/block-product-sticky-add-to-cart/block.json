@@ -1,0 +1,113 @@
+{
+  "apiVersion": 2,
+  "name": "boostify-blocks/product-sticky-add-to-cart",
+  "title": "Sticky Add to Cart",
+  "category": "boostify-blocks",
+  "icon": "cart",
+  "description": "A bar fixed to the screen with the product and its add to cart button, shown once visitors scroll past the add to cart form.",
+  "keywords": [
+    "woocommerce",
+    "product",
+    "sticky",
+    "add to cart",
+    "buy",
+    "bar"
+  ],
+  "textdomain": "boostify-blocks",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "attributes": {
+    "uniqueId": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "bottom",
+        "top"
+      ],
+      "default": "bottom"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "form",
+        "scroll"
+      ],
+      "default": "form"
+    },
+    "scrollOffset": {
+      "type": "number",
+      "default": 300
+    },
+    "hideOnDesktop": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideOnTablet": {
+      "type": "boolean",
+      "default": false
+    },
+    "hideOnMobile": {
+      "type": "boolean",
+      "default": false
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRating": {
+      "type": "boolean",
+      "default": false
+    },
+    "showPrice": {
+      "type": "boolean",
+      "default": true
+    },
+    "showQuantity": {
+      "type": "boolean",
+      "default": true
+    },
+    "buttonText": {
+      "type": "string",
+      "default": ""
+    },
+    "optionsButtonText": {
+      "type": "string",
+      "default": ""
+    },
+    "hideOutOfStock": {
+      "type": "boolean",
+      "default": true
+    },
+    "styles_bar": {
+      "type": "object"
+    },
+    "styles_image": {
+      "type": "object"
+    },
+    "styles_title": {
+      "type": "object"
+    },
+    "styles_price": {
+      "type": "object"
+    },
+    "styles_button": {
+      "type": "object"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "multiple": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

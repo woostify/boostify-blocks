@@ -1,0 +1,190 @@
+// The bar is hidden until public/js/sticky-add-to-cart/wcb-sticky-add-to-cart-view.js
+// adds .is-visible. Without that script the bar stays hidden.
+$duration: 0.3s;
+
+.wp-block-boostify-blocks-product-sticky-add-to-cart {
+	position: fixed;
+	right: 0;
+	left: 0;
+	z-index: 99;
+	visibility: hidden;
+	transition:
+		transform $duration ease,
+		visibility 0s linear $duration;
+
+	&.wcb-sticky-atc--bottom {
+		bottom: 0;
+		transform: translateY(100%);
+	}
+
+	&.wcb-sticky-atc--top {
+		top: var(--wp-admin--admin-bar--height, 0px);
+		transform: translateY(-100%);
+	}
+
+	&.is-visible {
+		visibility: visible;
+		transform: none;
+		transition: transform $duration ease;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&,
+		&.is-visible {
+			transition: none;
+		}
+	}
+
+	.wcb-sticky-atc__bar {
+		padding: 12px 16px;
+		background-color: #fff;
+	}
+
+	&.wcb-sticky-atc--bottom .wcb-sticky-atc__bar {
+		box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+	}
+
+	&.wcb-sticky-atc--top .wcb-sticky-atc__bar {
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+	}
+
+	.wcb-sticky-atc__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.wcb-sticky-atc__product {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: inherit;
+		min-width: 0;
+	}
+
+	.wcb-sticky-atc__image {
+		flex: none;
+		width: 56px;
+		overflow: hidden;
+		border-radius: 4px;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			margin: 0;
+		}
+	}
+
+	.wcb-sticky-atc__info {
+		min-width: 0;
+	}
+
+	.wcb-sticky-atc__title {
+		margin: 0;
+		overflow: hidden;
+		font-weight: 600;
+		line-height: 1.3;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	.wcb-sticky-atc__rating {
+		margin-top: 2px;
+		font-size: 12px;
+
+		.star-rating {
+			float: none;
+			margin: 0;
+		}
+	}
+
+	.wcb-sticky-atc__price {
+		margin: 2px 0 0;
+		line-height: 1.3;
+
+		del {
+			opacity: 0.6;
+		}
+	}
+
+	.wcb-sticky-atc__actions {
+		flex: none;
+	}
+
+	.wcb-sticky-atc__form {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+
+		.quantity {
+			margin: 0;
+		}
+
+		.qty {
+			width: 4em;
+		}
+	}
+
+	.wcb-sticky-atc__button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		white-space: nowrap;
+
+		&.disabled {
+			cursor: not-allowed;
+			opacity: 0.6;
+		}
+	}
+}
+
+// The bar must not cover the end of the page. Set by the view script.
+body.wcb-sticky-atc-has-bottom-bar {
+	padding-bottom: var(--wcb-sticky-atc-height, 0px);
+}
+
+@media (min-width: 1025px) {
+	.wp-block-boostify-blocks-product-sticky-add-to-cart.wcb-sticky-atc--hide-desktop {
+		display: none;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	.wp-block-boostify-blocks-product-sticky-add-to-cart.wcb-sticky-atc--hide-tablet {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-block-boostify-blocks-product-sticky-add-to-cart {
+		&.wcb-sticky-atc--hide-mobile {
+			display: none;
+		}
+
+		.wcb-sticky-atc__bar {
+			padding: 8px 12px;
+		}
+
+		.wcb-sticky-atc__inner {
+			gap: 10px;
+		}
+
+		.wcb-sticky-atc__image {
+			width: 44px;
+		}
+
+		.wcb-sticky-atc__rating {
+			display: none;
+		}
+
+		.wcb-sticky-atc__form .qty {
+			width: 3em;
+		}
+	}
+}

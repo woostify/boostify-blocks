@@ -349,7 +349,8 @@ class WCB_Block_Helper extends WCB_CSS_Utility {
 	 * @param string $unit     Unit suffix (default '').
 	 */
 	public static function add_responsive_css( &$css, $selector, $property, $value, $unit = '' ) {
-		if ( empty( $value ) && '0' !== (string) $value && 0 !== $value ) {
+		// An empty array is an unset responsive value: casting it to string warns.
+		if ( is_array( $value ) ? empty( $value ) : ( empty( $value ) && '0' !== (string) $value && 0 !== $value ) ) {
 			return;
 		}
 		self::init_css_accumulator( $css );

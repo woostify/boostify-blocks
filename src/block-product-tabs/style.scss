@@ -1,0 +1,401 @@
+// Markup: includes/wcb-render-callback-for-product-tabs.php. Every layout prints
+// both the tab titles (.wcb-product-tabs__nav) and the accordion titles
+// (.wcb-product-tabs__heading); the layout shows one of them. The view script
+// (public/js/product-tabs/wcb-product-tabs-view.js) reads which one is shown.
+$block: ".wp-block-boostify-blocks-product-tabs";
+$divider: rgba(0, 0, 0, 0.1);
+$justify: (
+	left: flex-start,
+	center: center,
+	right: flex-end,
+);
+
+@mixin wcb-product-tabs-accordion {
+	display: block;
+
+	.wcb-product-tabs__nav {
+		display: none;
+	}
+
+	.wcb-product-tabs__heading {
+		display: block;
+	}
+
+	.wcb-product-tabs__item {
+		border-bottom: 1px solid $divider;
+
+		&:first-child {
+			border-top: 1px solid $divider;
+		}
+	}
+
+	.wcb-product-tabs__panel {
+		padding: 0 0 20px;
+	}
+}
+
+@mixin wcb-product-tabs-align($device) {
+	@each $alignment, $position in $justify {
+		#{$block}.wcb-product-tabs--horizontal.wcb-product-tabs-#{$device}-#{$alignment} .wcb-product-tabs__nav {
+			justify-content: $position;
+		}
+	}
+
+	#{$block}.wcb-product-tabs--horizontal.wcb-product-tabs-#{$device}-justify .wcb-product-tabs__tab {
+		flex: 1 1 0;
+		justify-content: center;
+	}
+}
+
+#{$block} {
+	// Buttons: undo the theme's button look.
+	.wcb-product-tabs__tab,
+	.wcb-product-tabs__accordion-title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		line-height: 1.4;
+		letter-spacing: inherit;
+		text-align: start;
+		text-transform: none;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: -2px;
+		}
+	}
+
+	.wcb-product-tabs__nav {
+		display: flex;
+		border-color: $divider;
+	}
+
+	.wcb-product-tabs__tab {
+		padding: 12px 20px;
+		white-space: nowrap;
+		opacity: 0.65;
+		transition:
+			opacity 0.2s ease,
+			border-color 0.2s ease;
+
+		&:hover,
+		&.is-active {
+			opacity: 1;
+		}
+	}
+
+	// Accordion titles, hidden in the tab layouts.
+	.wcb-product-tabs__heading {
+		display: none;
+		margin: 0;
+	}
+
+	.wcb-product-tabs__accordion-title {
+		justify-content: space-between;
+		width: 100%;
+		padding: 16px 0;
+	}
+
+	.wcb-product-tabs__icon {
+		position: relative;
+		flex: none;
+		width: 12px;
+		height: 12px;
+
+		&::before,
+		&::after {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			width: 100%;
+			height: 2px;
+			margin-top: -1px;
+			background-color: currentcolor;
+			border-radius: 1px;
+			transition: transform 0.2s ease;
+			content: "";
+		}
+
+		&::after {
+			transform: rotate(90deg);
+		}
+	}
+
+	.wcb-product-tabs__accordion-title[aria-expanded="true"] .wcb-product-tabs__icon::after {
+		transform: rotate(0deg);
+	}
+
+	.wcb-product-tabs__item {
+		border-color: $divider;
+	}
+
+	.wcb-product-tabs__panel {
+		&[hidden] {
+			display: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+
+		// The block's padding owns the space around the content.
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&.wcb-product-tabs--horizontal {
+		.wcb-product-tabs__nav {
+			flex-wrap: wrap;
+			margin-bottom: 24px;
+			border-bottom: 1px solid $divider;
+		}
+
+		.wcb-product-tabs__tab {
+			margin-bottom: -1px;
+			border-bottom: 2px solid transparent;
+
+			&.is-active {
+				border-bottom-color: currentcolor;
+			}
+		}
+	}
+
+	&.wcb-product-tabs--vertical {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 32px;
+		align-items: start;
+
+		.wcb-product-tabs__nav {
+			flex-direction: column;
+			width: 220px;
+			border-inline-end: 1px solid $divider;
+		}
+
+		.wcb-product-tabs__tab {
+			margin-inline-end: -1px;
+			white-space: normal;
+			border-inline-end: 2px solid transparent;
+
+			&.is-active {
+				border-inline-end-color: currentcolor;
+			}
+		}
+	}
+
+	&.wcb-product-tabs--accordion {
+		@include wcb-product-tabs-accordion;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wcb-product-tabs__tab,
+		.wcb-product-tabs__icon::before,
+		.wcb-product-tabs__icon::after {
+			transition: none;
+		}
+	}
+}
+
+// Reviews. Themes scope these to `.woocommerce-tabs`, which the block can't
+// carry: WooCommerce's tabs script would take its panels over.
+#{$block} {
+	.woocommerce-Reviews {
+		.commentlist {
+			margin: 0 0 32px;
+			padding: 0;
+			list-style: none;
+
+			li {
+				list-style: none;
+			}
+
+			li + li,
+			.children {
+				margin-top: 24px;
+			}
+
+			.children {
+				padding-inline-start: 40px;
+			}
+		}
+
+		.comment_container {
+			display: flex;
+			align-items: flex-start;
+			gap: 20px;
+
+			.avatar {
+				position: static;
+				flex: 0 0 auto;
+				width: 60px;
+				height: 60px;
+				margin: 0;
+				border-radius: 50%;
+			}
+		}
+
+		.comment-text {
+			display: flex;
+			flex: 1 1 auto;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 4px 16px;
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+
+			.star-rating {
+				float: none;
+				order: 2;
+				margin: 0;
+			}
+
+			.meta {
+				order: 1;
+				margin: 0;
+			}
+
+			.description {
+				order: 3;
+				flex: 0 0 100%;
+				margin-top: 8px;
+
+				p:last-child {
+					margin-bottom: 0;
+				}
+			}
+		}
+
+		.woocommerce-noreviews {
+			margin-bottom: 24px;
+		}
+
+		.comment-reply-title {
+			display: block;
+			margin-bottom: 16px;
+			font-size: 1.25em;
+		}
+
+		.comment-form {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+
+			> p {
+				width: 100%;
+				margin: 0;
+			}
+
+			label {
+				display: block;
+				margin-bottom: 8px;
+			}
+
+			input:not([type="submit"], [type="checkbox"]),
+			textarea {
+				width: 100%;
+			}
+
+			.comment-form-cookies-consent {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+
+				label {
+					margin: 0;
+				}
+			}
+
+			.form-submit {
+				margin: 0;
+			}
+		}
+
+		.comment-form-rating {
+			.stars {
+				margin: 0;
+				line-height: 1;
+			}
+
+			.stars span {
+				display: inline-flex;
+				gap: 4px;
+			}
+
+			// Colors stay with the theme: it marks the picked stars.
+			.stars a {
+				text-decoration: none;
+			}
+		}
+	}
+
+	&.wcb-product-tabs--hide-panel-heading .woocommerce-Reviews-title {
+		display: none;
+	}
+}
+
+@include wcb-product-tabs-align(desktop);
+
+@media (max-width: 1024px) {
+	@include wcb-product-tabs-align(tablet);
+
+	// The titles column takes too much room on tablets.
+	#{$block}.wcb-product-tabs--vertical .wcb-product-tabs__nav {
+		width: 180px;
+	}
+}
+
+@media (max-width: 767px) {
+	@include wcb-product-tabs-align(mobile);
+
+	#{$block}.wcb-product-tabs--mobile-accordion {
+		@include wcb-product-tabs-accordion;
+	}
+
+	// Tabs kept on mobile: titles scroll sideways instead of wrapping.
+	#{$block}.wcb-product-tabs--horizontal:not(.wcb-product-tabs--mobile-accordion) .wcb-product-tabs__nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	#{$block}.wcb-product-tabs--vertical:not(.wcb-product-tabs--mobile-accordion) {
+		display: block;
+
+		.wcb-product-tabs__nav {
+			flex-direction: row;
+			width: auto;
+			margin-bottom: 24px;
+			overflow-x: auto;
+			border-inline-end: 0;
+			border-bottom: 1px solid $divider;
+		}
+
+		.wcb-product-tabs__tab {
+			margin: 0 0 -1px;
+			white-space: nowrap;
+			border-inline-end: 0;
+			border-bottom: 2px solid transparent;
+
+			&.is-active {
+				border-bottom-color: currentcolor;
+			}
+		}
+	}
+}

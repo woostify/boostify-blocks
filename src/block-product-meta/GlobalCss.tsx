@@ -33,10 +33,12 @@ export default function GlobalCss({
 				links?.colorHover && {
 					[`${link}:hover`]: { color: links.colorHover },
 				},
+				// The server preview prints the block wrapper again inside the
+				// editor's: spacing goes on the outer one only.
 				getPaddingMarginStyles({
 					margin: dimensions?.margin,
 					padding: dimensions?.padding,
-					className: selector,
+					className: `${selector}:not(.${uniqueId} .${uniqueId})`,
 				}),
 			]}
 		/>

@@ -1,0 +1,138 @@
+// Markup: includes/wcb-render-callback-for-product-compare-button.php.
+// Woostify Pro's compare script toggles `.active` on the button; the icon and
+// text of each state are switched here. Rules on the button carry three classes
+// to win over Woostify's `.woostify-compare-button-single:hover` and the
+// theme's `button` styles, whatever the load order.
+$block: ".wp-block-boostify-blocks-product-compare-button";
+$button: ".wcb-compare-button__button.woostify-compare-button-single";
+$justify: (
+	left: flex-start,
+	center: center,
+	right: flex-end,
+);
+
+@mixin wcb-compare-button-align($device) {
+	@each $alignment, $position in $justify {
+		#{$block}.wcb-compare-button-#{$device}-#{$alignment} {
+			justify-content: $position;
+
+			#{$button} {
+				width: auto;
+			}
+		}
+	}
+
+	#{$block}.wcb-compare-button-#{$device}-justify #{$button} {
+		justify-content: center;
+		width: 100%;
+	}
+}
+
+#{$block} {
+	display: flex;
+
+	#{$button} {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		line-height: 1.2;
+		letter-spacing: inherit;
+		text-decoration: none;
+		text-transform: none;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		cursor: pointer;
+		transition:
+			color 0.2s ease,
+			background-color 0.2s ease,
+			border-color 0.2s ease;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	.wcb-compare-button__icon {
+		display: inline-flex;
+		flex: none;
+
+		.compare-icon {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+
+		.wcb-compare-button__fallback-icon,
+		.wcb-compare-button__fallback-icon path {
+			fill: none;
+		}
+	}
+
+	// Icon and text of each state.
+	#{$button} .compare-icon-check,
+	#{$button} .wcb-compare-button__label-active,
+	#{$button}.active .compare-icon-loop,
+	#{$button}.active .wcb-compare-button__label {
+		display: none;
+	}
+
+	#{$button}.active .compare-icon-check,
+	#{$button}.active .wcb-compare-button__label-active {
+		display: inline;
+	}
+
+	#{$button}.active .compare-icon-check {
+		display: inline-flex;
+	}
+
+	// The text of an icon only button, kept for screen readers.
+	.wcb-compare-button__text.screen-reader-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		border: 0;
+		clip: rect(0, 0, 0, 0);
+		clip-path: inset(50%);
+	}
+
+	&.wcb-compare-button--button #{$button} {
+		justify-content: center;
+		padding: 10px 20px;
+		border: 1px solid currentcolor;
+		border-radius: 4px;
+	}
+
+	&.wcb-compare-button--button.wcb-compare-button--icon-only #{$button} {
+		padding: 10px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#{$button} {
+			transition: none;
+		}
+	}
+}
+
+@include wcb-compare-button-align(desktop);
+
+@media (max-width: 1024px) {
+	@include wcb-compare-button-align(tablet);
+}
+
+@media (max-width: 767px) {
+	@include wcb-compare-button-align(mobile);
+}

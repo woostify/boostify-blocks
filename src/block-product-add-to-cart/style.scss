@@ -1,0 +1,107 @@
+// Markup: WooCommerce's add to cart templates, in
+// includes/wcb-render-callback-for-product-add-to-cart.php. The row holding the
+// quantity and the button is `form.cart` for simple and external products, and
+// `.woocommerce-variation-add-to-cart` for variable ones. Buttons plugins add to
+// the form (Woostify Pro's Buy Now...) join the row.
+$block: ".wp-block-boostify-blocks-product-add-to-cart";
+$row: "form.cart:not(.variations_form):not(.grouped_form), .woocommerce-variation-add-to-cart";
+
+#{$block} {
+	form.cart {
+		margin: 0;
+	}
+
+	#{$row} {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 12px;
+		margin: 0;
+
+		// Blocks plugins print in the row (Woostify Pro's countdown, pre-order
+		// note...) get a line of their own instead of a squeezed column. Width,
+		// not flex-basis: the stacked layout turns the row into a column.
+		> :not(.quantity, button, input, a) {
+			flex: none;
+			width: 100%;
+		}
+	}
+
+	.quantity,
+	.single_add_to_cart_button {
+		flex: none;
+		margin: 0;
+	}
+
+	.single_add_to_cart_button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	// The stock line WooCommerce prints above the form.
+	> .stock,
+	.woocommerce-variation-availability .stock {
+		margin: 0 0 12px;
+	}
+
+	table.variations {
+		width: 100%;
+		margin: 0 0 16px;
+		border: 0;
+
+		th,
+		td {
+			padding: 0 0 12px;
+			text-align: start;
+			vertical-align: middle;
+			background: none;
+			border: 0;
+		}
+
+		th.label {
+			padding-inline-end: 16px;
+			white-space: nowrap;
+		}
+
+		select {
+			width: 100%;
+		}
+	}
+
+	.single_variation_wrap .woocommerce-variation:not(:empty) {
+		margin-bottom: 12px;
+	}
+
+	&.wcb-add-to-cart--stacked {
+		#{$row} {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	&.wcb-add-to-cart--full-width {
+		.single_add_to_cart_button {
+			flex: 1 1 auto;
+		}
+
+		&.wcb-add-to-cart--stacked .single_add_to_cart_button,
+		.grouped_form .single_add_to_cart_button {
+			width: 100%;
+		}
+
+		// Nested: `&.x #{$row}` would only add `.x` to the first selector of $row.
+		&.wcb-add-to-cart--stacked {
+			#{$row} {
+				align-items: stretch;
+			}
+		}
+	}
+
+	// Off: the minimum quantity is posted. Grouped products keep their table.
+	&.wcb-add-to-cart--hide-quantity {
+		form.cart:not(.grouped_form) .quantity {
+			display: none;
+		}
+	}
+}
