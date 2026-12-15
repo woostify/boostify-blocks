@@ -278,6 +278,73 @@ function boostify_blocks_block_slider_swiper_render_callback($attributes, $conte
     return $content;
 }
 
+/**
+ * Render the SaveCommon wrapper with the current WooCommerce product content.
+ *
+ * @param string $tag        Validated HTML tag.
+ * @param string $classes    Block-specific classes.
+ * @param array  $attributes Block settings.
+ * @param string $content    Saved wrapper, empty on older templates.
+ * @param string $inner_html Escaped product markup.
+ * @return string
+ */
+function boostify_blocks_render_product_wrapper( $tag, $classes, $attributes, $content, $inner_html ) {
+	$wrapper = array();
+	$anchor = $attributes['anchor'] ?? '';
+	if ( $content && class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		$tags = new WP_HTML_Tag_Processor( $content );
+		if ( $tags->next_tag( 'div' ) ) {
+			$anchor = $tags->get_attribute( 'id' ) ?? $anchor;
+		}
+	}
+	if ( is_string( $anchor ) && '' !== $anchor ) {
+		$wrapper['id'] = $anchor;
+	}
+
+	// Keep legacy IDs in sync with existing generated CSS until the next editor save.
+	$unique_id = $attributes['uniqueId'] ?? '';
+	if ( ! is_string( $unique_id ) || ! preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {
+		$unique_id = wp_unique_id( 'wcb-block' );
+	}
+
+	$wrapper['class']                   = "wcb-cm wcb-update-div $classes $unique_id";
+	$wrapper['data-uniqueid']           = $unique_id;
+	$wrapper['data-is-wcb-save-common'] = 'true';
+	$attributes['uniqueId']             = $unique_id;
+
+	$motion    = $attributes['advance_motionEffect'] ?? array();
+	$animation = $motion['entranceAnimation'] ?? '';
+	if ( is_string( $animation ) && preg_match( '/^[a-z][a-zA-Z0-9]*$/D', $animation ) ) {
+		$duration = $motion['animationDuration'] ?? 'fast';
+		$repeat   = $motion['repeat'] ?? '1';
+		$delay    = $motion['animationDelay'] ?? 0;
+
+		$attributes['advance_motionEffect'] = array(
+			'entranceAnimation' => $animation,
+			'animationDuration' => in_array( $duration, array( '', 'slower', 'slow', 'fast', 'faster' ), true ) ? $duration : 'fast',
+			'animationDelay'    => is_numeric( $delay ) ? max( 0, (int) $delay ) : 0,
+			'repeat'            => in_array( $repeat, array( '1', '2', '3', 'infinite' ), true ) ? $repeat : '1',
+		);
+	} else {
+		unset( $attributes['advance_motionEffect'] );
+	}
+
+	boostify_blocks_enqueue_script_block_commoncss_frontend_styles();
+
+	// A heading, paragraph or span can only contain phrasing content.
+	$metadata = 'div' === $tag
+		? '<div data-wcb-global-styles="%1$s"></div><pre data-wcb-block-attrs="%1$s" hidden>%2$s</pre>'
+		: '<span data-wcb-global-styles="%1$s" hidden></span><span data-wcb-block-attrs="%1$s" hidden>%2$s</span>';
+
+	return sprintf(
+		'<%1$s %2$s>%3$s%4$s</%1$s>',
+		$tag,
+		get_block_wrapper_attributes( $wrapper ),
+		$inner_html,
+		sprintf( $metadata, esc_attr( $unique_id ), esc_html( wp_json_encode( $attributes, JSON_HEX_AMP ) ) )
+	);
+}
+
 if (!function_exists('boostify_blocks_enqueue_script_block_commoncss_frontend_styles')) :
     function boostify_blocks_enqueue_script_block_commoncss_frontend_styles($deps = ['wp-element', 'jquery', 'boostify-blocks-slicklib'])
     {
