@@ -1,8 +1,37 @@
 .wp-block-boostify-blocks-product-price {
 	margin-bottom: 0;
 
+	// Hide the editor sample when WooCommerce already shows an original price.
+	> .wcb-product-price__sample {
+		padding-block: 0.5rem;
+		border-top: 1px dashed currentColor;
+	}
+
+	> :has(.wcb-product-price__amount del) ~ .wcb-product-price__sample {
+		display: none;
+	}
+
 	.wcb-product-price__amount {
 		margin-block: 0;
 		text-align: inherit;
+
+		// Set decoration on the amount so Typography can override the default strike.
+		del,
+		ins {
+			text-decoration: none;
+		}
+
+		del .woocommerce-Price-amount {
+			text-decoration: line-through;
+		}
+
+		// Center each price and the WooCommerce range separator within the line.
+		> del,
+		> ins,
+		> .woocommerce-Price-amount,
+		> .woocommerce-Price-amount + span[aria-hidden="true"] {
+			display: inline-block;
+			vertical-align: middle;
+		}
 	}
 }

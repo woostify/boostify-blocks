@@ -121,7 +121,7 @@ function GlobalCss(attributes: ProductPriceAttributes & { isEditor?: boolean }) 
 				},
 				...getPriceStyle(
 					attributes.styles_price,
-					`${price} .woocommerce-Price-amount:not(del *)`,
+					`${price} :is(.amount, .amount + span[aria-hidden=true]):not(del *)`,
 				),
 				...getPriceStyle(
 					attributes.styles_original_price,

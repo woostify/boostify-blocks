@@ -20,6 +20,11 @@ function boostify_blocks_render_product_price( $attributes, $content, $block ) {
 		return '';
 	}
 
+	// Store Builder templates can supply fonts absent from the product post.
+	if ( ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && function_exists( 'boostify_blocks_enqueue_font_list' ) ) {
+		boostify_blocks_enqueue_font_list( boostify_blocks_find_font_families( $attributes ) );
+	}
+
 	$classes = array( 'wcb-product-price__wrap' );
 	foreach ( array( 'Desktop' => 'desktop', 'Tablet' => 'tablet', 'Mobile' => 'mobile' ) as $device => $suffix ) {
 		$alignment = $attributes['alignment'][ $device ] ?? '';

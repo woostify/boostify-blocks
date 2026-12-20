@@ -1,3 +1,4 @@
+import { useEffect } from "@wordpress/element";
 import { PanelBody } from "@wordpress/components";
 import type { BlockEditProps } from "@wordpress/blocks";
 import { __ } from "@wordpress/i18n";
@@ -17,7 +18,10 @@ import type { PriceTextStyle, ProductPriceAttributes } from "./attributes";
 type Props = Pick<
 	BlockEditProps<ProductPriceAttributes>,
 	"attributes" | "setAttributes"
->;
+> & {
+	previewSale: boolean;
+	onPreviewSale: (open: boolean) => void;
+};
 const defaultStyle: PriceTextStyle = {
 	typography: TYPOGRAPHY_CONTROL_DEMO,
 	textColor: TEXT_COLOR_CONTROL_DEMO,
@@ -29,7 +33,11 @@ const defaultDimensions = {
 export default function WcbProductPricePanelStyles({
 	attributes,
 	setAttributes,
+	previewSale,
+	onPreviewSale,
 }: Props) {
+	// Switching tabs or deselecting the block also closes the preview.
+	useEffect(() => () => onPreviewSale(false), [onPreviewSale]);
 	const device = useGetDeviceType() || "Desktop";
 	const gap = attributes.saleGap ?? { Desktop: "" };
 	const { currentDeviceValue: gapValue } = getValueFromAttrsResponsives(
@@ -37,22 +45,40 @@ export default function WcbProductPricePanelStyles({
 		device,
 	);
 	const slots = [
-		{ key: "styles_price", title: __("Current price", "boostify-blocks") },
+		{
+			key: "styles_price",
+			title: __("Price", "boostify-blocks"),
+			help: __("Applies to the selling price or the entire variation price range.", "boostify-blocks"),
+		},
 		{
 			key: "styles_original_price",
-			title: __("Original price on sale", "boostify-blocks"),
+			title: __("Original Price", "boostify-blocks"),
+			help: __("Applies to the original price shown alongside a sale price.", "boostify-blocks"),
 		},
 	] as const;
 
 	return (
 		<>
-			{slots.map(({ key, title }, index) => {
+			{slots.map(({ key, title, help }) => {
 				const style = attributes[key] ?? defaultStyle;
+				const isOriginal = key === "styles_original_price";
+				const typography = style.typography ?? defaultStyle.typography;
+				const showDefaultStrike = isOriginal && !typography.textDecoration;
 				return (
-					<PanelBody key={key} title={title} initialOpen={index === 0}>
+					<PanelBody
+						key={key}
+						title={title}
+						opened={isOriginal ? previewSale : undefined}
+						onToggle={isOriginal ? () => onPreviewSale(!previewSale) : undefined}
+					>
 						<div className="space-y-2.5">
+							<p className="components-base-control__help">{help}</p>
 							<MyTypographyControl
-								typographyControl={style.typography}
+								typographyControl={
+									showDefaultStrike
+										? { ...typography, textDecoration: "line-through" }
+										: typography
+								}
 								setAttrs__typography={(typography) =>
 									setAttributes({ [key]: { ...style, typography } })
 								}
@@ -63,9 +89,9 @@ export default function WcbProductPricePanelStyles({
 									setAttributes({ [key]: { ...style, textColor } })
 								}
 							/>
-							{index === 1 && (
+							{isOriginal && (
 								<MySpacingSizesControl
-									label={__("Price spacing", "boostify-blocks")}
+									label={__("Price Spacing", "boostify-blocks")}
 									value={gapValue || ""}
 									onChange={(value) =>
 										setAttributes({ saleGap: { ...gap, [device]: value } })

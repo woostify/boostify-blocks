@@ -31,7 +31,7 @@ function UnavailablePrice() {
 	);
 }
 
-export default function Preview({ context }: { context: ProductContext }) {
+export default function Preview({ context, previewSale }: { context: ProductContext; previewSale: boolean }) {
 	const { productId, loading } = useProductEditorContext(context);
 
 	if (loading) {
@@ -42,12 +42,23 @@ export default function Preview({ context }: { context: ProductContext }) {
 	}
 
 	return (
-		<PricePreview
-			key={productId}
-			block={metadata.name}
-			urlQueryArgs={{ post_id: productId }}
-			EmptyResponsePlaceholder={UnsetPrice}
-			ErrorResponsePlaceholder={UnavailablePrice}
-		/>
+		<>
+			<PricePreview
+				key={productId}
+				block={metadata.name}
+				urlQueryArgs={{ post_id: productId }}
+				EmptyResponsePlaceholder={UnsetPrice}
+				ErrorResponsePlaceholder={UnavailablePrice}
+			/>
+			{previewSale && (
+				<div className="wcb-product-price__sample">
+					<small>{__("Sale price preview", "boostify-blocks")}</small>
+					<p className="wcb-product-price__amount price">
+						<del><span className="woocommerce-Price-amount amount">100.00</span></del>{" "}
+						<ins><span className="woocommerce-Price-amount amount">80.00</span></ins>
+					</p>
+				</div>
+			)}
+		</>
 	);
 }

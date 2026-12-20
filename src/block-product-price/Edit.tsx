@@ -1,3 +1,4 @@
+import { useState } from "@wordpress/element";
 import AdvancePanelCommon from "../components/AdvancePanelCommon";
 import { MY_MOTION_EFFECT_DEMO } from "../components/controls/MyMotionEffectControl/MyMotionEffectControl";
 import { RESPONSIVE_CONDITON_DEMO } from "../components/controls/MyResponsiveConditionControl/MyResponsiveConditionControl";
@@ -25,6 +26,7 @@ export default function Edit({
 	clientId,
 	context,
 }: BlockEditProps<ProductPriceAttributes>) {
+	const [previewSale, setPreviewSale] = useState(false);
 	const uniqueId = useProductBlockId(
 		metadata.name,
 		clientId,
@@ -61,6 +63,8 @@ export default function Edit({
 			case "Styles":
 				return (
 					<WcbProductPricePanelStyles
+						previewSale={previewSale}
+						onPreviewSale={setPreviewSale}
 						attributes={attributes}
 						setAttributes={setAttributes}
 					/>
@@ -87,7 +91,7 @@ export default function Edit({
 			<HOCInspectorControls uniqueId={uniqueId} renderTabPanels={renderTab} />
 			<GlobalCss {...attributes} uniqueId={uniqueId} isEditor />
 			<div {...props} data-uniqueid={uniqueId}>
-				<Preview context={context as ProductContext} />
+				<Preview previewSale={previewSale} context={context as ProductContext} />
 			</div>
 		</MyCacheProvider>
 	);

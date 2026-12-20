@@ -20,8 +20,13 @@ $css = array(
 );
 
 $selector = '.wp-block-boostify-blocks-product-price.' . $unique_id;
-$price = $selector . ' .wcb-product-price__amount';
-foreach ( array( 'styles_price' => ' .woocommerce-Price-amount:not(del *)', 'styles_original_price' => ' del .woocommerce-Price-amount' ) as $key => $suffix ) {
+$price    = $selector . ' .wcb-product-price__amount';
+// WooCommerce renders a range as amount, aria-hidden separator, amount.
+$targets  = array(
+	'styles_price'          => ' :is(.amount, .amount + span[aria-hidden=true]):not(del *)',
+	'styles_original_price' => ' del .woocommerce-Price-amount',
+);
+foreach ( $targets as $key => $suffix ) {
 	$style = $attr[ $key ] ?? array();
 	$typography = $style['typography'] ?? array();
 	if ( 'Default' === ( $typography['fontFamily'] ?? '' ) ) {
