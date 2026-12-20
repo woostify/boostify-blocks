@@ -19,25 +19,54 @@ $css = array(
 	'mobile'  => array(),
 );
 
-$selector = '.wp-block-boostify-blocks-product-title.product_title.' . $unique_id;
-$heading  = $attr['styles_heading'] ?? array();
-$typography = $heading['typography'] ?? array();
-$color    = $heading['textColor'] ?? array();
-$shadow   = $heading['textShadow'] ?? array();
-$dim      = $attr['styles_dimensions']['dimension'] ?? array();
-$bg       = $attr['styles_background']['background'] ?? array();
+$sanitize_length = static function ( $value ) {
+	if ( is_int( $value ) || is_float( $value ) ) {
+		return $value;
+	}
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	$trimmed = trim( $value );
+	if ( '' === $trimmed || preg_match( '/^[a-z%]+$/i', $trimmed ) ) {
+		return '';
+	}
+	return $trimmed;
+};
+
+$selector   = '.wp-block-boostify-blocks-product-title.product_title.' . $unique_id;
+$heading    = is_array( $attr['styles_heading'] ?? null ) ? $attr['styles_heading'] : array();
+$typography = is_array( $heading['typography'] ?? null ) ? $heading['typography'] : array();
+$color      = $heading['textColor'] ?? array();
+$shadow     = $heading['textShadow'] ?? array();
+$dim        = is_array( $attr['styles_dimensions']['dimension'] ?? null ) ? $attr['styles_dimensions']['dimension'] : array();
+$bg         = $attr['styles_background']['background'] ?? array();
 
 if ( 'Default' === ( $typography['fontFamily'] ?? '' ) ) {
 	unset( $typography['fontFamily'] );
 }
+foreach ( array( 'fontSizes', 'letterSpacing' ) as $length_key ) {
+	if ( is_array( $typography[ $length_key ] ?? null ) ) {
+		foreach ( $typography[ $length_key ] as $device_key => $val ) {
+			$typography[ $length_key ][ $device_key ] = $sanitize_length( $val );
+		}
+	}
+}
 WCB_Block_Helper::add_typography_css( $css, $selector, $typography );
 WCB_Block_Helper::add_color_gradient_css( $css, $selector . ' > .wcb-product-title__text', $color );
 WCB_Block_Helper::add_text_shadow_css( $css, $selector . ' > .wcb-product-title__text', $shadow );
-$margin = (array) ( $dim['margin'] ?? array() );
+$margin = is_array( $dim['margin'] ?? null ) ? $dim['margin'] : array();
+foreach ( $margin as $device_key => $sides ) {
+	if ( ! is_array( $sides ) ) {
+		continue;
+	}
+	foreach ( $sides as $side_key => $val ) {
+		$margin[ $device_key ][ $side_key ] = $sanitize_length( $val );
+	}
+}
 $legacy_margin = $heading['marginBottom'] ?? array();
 if ( is_array( $legacy_margin ) ) {
 	foreach ( array( 'Desktop', 'Tablet', 'Mobile' ) as $device ) {
-		$bottom = $legacy_margin[ $device ] ?? '';
+		$bottom = $sanitize_length( $legacy_margin[ $device ] ?? '' );
 		$device_key = array_key_exists( $device, $margin ) ? $device : strtolower( $device );
 		$device_margin = (array) ( $margin[ $device_key ] ?? array() );
 		if ( '' !== $bottom && '' === ( $device_margin['bottom'] ?? '' ) ) {
@@ -46,10 +75,19 @@ if ( is_array( $legacy_margin ) ) {
 		}
 	}
 } else {
-	WCB_Block_Helper::add_responsive_css( $css, $selector, 'margin-bottom', $legacy_margin );
+	WCB_Block_Helper::add_responsive_css( $css, $selector, 'margin-bottom', $sanitize_length( $legacy_margin ) );
 }
 WCB_Block_Helper::add_dimension_css( $css, $selector, 'margin', $margin );
-WCB_Block_Helper::add_dimension_css( $css, $selector, 'padding', $dim['padding'] ?? array() );
+$padding = is_array( $dim['padding'] ?? null ) ? $dim['padding'] : array();
+foreach ( $padding as $device_key => $sides ) {
+	if ( ! is_array( $sides ) ) {
+		continue;
+	}
+	foreach ( $sides as $side_key => $val ) {
+		$padding[ $device_key ][ $side_key ] = $sanitize_length( $val );
+	}
+}
+WCB_Block_Helper::add_dimension_css( $css, $selector, 'padding', $padding );
 
 if ( 'gradient' === ( $bg['bgType'] ?? '' ) ) {
 	WCB_Block_Helper::add_responsive_css( $css, $selector, 'background-image', $bg['gradient'] ?? '' );

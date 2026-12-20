@@ -37,15 +37,27 @@ function GlobalCss(attributes: ProductTitleAttributes & { isEditor?: boolean }) 
 	const mobileRules: CSSObject = {};
 	const rules = { Desktop: base, Tablet: tabletRules, Mobile: mobileRules };
 
+	function cssZIndex(value?: string | number): number | undefined {
+		if (value == null || value === "") {
+			return undefined;
+		}
+		const num = Number(value);
+		return Number.isFinite(num) ? Math.trunc(num) : undefined;
+	}
+
 	// Match PHP's desktop-first cascade. A missing value inherits a wider breakpoint.
 	function addResponsive(property: string, values?: ResponsiveValue) {
 		for (const device of devices) {
 			const value = values?.[device];
 			if (value != null && value !== "") {
+				const trimmed = String(value).trim();
+				if (!trimmed || (property !== "lineHeight" && /^[a-z%]+$/i.test(trimmed))) {
+					continue;
+				}
 				const cssValue =
-					property !== "lineHeight" && Number.isFinite(Number(value))
-						? `${value}px`
-						: value;
+					property !== "lineHeight" && Number.isFinite(Number(trimmed))
+						? `${trimmed}px`
+						: trimmed;
 				// Respect the block's margins when Gutenberg adds canvas layout margins.
 				rules[device][property] = isEditor && property.startsWith("margin-")
 					? `${cssValue} !important`
@@ -77,7 +89,9 @@ function GlobalCss(attributes: ProductTitleAttributes & { isEditor?: boolean }) 
 		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
 		advance_zIndex = Z_INDEX_DEMO,
 	} = attributes;
-	const { Desktop, Tablet, Mobile } = advance_zIndex;
+	const Desktop = cssZIndex(advance_zIndex.Desktop);
+	const Tablet = cssZIndex(advance_zIndex.Tablet);
+	const Mobile = cssZIndex(advance_zIndex.Mobile);
 	const { isHiddenOnDesktop, isHiddenOnTablet, isHiddenOnMobile } =
 		advance_responsiveCondition;
 

@@ -19,6 +19,11 @@ function boostify_blocks_render_product_title( $attributes, $content, $block ) {
 		return '';
 	}
 
+	// Store Builder templates can supply fonts absent from the product post.
+	if ( ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && function_exists( 'boostify_blocks_enqueue_font_list' ) ) {
+		boostify_blocks_enqueue_font_list( boostify_blocks_find_font_families( $attributes ) );
+	}
+
 	$tag = $attributes['tagName'] ?? 'h1';
 	if ( ! in_array( $tag, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'p', 'span' ), true ) ) {
 		$tag = 'h1';
