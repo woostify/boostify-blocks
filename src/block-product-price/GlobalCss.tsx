@@ -26,7 +26,26 @@ function cssLength(value?: string | number): string | undefined {
 	if (value == null || value === "") {
 		return undefined;
 	}
-	return Number.isFinite(Number(value)) ? `${value}px` : String(value);
+	const trimmed = String(value).trim();
+	if (!trimmed || /^[a-z%]+$/i.test(trimmed)) {
+		return undefined;
+	}
+	return Number.isFinite(Number(trimmed)) ? `${trimmed}px` : trimmed;
+}
+
+function cssLineHeight(value?: string | number) {
+	if (value == null || value === "") {
+		return undefined;
+	}
+	return value;
+}
+
+function cssZIndex(value?: string | number): number | undefined {
+	if (value == null || value === "") {
+		return undefined;
+	}
+	const num = Number(value);
+	return Number.isFinite(num) ? Math.trunc(num) : undefined;
 }
 
 // Gutenberg uses important margin declarations to position blocks in the canvas.
@@ -52,7 +71,7 @@ function getPriceStyle(style: PriceTextStyle | undefined, className: string) {
 		{
 			[className]: getResponsiveStyles((device) => ({
 				fontSize: cssLength(typography?.fontSizes?.[device]),
-				lineHeight: typography?.lineHeight?.[device] ?? undefined,
+				lineHeight: cssLineHeight(typography?.lineHeight?.[device]),
 				letterSpacing: cssLength(typography?.letterSpacing?.[device]),
 			})),
 		},
@@ -82,7 +101,9 @@ function GlobalCss(attributes: ProductPriceAttributes & { isEditor?: boolean }) 
 		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
 		advance_zIndex = Z_INDEX_DEMO,
 	} = attributes;
-	const { Desktop, Tablet, Mobile } = advance_zIndex;
+	const Desktop = cssZIndex(advance_zIndex.Desktop);
+	const Tablet = cssZIndex(advance_zIndex.Tablet);
+	const Mobile = cssZIndex(advance_zIndex.Mobile);
 	const { isHiddenOnDesktop, isHiddenOnTablet, isHiddenOnMobile } =
 		advance_responsiveCondition;
 

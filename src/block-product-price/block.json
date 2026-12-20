@@ -1,5 +1,5 @@
 {
-	"apiVersion": 2,
+	"apiVersion": 3,
 	"name": "boostify-blocks/product-price",
 	"title": "Product Price",
 	"category": "boostify-blocks",

@@ -38,5 +38,11 @@ function boostify_blocks_render_product_price( $attributes, $content, $block ) {
 		esc_attr( 'wcb-product-price__amount ' . apply_filters( 'woocommerce_product_price_class', 'price' ) ),
 		wp_kses_post( $price )
 	);
+
+	// ServerSideRender mounts inside Edit.tsx's wrapper; return inner markup only to avoid a nested block wrapper.
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST && 'edit' === ( $_GET['context'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified by WP_REST_Block_Renderer_Controller.
+		return $html;
+	}
+
 	return boostify_blocks_render_product_wrapper( 'div', implode( ' ', $classes ), $attributes, $content, $html );
 }
