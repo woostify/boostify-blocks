@@ -25,6 +25,12 @@ function boostify_blocks_render_product_title( $attributes, $content, $block ) {
 	}
 
 	$classes = array( 'product_title', 'wcb-product-title__wrap' );
+	// Woostify's .product_title overrides native heading sizes. Use the theme's
+	// matching preset unless the block already has a WordPress font size.
+	if ( 'woostify' === get_template() && 'h' === $tag[0] && empty( $attributes['fontSize'] ) ) {
+		$classes[] = 'has-woostify-heading-' . $tag[1] . '-font-size';
+	}
+
 	foreach ( array( 'textAlign' => 'align', 'tabletAlign' => 'tablet', 'mobileAlign' => 'mobile' ) as $key => $device ) {
 		$alignment = $attributes[ $key ] ?? '';
 		if ( in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true ) ) {

@@ -1,8 +1,25 @@
 // Match the WooCommerce title defaults in both the editor and storefront.
 .wp-block-boostify-blocks-product-title.product_title,
 .editor-styles-wrapper .wp-block-boostify-blocks-product-title.product_title {
-	font-weight: 500;
 	margin-block: 0;
+}
+
+// Override WooCommerce's product title weight with the matching Customizer setting.
+:is(h1, h2, h3, h4, h5, h6).wp-block-boostify-blocks-product-title.product_title,
+.editor-styles-wrapper :is(h1, h2, h3, h4, h5, h6).wp-block-boostify-blocks-product-title.product_title {
+	font-weight: var(--theme-heading-font-weight, revert);
+}
+
+:is(p, div, span).wp-block-boostify-blocks-product-title.product_title {
+	font-weight: var(--theme-body-font-weight, inherit);
+}
+
+:is(p, div).wp-block-boostify-blocks-product-title.product_title {
+	font-size: var(--theme-body-font-size, inherit);
+}
+
+span.wp-block-boostify-blocks-product-title.product_title {
+	font-size: inherit;
 }
 
 @each $alignment in left, center, right, justify {
