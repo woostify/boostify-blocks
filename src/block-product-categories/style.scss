@@ -3,3 +3,14 @@
 	text-align: inherit;
 	overflow-wrap: anywhere;
 }
+
+// Match Woostify's storefront default link colors in the iframed block editor
+// without overriding custom Link colors or non-Woostify themes' link styles.
+:where(.editor-styles-wrapper) .wp-block-boostify-blocks-product-categories .wcb-product-categories__terms a {
+	color: var(--theme-link-color, revert);
+	transition-duration: 0.3s;
+}
+
+:where(.editor-styles-wrapper) .wp-block-boostify-blocks-product-categories .wcb-product-categories__terms a:is(:hover, :focus-visible) {
+	color: var(--theme-link-hover-color, revert);
+}

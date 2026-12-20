@@ -22,6 +22,13 @@ function boostify_blocks_render_product_categories( $attributes, $content, $bloc
 		return '';
 	}
 
+	$is_editor_preview = defined( 'REST_REQUEST' ) && REST_REQUEST && 'edit' === ( $_GET['context'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified by WP_REST_Block_Renderer_Controller.
+
+	// Store Builder templates can supply fonts absent from the product post.
+	if ( ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && function_exists( 'boostify_blocks_enqueue_font_list' ) ) {
+		boostify_blocks_enqueue_font_list( boostify_blocks_find_font_families( $attributes ) );
+	}
+
 	if ( ! ( $attributes['linkCategories'] ?? true ) ) {
 		$list = wp_strip_all_tags( $list );
 	}
@@ -37,5 +44,11 @@ function boostify_blocks_render_product_categories( $attributes, $content, $bloc
 		'' === $label ? '' : '<span class="wcb-product-categories__label">' . esc_html( $label ) . '</span> ',
 		wp_kses_post( $list )
 	);
+
+	// ServerSideRender mounts inside Edit.tsx's wrapper; return inner markup only to avoid a nested block wrapper.
+	if ( $is_editor_preview ) {
+		return $html;
+	}
+
 	return boostify_blocks_render_product_wrapper( 'div', 'wcb-product-categories__wrap', $attributes, $content, $html );
 }

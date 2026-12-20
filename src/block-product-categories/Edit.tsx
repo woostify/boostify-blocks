@@ -6,7 +6,7 @@ import useGetDeviceType from "../hooks/useGetDeviceType";
 import useSetBlockPanelInfo from "../hooks/useSetBlockPanelInfo";
 import { useBlockProps } from "@wordpress/block-editor";
 import type { BlockEditProps } from "@wordpress/blocks";
-import type { MouseEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import HOCInspectorControls from "../components/HOCInspectorControls";
 import MyCacheProvider from "../components/MyCacheProvider";
 import useProductBlockId from "../hooks/useProductBlockId";
@@ -44,10 +44,17 @@ export default function Edit({
 		}
 	}
 
+	function preventPreviewKeyNavigation(event: KeyboardEvent<HTMLDivElement>) {
+		if (event.key === "Enter" && (event.target as Element).closest?.("a")) {
+			event.preventDefault();
+		}
+	}
+
 	const props = useBlockProps({
 		className: `wcb-product-categories__wrap ${uniqueId}`,
 		onClick: preventPreviewNavigation,
 		onAuxClick: preventPreviewNavigation,
+		onKeyDown: preventPreviewKeyNavigation,
 	});
 	const panelProps = { attributes, setAttributes };
 

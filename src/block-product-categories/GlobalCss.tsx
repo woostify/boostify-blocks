@@ -29,7 +29,26 @@ function cssLength(value?: string | number) {
 	if (value == null || value === "") {
 		return undefined;
 	}
-	return Number.isFinite(Number(value)) ? `${value}px` : String(value);
+	const trimmed = String(value).trim();
+	if (!trimmed || /^[a-z%]+$/i.test(trimmed)) {
+		return undefined;
+	}
+	return Number.isFinite(Number(trimmed)) ? `${trimmed}px` : trimmed;
+}
+
+function cssLineHeight(value?: string | number) {
+	if (value == null || value === "") {
+		return undefined;
+	}
+	return value;
+}
+
+function cssZIndex(value?: string | number) {
+	if (value == null || value === "") {
+		return undefined;
+	}
+	const num = Number(value);
+	return Number.isFinite(num) ? Math.trunc(num) : undefined;
 }
 
 function GlobalCss(attributes: ProductCategoriesAttributes & { isEditor?: boolean }) {
@@ -39,15 +58,23 @@ function GlobalCss(attributes: ProductCategoriesAttributes & { isEditor?: boolea
 	const terms = `${wrapper} .wcb-product-categories__terms`;
 	const link = `${terms} a`;
 	const text = `${terms}, ${link}`;
-	const { alignment, typography, textColor, linkColor, styles_dimensions } =
-		attributes;
+	const {
+		alignment,
+		typography,
+		textColor,
+		linkColor,
+		linkCategories = true,
+		styles_dimensions,
+	} = attributes;
 
 	const {
 		advance_motionEffect,
 		advance_responsiveCondition = RESPONSIVE_CONDITON_DEMO,
 		advance_zIndex = Z_INDEX_DEMO,
 	} = attributes;
-	const { Desktop, Tablet, Mobile } = advance_zIndex;
+	const Desktop = cssZIndex(advance_zIndex.Desktop);
+	const Tablet = cssZIndex(advance_zIndex.Tablet);
+	const Mobile = cssZIndex(advance_zIndex.Mobile);
 	const { isHiddenOnDesktop, isHiddenOnTablet, isHiddenOnMobile } =
 		advance_responsiveCondition;
 
@@ -113,13 +140,15 @@ function GlobalCss(attributes: ProductCategoriesAttributes & { isEditor?: boolea
 					[text]: responsive((device) => ({
 						fontSize: cssLength(typography?.fontSizes?.[device]),
 						letterSpacing: cssLength(typography?.letterSpacing?.[device]),
-						lineHeight: typography?.lineHeight?.[device],
+						lineHeight: cssLineHeight(typography?.lineHeight?.[device]),
 					})),
-					[terms]: { color: textColor },
-					[link]: { color: linkColor?.Normal?.color },
-					[`${link}:is(:hover, :focus-visible)`]: {
-						color: linkColor?.Hover?.color,
-					},
+					[terms]: { color: textColor || undefined },
+					...(linkCategories && {
+						[link]: { color: linkColor?.Normal?.color || undefined },
+						[`${link}:is(:hover, :focus-visible)`]: {
+							color: linkColor?.Hover?.color || undefined,
+						},
+					}),
 				},
 			]}
 		/>

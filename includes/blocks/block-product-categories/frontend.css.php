@@ -33,18 +33,51 @@ if ( $alignment ) {
 	WCB_Block_Helper::add_responsive_css( $css, $wrapper, 'text-align', $alignment );
 }
 
-$typography = $attr['typography'] ?? array();
+$sanitize_length = static function ( $value ) {
+	if ( is_int( $value ) || is_float( $value ) ) {
+		return $value;
+	}
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	$trimmed = trim( $value );
+	if ( '' === $trimmed || preg_match( '/^[a-z%]+$/i', $trimmed ) ) {
+		return '';
+	}
+	return $trimmed;
+};
+
+$typography = is_array( $attr['typography'] ?? null ) ? $attr['typography'] : array();
 if ( 'Default' === ( $typography['fontFamily'] ?? '' ) ) {
 	unset( $typography['fontFamily'] );
 }
+foreach ( array( 'fontSizes', 'letterSpacing' ) as $length_key ) {
+	if ( is_array( $typography[ $length_key ] ?? null ) ) {
+		foreach ( $typography[ $length_key ] as $device_key => $val ) {
+			$typography[ $length_key ][ $device_key ] = $sanitize_length( $val );
+		}
+	}
+}
 WCB_Block_Helper::add_typography_css( $css, $terms . ', ' . $link, $typography );
 WCB_Block_Helper::set_css_property( $css['desktop'], $terms, 'color', $attr['textColor'] ?? '' );
-WCB_Block_Helper::set_css_property( $css['desktop'], $link, 'color', $attr['linkColor']['Normal']['color'] ?? '' );
-WCB_Block_Helper::set_css_property( $css['desktop'], $link . ':is(:hover, :focus-visible)', 'color', $attr['linkColor']['Hover']['color'] ?? '' );
+if ( $attr['linkCategories'] ?? true ) {
+	WCB_Block_Helper::set_css_property( $css['desktop'], $link, 'color', $attr['linkColor']['Normal']['color'] ?? '' );
+	WCB_Block_Helper::set_css_property( $css['desktop'], $link . ':is(:hover, :focus-visible)', 'color', $attr['linkColor']['Hover']['color'] ?? '' );
+}
 
-$dimensions = $attr['styles_dimensions']['dimension'] ?? array();
-WCB_Block_Helper::add_dimension_css( $css, $wrapper, 'padding', $dimensions['padding'] ?? array() );
-WCB_Block_Helper::add_dimension_css( $css, $wrapper, 'margin', $dimensions['margin'] ?? array() );
+$dimensions = is_array( $attr['styles_dimensions']['dimension'] ?? null ) ? $attr['styles_dimensions']['dimension'] : array();
+foreach ( array( 'padding', 'margin' ) as $dim_key ) {
+	$dim_group = is_array( $dimensions[ $dim_key ] ?? null ) ? $dimensions[ $dim_key ] : array();
+	foreach ( $dim_group as $device_key => $sides ) {
+		if ( ! is_array( $sides ) ) {
+			continue;
+		}
+		foreach ( $sides as $side_key => $val ) {
+			$dim_group[ $device_key ][ $side_key ] = $sanitize_length( $val );
+		}
+	}
+	WCB_Block_Helper::add_dimension_css( $css, $wrapper, $dim_key, $dim_group );
+}
 
 $z_index = array_map( 'intval', array_filter( (array) ( $attr['advance_zIndex'] ?? array() ), 'is_numeric' ) );
 $attr['advance_zIndex'] = $z_index;

@@ -21,13 +21,32 @@ export default function WcbProductCategoriesPanelStyles({
 	attributes,
 	setAttributes,
 }: Props) {
+	const typography = {
+		...TYPOGRAPHY_CONTROL_DEMO,
+		...(attributes.typography || {}),
+	};
+	const linkColor = {
+		Normal: {
+			color:
+				attributes.linkColor?.Normal?.color ??
+				MY_LINK_COLOR_CONTROL_DEMO.Normal.color,
+		},
+		Hover: {
+			color:
+				attributes.linkColor?.Hover?.color ??
+				MY_LINK_COLOR_CONTROL_DEMO.Hover.color,
+		},
+	};
+
 	return (
 		<>
 			<PanelBody title={__("Categories", "boostify-blocks")}>
 				<div className="space-y-2.5">
 					<MyTypographyControl
-						typographyControl={attributes.typography ?? TYPOGRAPHY_CONTROL_DEMO}
-						setAttrs__typography={(typography) => setAttributes({ typography })}
+						typographyControl={typography}
+						setAttrs__typography={(nextTypography) =>
+							setAttributes({ typography: nextTypography })
+						}
 					/>
 					<MyColorPicker
 						label={__("Text color", "boostify-blocks")}
@@ -39,10 +58,10 @@ export default function WcbProductCategoriesPanelStyles({
 			{attributes.linkCategories && (
 				<PanelBody title={__("Links", "boostify-blocks")} initialOpen={false}>
 					<MyLinkColorControl
-						linkColorControl={
-							attributes.linkColor ?? MY_LINK_COLOR_CONTROL_DEMO
+						linkColorControl={linkColor}
+						setAttrs__linkColor={(nextLinkColor) =>
+							setAttributes({ linkColor: nextLinkColor })
 						}
-						setAttrs__linkColor={(linkColor) => setAttributes({ linkColor })}
 					/>
 				</PanelBody>
 			)}
