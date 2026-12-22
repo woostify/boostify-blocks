@@ -190,6 +190,26 @@ add_action( 'enqueue_block_editor_assets', function() {
         BOOSTIFY_BLOCKS_VERSION
     );
 
+    // Store Builder context (Woostify Pro): which template type is being edited.
+    // Context blocks (single product, shop...) are only offered in the inserter
+    // of the matching template type. See src/utils/storeBuilderContext.ts.
+    $editor_post   = get_post();
+    $editor_context = array(
+        'postType'     => $editor_post ? $editor_post->post_type : '',
+        'templateType' => ( $editor_post && 'wst_template' === $editor_post->post_type ) ? (string) get_post_meta( $editor_post->ID, '_wst_type', true ) : '',
+        // Woostify Pro features some blocks build on. See src/utils/storeBuilderContext.ts.
+        'compare'      => array(
+            'enabled'     => function_exists( 'boostify_blocks_is_compare_enabled' ) && boostify_blocks_is_compare_enabled(),
+            'hasPage'     => function_exists( 'boostify_blocks_get_compare_page_url' ) && '' !== boostify_blocks_get_compare_page_url(),
+            'settingsUrl' => class_exists( 'Woostify_Compare' ) ? admin_url( 'admin.php?page=compare-settings' ) : '',
+        ),
+    );
+    wp_add_inline_script(
+        'wp-blocks',
+        'window.boostifyBlocksEditorContext = ' . wp_json_encode( $editor_context ) . ';',
+        'before'
+    );
+
     if ( function_exists( 'wp_enqueue_code_editor' ) ) {
         wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
         wp_enqueue_script( 'wp-theme-plugin-editor' );
