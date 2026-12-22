@@ -8,6 +8,7 @@ import type { MyTypographyControlData } from "../components/controls/MyTypograph
 import type { WCB_HEADING_PANEL_DIMENSION } from "../block-heading/WcbHeadingPanelDimension";
 
 export type CategoryAlignment = "" | "left" | "center" | "right";
+export type CategoryLevel = "all" | "top_level" | "leaf";
 
 export interface ProductCategoriesAttributes {
 	advance_motionEffect?: MyMotionEffectData;
@@ -18,6 +19,8 @@ export interface ProductCategoriesAttributes {
 	label: string;
 	separator: string;
 	linkCategories: boolean;
+	excludeCategories?: number[];
+	categoryLevel?: CategoryLevel;
 	alignment?: HasResponsive<CategoryAlignment>;
 	typography?: MyTypographyControlData;
 	textColor?: string;

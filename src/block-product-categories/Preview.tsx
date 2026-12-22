@@ -11,7 +11,12 @@ import metadata from "./block.json";
 
 type ContentAttributes = Pick<
 	ProductCategoriesAttributes,
-	"showLabel" | "label" | "separator" | "linkCategories"
+	| "showLabel"
+	| "label"
+	| "separator"
+	| "linkCategories"
+	| "excludeCategories"
+	| "categoryLevel"
 >;
 
 const CategoriesPreview: ComponentType<{
@@ -40,7 +45,14 @@ function PreviewUnavailable() {
 
 export default function Preview({
 	context,
-	attributes: { showLabel, label, separator, linkCategories },
+	attributes: {
+		showLabel,
+		label,
+		separator,
+		linkCategories,
+		excludeCategories,
+		categoryLevel,
+	},
 }: {
 	context: ProductContext;
 	attributes: ProductCategoriesAttributes;
@@ -58,11 +70,23 @@ export default function Preview({
 		);
 	}
 
+	const cleanExclude = Array.isArray(excludeCategories)
+		? excludeCategories.filter((id) => Number.isInteger(id) && id > 0)
+		: [];
+	const previewAttributes: ContentAttributes = {
+		showLabel,
+		label,
+		separator,
+		linkCategories,
+		...(cleanExclude.length ? { excludeCategories: cleanExclude } : {}),
+		...(categoryLevel && categoryLevel !== "all" ? { categoryLevel } : {}),
+	};
+
 	return (
 		<CategoriesPreview
 			key={productId}
 			block={metadata.name}
-			attributes={{ showLabel, label, separator, linkCategories }}
+			attributes={previewAttributes}
 			urlQueryArgs={{ post_id: productId }}
 			EmptyResponsePlaceholder={NoCategories}
 			ErrorResponsePlaceholder={PreviewUnavailable}

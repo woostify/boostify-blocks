@@ -44,6 +44,20 @@
       "type": "boolean",
       "default": true
     },
+    "excludeCategories": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "categoryLevel": {
+      "type": "string",
+      "enum": [
+        "all",
+        "top_level",
+        "leaf"
+      ]
+    },
     "alignment": {
       "type": "object"
     },
