@@ -36,3 +36,6 @@ tailwindcss-windows-x64.exe
 *.map
 
 knowledge-base/
+
+.env.local
+.claude

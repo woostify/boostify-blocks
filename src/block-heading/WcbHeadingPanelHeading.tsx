@@ -38,11 +38,13 @@ interface Props
 	extends Pick<PanelBody.Props, "onToggle" | "opened" | "initialOpen"> {
 	panelHeading: WCB_HEADING_PANEL_HEADING;
 	setAttr__panelHeading: (data: WCB_HEADING_PANEL_HEADING) => void;
+	showMarginBottom?: boolean;
 }
 
 const WcbHeadingPanelHeading: FC<Props> = ({
 	panelHeading = WCB_HEADING_PANEL_HEADING_DEMO,
 	setAttr__panelHeading,
+	showMarginBottom = true,
 	initialOpen,
 	onToggle,
 	opened,
@@ -51,7 +53,7 @@ const WcbHeadingPanelHeading: FC<Props> = ({
 	const { typography, textColor, textShadow, marginBottom } = panelHeading;
 	const { currentDeviceValue: MARGIN_BOTTOM } = getValueFromAttrsResponsives(
 		marginBottom,
-		deviceType
+		deviceType,
 	);
 	//
 	return (
@@ -90,20 +92,22 @@ const WcbHeadingPanelHeading: FC<Props> = ({
 					}}
 				/>
 
-				<MySpacingSizesControl
-					onChange={(value) => {
-						setAttr__panelHeading({
-							...panelHeading,
-							marginBottom: {
-								...marginBottom,
-								[deviceType]: value,
-							},
-						});
-					}}
-					value={MARGIN_BOTTOM || ""}
-					label={__("Margin bottom", "boostify-blocks")}
-					hasResponsive
-				/>
+				{showMarginBottom && (
+					<MySpacingSizesControl
+						onChange={(value) => {
+							setAttr__panelHeading({
+								...panelHeading,
+								marginBottom: {
+									...marginBottom,
+									[deviceType]: value,
+								},
+							});
+						}}
+						value={MARGIN_BOTTOM || ""}
+						label={__("Margin bottom", "boostify-blocks")}
+						hasResponsive
+					/>
+				)}
 			</div>
 		</PanelBody>
 	);
