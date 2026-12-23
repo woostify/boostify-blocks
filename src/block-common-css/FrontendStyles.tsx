@@ -132,6 +132,10 @@ const classes: {
 		D: ".wcb-product-price__wrap.wcb-update-div",
 		C: React.lazy(() => import("../block-product-price/GlobalCss")),
 	},
+	{
+		D: ".wcb-product-title__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-product-title/GlobalCss")),
+	},
 ];
 declare global {
 	interface Window {

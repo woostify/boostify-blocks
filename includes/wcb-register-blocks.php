@@ -10,6 +10,7 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-posts-gri
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-products.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/woo/wcb-product-context.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-price.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-title.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-ajax-for-block-form.php';
 // 
 
@@ -64,6 +65,13 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 [
                     'render_callback' => 'boostify_blocks_render_product_price',
                     'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-price'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-title',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_title',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-title'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
                 ]
             );
             register_block_type(

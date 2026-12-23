@@ -34,6 +34,12 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		isNew: true,
 		demoSlug: "product-price",
 	},
+	"boostify-blocks/product-title": {
+		cat: "Content",
+		icon: "lni-tag",
+		isNew: true,
+		demoSlug: "product-title",
+	},
 	"boostify-blocks/buttons": {
 		cat: "Content",
 		icon: "lni-page-break",

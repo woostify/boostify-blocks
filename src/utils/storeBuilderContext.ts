@@ -36,4 +36,3 @@ export function isStoreBuilderTemplate(type: StoreBuilderTemplateType): boolean 
 		context.templateType === type
 	);
 }
-
