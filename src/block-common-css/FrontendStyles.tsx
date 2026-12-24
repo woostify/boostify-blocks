@@ -134,6 +134,10 @@ const classes: {
 		D: ".wcb-nav-menu__wrap.wcb-update-div",
 		C: React.lazy(() => import("../block-nav-menu/GlobalCss")),
 	},
+	{
+		D: ".wcb-product-title__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-product-title/GlobalCss")),
+	},
 ];
 declare global {
 	interface Window {
@@ -157,11 +161,20 @@ const shouldSkipEmotionCss = (): boolean => {
 	);
 };
 
+const skipEmotionCss = shouldSkipEmotionCss();
+
+// Store Builder can enqueue template CSS after the script flags were recorded.
+// Keep the fallback available for blocks outside that template.
+const inlineCss = skipEmotionCss
+	? ""
+	: document.getElementById("boostify-blocks-frontend-css-inline-css")?.textContent;
+const inlineClasses = new Set(inlineCss?.match(/\.wcb-[\w-]+/g));
+
 classes.forEach(({ D, C, F }) => {
 	const divs = document.querySelectorAll(D);
 
 	if (divs && divs.length) {
-		renderToDom(divs, C, F, shouldSkipEmotionCss());
+		renderToDom(divs, C, F, skipEmotionCss);
 	}
 });
 
@@ -217,12 +230,13 @@ function renderToDom(
 	skipCss: boolean = false
 ) {
 	divsToUpdate.forEach((div) => {
+		// Headings and paragraphs use inline elements for their style metadata.
 		const preEl = div.querySelector(
-			`pre[data-wcb-block-attrs=${div.getAttribute("data-uniqueid")}]`
+			`[data-wcb-block-attrs=${div.getAttribute("data-uniqueid")}]`
 		) as HTMLElement | null;
 
 		const divRenderCssEl = div.querySelector(
-			`div[data-wcb-global-styles=${div.getAttribute("data-uniqueid")}]`
+			`[data-wcb-global-styles=${div.getAttribute("data-uniqueid")}]`
 		) as HTMLElement | null;
 
 		const rawJson = preEl?.textContent || preEl?.innerText;
@@ -234,9 +248,9 @@ function renderToDom(
 
 			// Skip emotion <Global> rendering when static CSS file is loaded.
 			// Init functions (carousels, forms, counters) still run.
-			if (!skipCss) {
+			if (!skipCss && !inlineClasses.has(`.${props.uniqueId}`)) {
 				ReactDOM.render(
-					<Suspense fallback={<div />}>
+					<Suspense fallback={null}>
 						<GlobalCss {...props} />
 					</Suspense>,
 					divRenderCssEl
