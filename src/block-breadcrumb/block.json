@@ -24,6 +24,7 @@
 		"showHome": { "type": "boolean", "default": true },
 		"homeLabel": { "type": "string", "default": "Home" },
 		"showHomeIcon": { "type": "boolean", "default": false },
+		"homeIcon": { "type": "object" },
 		"showShop": { "type": "boolean" },
 		"showCategories": { "type": "boolean" },
 		"showCurrent": { "type": "boolean", "default": true },

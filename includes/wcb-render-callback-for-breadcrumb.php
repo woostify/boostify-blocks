@@ -683,6 +683,149 @@ function boostify_blocks_breadcrumb_get_items( $attributes, $block, $is_editor_p
 }
 
 /**
+ * Render the Home breadcrumb icon (LineIcon, Media image, or sanitized inline SVG).
+ *
+ * @param mixed $home_icon Optional homeIcon attribute from SelecIcon.
+ * @return string
+ */
+function boostify_blocks_breadcrumb_render_home_icon( $home_icon ) {
+	$default_html = '<i class="wcb-breadcrumb__home-icon lni lni-home" aria-hidden="true"></i>';
+
+	if ( ! is_array( $home_icon ) ) {
+		return $default_html;
+	}
+
+	$type = is_string( $home_icon['type'] ?? null ) ? $home_icon['type'] : 'icon';
+
+	if ( 'image' === $type ) {
+		$media_url = is_string( $home_icon['imageData']['mediaUrl'] ?? null )
+			? trim( $home_icon['imageData']['mediaUrl'] )
+			: '';
+		if ( '' !== $media_url ) {
+			return sprintf(
+				'<img class="wcb-breadcrumb__home-icon wcb-breadcrumb__home-icon--image" src="%s" alt="" aria-hidden="true" />',
+				esc_url( $media_url )
+			);
+		}
+		return $default_html;
+	}
+
+	if ( 'svg' === $type ) {
+		$svg_code = is_string( $home_icon['svgCode'] ?? null ) ? trim( $home_icon['svgCode'] ) : '';
+		if ( '' !== $svg_code && false !== stripos( $svg_code, '<svg' ) ) {
+			$allowed_svg = array(
+				'svg'      => array(
+					'xmlns'           => true,
+					'viewbox'         => true,
+					'width'           => true,
+					'height'          => true,
+					'fill'            => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+					'class'           => true,
+					'aria-hidden'     => true,
+					'focusable'       => true,
+				),
+				'g'        => array(
+					'fill'            => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+					'transform'       => true,
+					'clip-path'       => true,
+				),
+				'path'     => array(
+					'd'               => true,
+					'fill'            => true,
+					'fill-rule'       => true,
+					'clip-rule'       => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+					'transform'       => true,
+				),
+				'circle'   => array(
+					'cx'           => true,
+					'cy'           => true,
+					'r'            => true,
+					'fill'         => true,
+					'stroke'       => true,
+					'stroke-width' => true,
+				),
+				'ellipse'  => array(
+					'cx'           => true,
+					'cy'           => true,
+					'rx'           => true,
+					'ry'           => true,
+					'fill'         => true,
+					'stroke'       => true,
+					'stroke-width' => true,
+				),
+				'rect'     => array(
+					'x'            => true,
+					'y'            => true,
+					'rx'           => true,
+					'ry'           => true,
+					'width'        => true,
+					'height'       => true,
+					'fill'         => true,
+					'stroke'       => true,
+					'stroke-width' => true,
+				),
+				'line'     => array(
+					'x1'              => true,
+					'y1'              => true,
+					'x2'              => true,
+					'y2'              => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+				),
+				'polyline' => array(
+					'points'          => true,
+					'fill'            => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+				),
+				'polygon'  => array(
+					'points'          => true,
+					'fill'            => true,
+					'stroke'          => true,
+					'stroke-width'    => true,
+					'stroke-linecap'  => true,
+					'stroke-linejoin' => true,
+				),
+				'defs'     => array(),
+				'clippath' => array( 'id' => true ),
+			);
+			$stripped_svg = (string) preg_replace( '#<(script|style|foreignObject)\b[^>]*>.*?</\1>#is', '', $svg_code );
+			$safe_svg     = trim( wp_kses( $stripped_svg, $allowed_svg ) );
+			if ( '' !== $safe_svg && false !== stripos( $safe_svg, '<svg' ) ) {
+				return '<span class="wcb-breadcrumb__home-icon wcb-breadcrumb__home-icon--svg" aria-hidden="true">' . $safe_svg . '</span>';
+			}
+		}
+		return $default_html;
+	}
+
+	$icon_name = is_string( $home_icon['iconName'] ?? null ) ? trim( $home_icon['iconName'] ) : '';
+	if ( '' !== $icon_name && preg_match( '/^lni-[a-z0-9-]+$/i', $icon_name ) ) {
+		return sprintf(
+			'<i class="wcb-breadcrumb__home-icon lni %s" aria-hidden="true"></i>',
+			esc_attr( $icon_name )
+		);
+	}
+
+	return $default_html;
+}
+
+/**
  * Render the dynamic Breadcrumb block.
  *
  * @param array    $attributes Block attributes.
@@ -705,7 +848,9 @@ function boostify_blocks_render_breadcrumb( $attributes, $content, $block ) {
 
 	$separator      = is_string( $attributes['separator'] ?? null ) ? $attributes['separator'] : '/';
 	$show_home_icon = (bool) ( $attributes['showHomeIcon'] ?? false );
-	$home_icon_svg  = '<svg class="wcb-breadcrumb__home-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M3.75 10.75L12 4l8.25 6.75M5.75 9.25V19.25h4.5v-5.5h3.5v5.5h4.5V9.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+	$home_icon_html = $show_home_icon
+		? boostify_blocks_breadcrumb_render_home_icon( $attributes['homeIcon'] ?? null )
+		: '';
 
 	$list_parts = array();
 	$position   = 0;
@@ -724,7 +869,7 @@ function boostify_blocks_render_breadcrumb( $attributes, $content, $block ) {
 
 		$inner_html = '';
 		if ( $is_home && $show_home_icon ) {
-			$inner_html .= $home_icon_svg;
+			$inner_html .= $home_icon_html;
 		}
 
 		if ( '' !== $label ) {

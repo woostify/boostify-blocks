@@ -15,6 +15,7 @@ type ContentAttributes = Pick<
 	| "showHome"
 	| "homeLabel"
 	| "showHomeIcon"
+	| "homeIcon"
 	| "showShop"
 	| "showCategories"
 	| "showCurrent"
@@ -29,6 +30,7 @@ const BreadcrumbServerPreview: ComponentType<{
 	block: string;
 	attributes: ContentAttributes;
 	urlQueryArgs: Record<string, number>;
+	httpMethod?: "GET" | "POST";
 	EmptyResponsePlaceholder: ComponentType;
 	ErrorResponsePlaceholder: ComponentType;
 }> = ServerSideRender;
@@ -55,6 +57,7 @@ export default function Preview({
 		showHome,
 		homeLabel,
 		showHomeIcon,
+		homeIcon,
 		showShop,
 		showCategories,
 		showCurrent,
@@ -83,10 +86,12 @@ export default function Preview({
 		<BreadcrumbServerPreview
 			key={targetPostId}
 			block={metadata.name}
+			httpMethod="POST"
 			attributes={{
 				showHome,
 				homeLabel,
 				showHomeIcon,
+				...(homeIcon ? { homeIcon } : {}),
 				...(showShop ? { showShop: true } : {}),
 				...(showCategories === false ? { showCategories: false } : {}),
 				showCurrent,

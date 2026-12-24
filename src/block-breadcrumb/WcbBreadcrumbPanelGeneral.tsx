@@ -8,6 +8,10 @@ import {
 import type { BlockEditProps } from "@wordpress/blocks";
 import { __ } from "@wordpress/i18n";
 import MyTextAlignControl from "../components/controls/MyTextAlignControl/MyTextAlignControl";
+import { DEFAULT_MEDIA_UPLOAD } from "../components/controls/MyMediaUploadCheck";
+import SelecIcon, {
+	type MyIcon,
+} from "../components/controls/SelectIcon/SelecIcon";
 import useGetDeviceType from "../hooks/useGetDeviceType";
 import type { BreadcrumbAttributes } from "./attributes";
 
@@ -18,6 +22,13 @@ type Props = Pick<
 
 const SEPARATOR_PRESETS = ["/", ">", "›", "»", "•", "—"] as const;
 
+const DEFAULT_HOME_ICON: MyIcon = {
+	type: "icon",
+	iconName: "lni-home",
+	imageData: DEFAULT_MEDIA_UPLOAD,
+	svgCode: "",
+};
+
 export default function WcbBreadcrumbPanelGeneral({
 	attributes,
 	setAttributes,
@@ -27,12 +38,14 @@ export default function WcbBreadcrumbPanelGeneral({
 		showHome,
 		homeLabel,
 		showHomeIcon,
+		homeIcon,
 		showShop = false,
 		showCategories = true,
 		showCurrent,
 		separator,
 		alignment = { Desktop: "" },
 	} = attributes;
+	const activeHomeIcon: MyIcon = homeIcon ?? DEFAULT_HOME_ICON;
 	const currentAlignment =
 		alignment[device] ||
 		(device === "Mobile" ? alignment.Tablet : undefined) ||
@@ -65,6 +78,23 @@ export default function WcbBreadcrumbPanelGeneral({
 							setAttributes({ showHomeIcon: nextShowHomeIcon })
 						}
 					/>
+					{showHomeIcon && (
+						<div className="mt-2">
+							<SelecIcon
+								isCompact
+								label={__("Home icon", "boostify-blocks")}
+								iconData={activeHomeIcon}
+								onChange={(nextIcon) => {
+									const isClearedOrDefault =
+										nextIcon.type === "icon" &&
+										(!nextIcon.iconName || nextIcon.iconName === "lni-home");
+									setAttributes({
+										homeIcon: isClearedOrDefault ? undefined : nextIcon,
+									});
+								}}
+							/>
+						</div>
+					)}
 				</div>
 			)}
 			<ToggleControl

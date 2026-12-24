@@ -4,6 +4,7 @@ import type { MyZIndexControlData } from "../components/controls/MyZIndexControl
 import type { HasResponsive } from "../components/controls/MyBackgroundControl/types";
 import type { MyLinkColorControlData } from "../components/controls/MyLinkColorControl/MyLinkColorControl";
 import type { MyTypographyControlData } from "../components/controls/MyTypographyControl/types";
+import type { MyIcon } from "../components/controls/SelectIcon/SelecIcon";
 import type { WCB_HEADING_PANEL_DIMENSION } from "../block-heading/WcbHeadingPanelDimension";
 import metadata from "./block.json";
 
@@ -17,6 +18,7 @@ export interface BreadcrumbAttributes {
 	showHome: boolean;
 	homeLabel: string;
 	showHomeIcon: boolean;
+	homeIcon?: MyIcon;
 	showShop?: boolean;
 	showCategories?: boolean;
 	showCurrent: boolean;

@@ -34,8 +34,22 @@
 	.wcb-breadcrumb__home-icon {
 		width: 1em;
 		height: 1em;
+		font-size: 1em;
+		line-height: 1;
 		flex-shrink: 0;
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.wcb-breadcrumb__home-icon--image {
+		object-fit: contain;
+	}
+
+	.wcb-breadcrumb__home-icon--svg svg {
+		width: 100%;
+		height: 100%;
+		display: block;
 	}
 
 	.wcb-breadcrumb__placeholder {

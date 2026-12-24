@@ -44,6 +44,9 @@
       "type": "boolean",
       "default": false
     },
+    "homeIcon": {
+      "type": "object"
+    },
     "showShop": {
       "type": "boolean"
     },
