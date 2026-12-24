@@ -1442,9 +1442,22 @@ class WCB_Block_Helper extends WCB_CSS_Utility {
 			}
 		}
 
-		// Then media query groups, sorted.
+		// Desktop-first rules must put narrower overrides last, even if an
+		// earlier block generated only a mobile rule. Keep other query types in place.
 		unset( $groups[''] );
-		foreach ( $groups as $media_query => $selectors ) {
+		$max_widths = array();
+		foreach ( array_keys( $groups ) as $query ) {
+			if ( preg_match( '/^@media\s*\(\s*max-width\s*:\s*(\d+(?:\.\d+)?)px\s*\)$/i', $query, $matches ) ) {
+				$max_widths[ $query ] = (float) $matches[1];
+			}
+		}
+		arsort( $max_widths, SORT_NUMERIC );
+		$max_width_order = array_keys( $max_widths );
+		foreach ( array_keys( $groups ) as $media_query ) {
+			if ( isset( $max_widths[ $media_query ] ) ) {
+				$media_query = array_shift( $max_width_order );
+			}
+			$selectors = $groups[ $media_query ];
 			if ( empty( $selectors ) ) {
 				continue;
 			}
