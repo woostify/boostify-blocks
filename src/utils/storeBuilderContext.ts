@@ -18,18 +18,6 @@ export type StoreBuilderTemplateType =
 interface BoostifyBlocksEditorContext {
 	postType: string;
 	templateType: string;
-	/** Woostify Pro's Compare module. */
-	compare?: {
-		enabled: boolean;
-		/** A compare page is chosen: an added product's button opens it. */
-		hasPage: boolean;
-		/** Empty when Woostify Pro's Compare module is not installed. */
-		settingsUrl: string;
-	};
-}
-
-export function getCompareContext() {
-	return window.boostifyBlocksEditorContext?.compare;
 }
 
 declare global {
