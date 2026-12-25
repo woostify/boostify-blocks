@@ -36,7 +36,7 @@ const BlockCardGrid: FC<BlockCardGridProps> = ({
 					<DynamicIcon name={block.icon} blockName={block.name} size={22} />
 				</div>
 
-				{/* Title, Badges, Category */}
+				{/* Title, Category, Badges */}
 				<div className="bb-card-info">
 					<div className="bb-card-title-row">
 						<span
@@ -45,6 +45,9 @@ const BlockCardGrid: FC<BlockCardGridProps> = ({
 						>
 							{block.title}
 						</span>
+					</div>
+					<div className="bb-card-category">
+						<span>{block.category}</span>
 
 						{block.isNew && (
 							<span className="bb-badge-new">
@@ -57,9 +60,6 @@ const BlockCardGrid: FC<BlockCardGridProps> = ({
 								PRO
 							</span>
 						)}
-					</div>
-					<div className="bb-card-category">
-						{block.category}
 					</div>
 				</div>
 

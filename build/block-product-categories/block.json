@@ -1,0 +1,83 @@
+{
+  "apiVersion": 3,
+  "name": "boostify-blocks/product-categories",
+  "title": "Product Categories",
+  "category": "boostify-blocks",
+  "icon": "category",
+  "description": "Display the categories assigned to the current WooCommerce product.",
+  "keywords": [
+    "woocommerce",
+    "categories",
+    "product meta"
+  ],
+  "textdomain": "boostify-blocks",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "attributes": {
+    "advance_motionEffect": {
+      "type": "object"
+    },
+    "advance_responsiveCondition": {
+      "type": "object"
+    },
+    "advance_zIndex": {
+      "type": "object"
+    },
+    "uniqueId": {
+      "type": "string"
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": true
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "separator": {
+      "type": "string",
+      "default": ", "
+    },
+    "linkCategories": {
+      "type": "boolean",
+      "default": true
+    },
+    "excludeCategories": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "categoryLevel": {
+      "type": "string",
+      "enum": [
+        "all",
+        "top_level",
+        "leaf"
+      ]
+    },
+    "alignment": {
+      "type": "object"
+    },
+    "typography": {
+      "type": "object"
+    },
+    "textColor": {
+      "type": "string"
+    },
+    "linkColor": {
+      "type": "object"
+    },
+    "styles_dimensions": {
+      "type": "object"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}
