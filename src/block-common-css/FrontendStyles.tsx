@@ -129,6 +129,10 @@ const classes: {
 		C: React.lazy(() => import("../block-icon/GlobalCss")),
 	},
 	{
+		D: ".wcb-product-price__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-product-price/GlobalCss")),
+	},
+	{
 		D: ".wcb-product-categories__wrap.wcb-update-div",
 		C: React.lazy(() => import("../block-product-categories/GlobalCss")),
 	},
