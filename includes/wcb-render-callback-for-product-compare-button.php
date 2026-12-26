@@ -94,10 +94,14 @@ function boostify_blocks_render_product_compare_button( $attributes, $content, $
 
 	$icon = '';
 	if ( $show_icon ) {
+		// Icon only: the tooltip is on the icon of each state, not on the button.
+		// The script changes the state on click, and CSS shows the right icon.
 		$icon = sprintf(
-			'<span class="wcb-compare-button__icon" aria-hidden="true"><span class="compare-icon compare-icon-loop">%1$s</span><span class="compare-icon compare-icon-check">%2$s</span></span>',
+			'<span class="wcb-compare-button__icon" aria-hidden="true"><span class="compare-icon compare-icon-loop"%3$s>%1$s</span><span class="compare-icon compare-icon-check"%4$s>%2$s</span></span>',
 			boostify_blocks_get_compare_icon( 'loop' ),
-			boostify_blocks_get_compare_icon( 'check' )
+			boostify_blocks_get_compare_icon( 'check' ),
+			$show_text ? '' : ' title="' . esc_attr( $text ) . '"',
+			$show_text ? '' : ' title="' . esc_attr( $active_text ) . '"'
 		);
 	}
 	// Both texts are printed; CSS shows the one of the button's state. A hidden
@@ -115,19 +119,17 @@ function boostify_blocks_render_product_compare_button( $attributes, $content, $
 	// one, every click adds or removes: a button.
 	if ( '' !== $page_url ) {
 		$button = sprintf(
-			'<a href="%1$s" class="%2$s" data-pid="%3$d" rel="nofollow"%4$s>%5$s</a>',
+			'<a href="%1$s" class="%2$s" data-pid="%3$d" rel="nofollow">%4$s</a>',
 			esc_url( $page_url ),
 			esc_attr( $button_class ),
 			$product_id,
-			$show_text ? '' : ' title="' . esc_attr( $text ) . '"',
 			$inner
 		);
 	} else {
 		$button = sprintf(
-			'<button type="button" class="%1$s" data-pid="%2$d"%3$s>%4$s</button>',
+			'<button type="button" class="%1$s" data-pid="%2$d">%3$s</button>',
 			esc_attr( $button_class ),
 			$product_id,
-			$show_text ? '' : ' title="' . esc_attr( $text ) . '"',
 			$inner
 		);
 	}

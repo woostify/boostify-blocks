@@ -10,3 +10,21 @@
 :where(.editor-styles-wrapper .wp-block-boostify-blocks-product-compare-button) .wcb-compare-button__button:where(.active) {
 	color: #4644b7;
 }
+
+// Full width, so the alignment of the button inside shows.
+.wp-block-boostify-blocks-product-compare-button > .components-disabled {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+// Woostify's icons carry their own black fill.
+:where(.editor-styles-wrapper .wp-block-boostify-blocks-product-compare-button) .wcb-compare-button__icon {
+
+	:where(svg, svg path) {
+		fill: currentcolor;
+	}
+
+	:where(.woostify-svg-icon) {
+		display: inline-flex;
+	}
+}

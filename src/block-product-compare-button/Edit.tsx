@@ -92,7 +92,19 @@ export default function Edit({
 		activeText,
 		alignment,
 	} = attributes;
-	const props = useBlockProps({ className: uniqueId });
+	// The same classes as the server rendered wrapper, which is inside this one.
+	const classes = [uniqueId, `wcb-compare-button--${appearance}`];
+	if (showIcon && !showText) {
+		classes.push("wcb-compare-button--icon-only");
+	}
+	for (const device of ["Desktop", "Tablet", "Mobile"] as const) {
+		if (alignment?.[device]) {
+			classes.push(
+				`wcb-compare-button-${device.toLowerCase()}-${alignment[device]}`,
+			);
+		}
+	}
+	const props = useBlockProps({ className: classes.join(" ") });
 
 	function renderTab({ name }: InspectorControlsTabs[number]) {
 		switch (name) {
