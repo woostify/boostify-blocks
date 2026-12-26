@@ -1,8 +1,7 @@
 import { CSSObject } from "@emotion/react";
 import { MyTypographyControlData } from "../components/controls/MyTypographyControl/types";
-import { DEMO_BOOSTIFYBLOCKS_GLOBAL_VARIABLES } from "../________";
 import { loadGoogleFont } from "./font";
-import checkResponsiveValueForOptimizeCSS from "./checkResponsiveValueForOptimizeCSS";
+import getResponsiveStyleObject from "./getResponsiveStyleObject";
 
 export type TypographyDeviceType = "Desktop" | "Tablet" | "Mobile";
 
@@ -55,7 +54,6 @@ const getTypographyStyles = ({
 		loadGoogleFont(effectiveFontFamily);
 	}
 
-	const { media_desktop, media_tablet } = DEMO_BOOSTIFYBLOCKS_GLOBAL_VARIABLES;
 	//
 	const fontSize_Desktop = fontSizes?.Desktop;
 	const fontSize_Tablet = fontSizes?.Tablet || fontSize_Desktop;
@@ -68,36 +66,6 @@ const getTypographyStyles = ({
 	const letterSpacing_Desktop = letterSpacing?.Desktop;
 	const letterSpacing_Tablet = letterSpacing?.Tablet || letterSpacing_Desktop;
 	const letterSpacing_Mobile = letterSpacing?.Mobile || letterSpacing_Tablet;
-	//
-
-	//
-	const {
-		mobile_v: fontSize_Mobile_new,
-		tablet_v: fontSize_Tablet_new,
-		desktop_v: fontSize_Desktop_new,
-	} = checkResponsiveValueForOptimizeCSS({
-		mobile_v: fontSize_Mobile,
-		tablet_v: fontSize_Tablet,
-		desktop_v: fontSize_Desktop,
-	});
-	const {
-		mobile_v: lineHeight_Mobile_new,
-		tablet_v: lineHeight_Tablet_new,
-		desktop_v: lineHeight_Desktop_new,
-	} = checkResponsiveValueForOptimizeCSS({
-		mobile_v: lineHeight_Mobile,
-		tablet_v: lineHeight_Tablet,
-		desktop_v: lineHeight_Desktop,
-	});
-	const {
-		mobile_v: letterSpacing_Mobile_new,
-		tablet_v: letterSpacing_Tablet_new,
-		desktop_v: letterSpacing_Desktop_new,
-	} = checkResponsiveValueForOptimizeCSS({
-		mobile_v: letterSpacing_Mobile,
-		tablet_v: letterSpacing_Tablet,
-		desktop_v: letterSpacing_Desktop,
-	});
 	//
 
 	const isDefaultAppearance =
@@ -148,29 +116,24 @@ const getTypographyStyles = ({
 	return {
 		[`${className}`]: {
 			...baseStyles,
-			//
-			fontSize: fontSize_Mobile_new ?? undefined,
-			lineHeight: lineHeight_Mobile_new ?? undefined,
-			letterSpacing: letterSpacing_Mobile_new ?? undefined,
-			[`@media (min-width: ${media_tablet})`]:
-				fontSize_Tablet_new || lineHeight_Tablet_new || letterSpacing_Tablet_new
-					? {
-							fontSize: fontSize_Tablet_new ?? undefined,
-							lineHeight: lineHeight_Tablet_new ?? undefined,
-							letterSpacing: letterSpacing_Tablet_new ?? undefined,
-					  }
-					: undefined,
-			[`@media (min-width: ${media_desktop})`]:
-				fontSize_Desktop_new ||
-				lineHeight_Desktop_new ||
-				letterSpacing_Desktop_new
-					? {
-							fontSize: fontSize_Desktop_new ?? undefined,
-							lineHeight: lineHeight_Desktop_new ?? undefined,
-							letterSpacing: letterSpacing_Desktop_new ?? undefined,
-					  }
-					: undefined,
-		},
+			...getResponsiveStyleObject({
+				fontSize: {
+					Desktop: fontSize_Desktop,
+					Tablet: fontSize_Tablet,
+					Mobile: fontSize_Mobile,
+				},
+				lineHeight: {
+					Desktop: lineHeight_Desktop,
+					Tablet: lineHeight_Tablet,
+					Mobile: lineHeight_Mobile,
+				},
+				letterSpacing: {
+					Desktop: letterSpacing_Desktop,
+					Tablet: letterSpacing_Tablet,
+					Mobile: letterSpacing_Mobile,
+				},
+			}),
+		} as CSSObject,
 	};
 };
 
