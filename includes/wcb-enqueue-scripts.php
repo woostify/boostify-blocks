@@ -193,7 +193,6 @@ add_action( 'enqueue_block_editor_assets', function() {
     // Store Builder context (Woostify Pro): which template type is being edited.
     // Context blocks (single product, shop...) are only offered in the inserter
     // of the matching template type. See src/utils/storeBuilderContext.ts.
-<<<<<<< HEAD
     $editor_post   = get_post();
     $editor_context = array(
         'postType'     => $editor_post ? $editor_post->post_type : '',
@@ -204,12 +203,6 @@ add_action( 'enqueue_block_editor_assets', function() {
             'hasPage'     => function_exists( 'boostify_blocks_get_compare_page_url' ) && '' !== boostify_blocks_get_compare_page_url(),
             'settingsUrl' => class_exists( 'Woostify_Compare' ) ? admin_url( 'admin.php?page=compare-settings' ) : '',
         ),
-=======
-    $editor_post    = get_post();
-    $editor_context = array(
-        'postType'     => $editor_post ? $editor_post->post_type : '',
-        'templateType' => ( $editor_post && 'wst_template' === $editor_post->post_type ) ? (string) get_post_meta( $editor_post->ID, '_wst_type', true ) : '',
->>>>>>> 62c3baca00cf993c82dbd5315c2a74d905ab21b2
     );
     wp_add_inline_script(
         'wp-blocks',

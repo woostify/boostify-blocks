@@ -1,0 +1,79 @@
+// The preview is server rendered: its tab titles switch tabs (see Edit.tsx),
+// everything else inside does not react.
+.wcb-product-tabs-editor-preview {
+	.wcb-product-tabs__panel a,
+	.wcb-product-tabs__panel button,
+	.wcb-product-tabs__panel input,
+	.wcb-product-tabs__panel select,
+	.wcb-product-tabs__panel textarea {
+		pointer-events: none;
+	}
+}
+
+// The editor loads neither WooCommerce's single product script and styles nor
+// the theme's: the reviews form shows its raw markup. Draw it as on the
+// frontend. The button colors come from the theme (see
+// boostify_blocks_product_tabs_editor_vars()).
+.wcb-product-tabs-editor-preview {
+	.star-rating {
+		position: relative;
+		display: inline-block;
+		width: 84px;
+		height: 16px;
+		overflow: hidden;
+		font-family: star;
+		font-size: 16px;
+		line-height: 16px;
+		vertical-align: middle;
+
+		&::before {
+			content: "SSSSS";
+			position: absolute;
+			top: 0;
+			left: 0;
+			opacity: 0.5;
+		}
+
+		> span {
+			position: absolute;
+			top: 0;
+			left: 0;
+			overflow: hidden;
+			font-size: 0;
+			white-space: nowrap;
+
+			&::before {
+				content: "SSSSS";
+				font-size: 16px;
+				color: #ffc400;
+			}
+		}
+	}
+
+	// WooCommerce's script swaps the rating select for stars.
+	.comment-form-rating {
+		select {
+			display: none;
+		}
+
+		&::after {
+			content: "SSSSS";
+			display: block;
+			font-family: star;
+			font-size: 16px;
+			letter-spacing: 5px;
+		}
+	}
+
+	.form-submit .submit {
+		min-width: 130px;
+		height: 50px;
+		padding: 0 15px;
+		border: 0;
+		border-radius: var(--wcb-editor-button-radius, 0);
+		background-color: var(--wcb-editor-button-bg, #1e1e1e);
+		color: var(--wcb-editor-button-color, #fff);
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+}

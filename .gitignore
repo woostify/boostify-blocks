@@ -37,6 +37,5 @@ tailwindcss-windows-x64.exe
 
 knowledge-base/
 
-*.claude
-
 .env.local
+.claude
