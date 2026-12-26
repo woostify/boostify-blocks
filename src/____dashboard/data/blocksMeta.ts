@@ -28,6 +28,24 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		icon: "lni-restaurant",
 		demoSlug: "products",
 	},
+	"boostify-blocks/product-price": {
+		cat: "Content",
+		icon: "lni-dollar",
+		isNew: true,
+		demoSlug: "product-price",
+	},
+	"boostify-blocks/product-categories": {
+		cat: "Content",
+		icon: "lni-folder",
+		isNew: true,
+		demoSlug: "product-categories",
+	},
+	"boostify-blocks/product-title": {
+		cat: "Content",
+		icon: "lni-tag",
+		isNew: true,
+		demoSlug: "product-title",
+	},
 	"boostify-blocks/buttons": {
 		cat: "Content",
 		icon: "lni-page-break",
