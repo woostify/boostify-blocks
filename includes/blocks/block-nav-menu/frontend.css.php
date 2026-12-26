@@ -104,7 +104,7 @@ if ( ! empty( $submenu['typography'] ) ) {
 	WCB_Block_Helper::add_typography_css( $css, $sub_link_sel, $submenu['typography'] );
 }
 if ( ! empty( $submenu['border'] ) ) {
-	WCB_Block_Helper::add_border_css( $css, $submenu_sel, $submenu['border'], true, true, true );
+	WCB_Block_Helper::add_border_css( $css, $submenu_sel, $submenu['border'], true, true, false );
 }
 
 // =====================================================================

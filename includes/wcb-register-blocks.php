@@ -13,7 +13,6 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-stock.p
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-description.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-rating.php';
-require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-product-images.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-price.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-categories.php';
