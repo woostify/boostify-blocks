@@ -3,6 +3,7 @@ import Edit from "./Edit";
 import metadata from "./block.json";
 import { isStoreBuilderTemplate } from "../utils/storeBuilderContext";
 import "./style.scss";
+import "./editor.scss";
 
 const productLabelIcon = (
 	<svg

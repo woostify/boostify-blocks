@@ -1,0 +1,36 @@
+{
+	"apiVersion": 2,
+	"name": "boostify-blocks/product-stock",
+	"title": "Product Stock",
+	"category": "boostify-blocks",
+	"icon": "archive",
+	"description": "Display the stock status of the current WooCommerce product.",
+	"keywords": ["woocommerce", "product", "stock", "availability", "inventory"],
+	"textdomain": "boostify-blocks",
+	"usesContext": ["postId", "postType"],
+	"attributes": {
+		"uniqueId": { "type": "string" },
+		"showInStock": { "type": "boolean", "default": true },
+		"inStockText": { "type": "string", "default": "" },
+		"showLowStock": { "type": "boolean", "default": true },
+		"lowStockText": { "type": "string", "default": "" },
+		"showBackorder": { "type": "boolean", "default": true },
+		"backorderText": { "type": "string", "default": "" },
+		"showOutOfStock": { "type": "boolean", "default": true },
+		"outOfStockText": { "type": "string", "default": "" },
+		"marker": {
+			"type": "string",
+			"enum": ["none", "dot", "icon"],
+			"default": "icon"
+		},
+		"alignment": { "type": "object" },
+		"styles_text": { "type": "object" },
+		"styles_marker": { "type": "object" },
+		"styles_colors": { "type": "object" },
+		"styles_dimensions": { "type": "object" }
+	},
+	"supports": { "html": false, "anchor": true },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

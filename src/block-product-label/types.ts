@@ -4,7 +4,17 @@ import type { WCB_HEADING_PANEL_DIMENSION } from "../block-heading/WcbHeadingPan
 
 export type LabelAlignment = "" | "left" | "center" | "right";
 export type LabelLayout = "inline" | "stacked";
-export type LabelShape = "square" | "rounded" | "pill" | "circle";
+/** The label styles of Woostify Pro's Product Label add-on. */
+export type LabelShape =
+	| "circle"
+	| "square"
+	| "rounded"
+	| "pill"
+	| "leaf"
+	| "parallelogram"
+	| "teardrop"
+	| "ribbon"
+	| "tag-left";
 export type LabelType = "sale" | "outOfStock" | "new" | "featured" | "custom";
 
 export interface LabelColors {

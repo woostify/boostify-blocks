@@ -445,8 +445,9 @@ class WCB_Assets_Generator {
 			return array();
 		}
 
-		$post_types = get_post_types( array( 'public' => true ) );
-		$post_types = array_values( array_unique( $post_types ) );
+		/** Filters the post types scanned when regenerating Boostify assets. */
+		$post_types = apply_filters( 'boostify_blocks_asset_post_types', get_post_types( array( 'public' => true ) ) );
+		$post_types = array_values( array_intersect( get_post_types(), (array) $post_types ) );
 
 		if ( empty( $post_types ) ) {
 			return array();

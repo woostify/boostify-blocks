@@ -150,7 +150,7 @@ function boostify_blocks_render_product_label( $attributes, $content, $block ) {
 
 	$layout    = 'stacked' === ( $attributes['layout'] ?? '' ) ? 'stacked' : 'inline';
 	$shape     = $attributes['shape'] ?? '';
-	$shape     = in_array( $shape, array( 'square', 'pill', 'circle' ), true ) ? $shape : 'rounded';
+	$shape     = in_array( $shape, array( 'circle', 'square', 'pill', 'leaf', 'parallelogram', 'teardrop', 'ribbon', 'tag-left' ), true ) ? $shape : 'rounded';
 	$classes   = array( 'wcb-product-label-layout-' . $layout, 'wcb-product-label-shape-' . $shape );
 	$unique_id = $attributes['uniqueId'] ?? '';
 	if ( is_string( $unique_id ) && preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {

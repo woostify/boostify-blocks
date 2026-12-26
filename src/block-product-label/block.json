@@ -32,7 +32,17 @@
 		},
 		"shape": {
 			"type": "string",
-			"enum": ["square", "rounded", "pill", "circle"],
+			"enum": [
+				"circle",
+				"square",
+				"rounded",
+				"pill",
+				"leaf",
+				"parallelogram",
+				"teardrop",
+				"ribbon",
+				"tag-left"
+			],
 			"default": "rounded"
 		},
 		"alignment": { "type": "object" },

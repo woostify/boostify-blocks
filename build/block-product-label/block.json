@@ -82,10 +82,15 @@
     "shape": {
       "type": "string",
       "enum": [
+        "circle",
         "square",
         "rounded",
         "pill",
-        "circle"
+        "leaf",
+        "parallelogram",
+        "teardrop",
+        "ribbon",
+        "tag-left"
       ],
       "default": "rounded"
     },

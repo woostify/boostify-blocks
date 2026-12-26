@@ -7,6 +7,7 @@ import {
 } from "@wordpress/components";
 import type { BlockEditProps } from "@wordpress/blocks";
 import { __ } from "@wordpress/i18n";
+import { escape } from "lodash";
 import MyRadioGroup, {
 	type MyRadioItem,
 } from "../components/controls/MyRadioGroup";
@@ -33,11 +34,75 @@ const LAYOUT_PLANS: MyRadioItem<LabelLayout>[] = [
 	{ icon: __("Inline", "boostify-blocks"), name: "inline" },
 	{ icon: __("Stacked", "boostify-blocks"), name: "stacked" },
 ];
+const shapeIcon = (label: string, shape: string) =>
+	`<svg width="40" height="24" viewBox="0 0 40 24" role="img" aria-label="${escape(
+		label,
+	)}" xmlns="http://www.w3.org/2000/svg">${shape}</svg>`;
+/** Same order as the add-on's shape picker. */
 const SHAPE_PLANS: MyRadioItem<LabelShape>[] = [
-	{ icon: __("Square", "boostify-blocks"), name: "square" },
-	{ icon: __("Rounded", "boostify-blocks"), name: "rounded" },
-	{ icon: __("Pill", "boostify-blocks"), name: "pill" },
-	{ icon: __("Circle", "boostify-blocks"), name: "circle" },
+	{
+		name: "circle",
+		icon: shapeIcon(
+			__("Circle", "boostify-blocks"),
+			'<circle cx="20" cy="12" r="11" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "square",
+		icon: shapeIcon(
+			__("Square", "boostify-blocks"),
+			'<rect x="4" y="4" width="32" height="16" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "rounded",
+		icon: shapeIcon(
+			__("Rounded", "boostify-blocks"),
+			'<rect x="4" y="4" width="32" height="16" rx="3" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "pill",
+		icon: shapeIcon(
+			__("Pill", "boostify-blocks"),
+			'<rect x="4" y="4" width="32" height="16" rx="8" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "leaf",
+		icon: shapeIcon(
+			__("Leaf", "boostify-blocks"),
+			'<path d="M6 4Q20 0 34 4Q38 12 34 20Q20 24 6 20Q2 12 6 4Z" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "parallelogram",
+		icon: shapeIcon(
+			__("Parallelogram", "boostify-blocks"),
+			'<path d="M11 4h25l-7 16H4Z" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "teardrop",
+		icon: shapeIcon(
+			__("Teardrop", "boostify-blocks"),
+			'<path d="M20 1C26.3 1 31 7.3 31 13.6C31 18.3 26.3 23 20 23C13.7 23 9 18.3 9 13.6C9 7.3 13.7 1 20 1Z" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "ribbon",
+		icon: shapeIcon(
+			__("Ribbon", "boostify-blocks"),
+			'<path d="M4 4h32l-5 8 5 8H4Z" fill="currentColor"/>',
+		),
+	},
+	{
+		name: "tag-left",
+		icon: shapeIcon(
+			__("Tag left", "boostify-blocks"),
+			'<path d="M11 4h25v16H11l-7-8Z" fill="currentColor"/>',
+		),
+	},
 ];
 
 export default function WcbProductLabelPanelContent({
@@ -168,7 +233,7 @@ export default function WcbProductLabelPanelContent({
 					/>
 					<MyRadioGroup
 						hasResponsive={false}
-						isWrap
+						contentClassName="wcb-product-label-shapes mt-3"
 						label={__("Shape", "boostify-blocks")}
 						value={attributes.shape}
 						plans={SHAPE_PLANS}
