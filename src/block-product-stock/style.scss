@@ -1,0 +1,83 @@
+$justify: (
+	left: flex-start,
+	center: center,
+	right: flex-end,
+);
+$svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E";
+$statuses: (
+	in-stock: (
+		color: #15803d,
+		icon: "%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.7 2.7L16 9.5'/%3E",
+	),
+	low-stock: (
+		color: #b45309,
+		icon: "%3Cpath d='M12 4L2.8 20h18.4zM12 10v4.5M12 17.2v.1'/%3E",
+	),
+	on-backorder: (
+		color: #1d4ed8,
+		icon: "%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.2 2'/%3E",
+	),
+	out-of-stock: (
+		color: #b91c1c,
+		icon: "%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E",
+	),
+);
+
+@mixin wcb-product-stock-align($device) {
+	@each $alignment, $position in $justify {
+		.wp-block-boostify-blocks-product-stock.wcb-product-stock-#{$device}-#{$alignment} .wcb-product-stock__status {
+			justify-content: $position;
+			text-align: $alignment;
+		}
+	}
+}
+
+.wp-block-boostify-blocks-product-stock {
+
+	.wcb-product-stock__status {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		// The Dimension panel owns the spacing, on the wrapper.
+		margin: 0;
+		font-weight: 500;
+	}
+
+	// The marker is decorative: the text carries the status. :where() keeps these
+	// rules weaker than the block's own marker size, whatever the load order.
+	&:where(.wcb-product-stock-marker-dot) .wcb-product-stock__status::before,
+	&:where(.wcb-product-stock-marker-icon) .wcb-product-stock__status::before {
+		content: "";
+		flex: none;
+		width: 1em;
+		height: 1em;
+		background-color: currentcolor;
+	}
+
+	&:where(.wcb-product-stock-marker-dot) .wcb-product-stock__status::before {
+		font-size: 8px;
+		border-radius: 50%;
+	}
+
+	&:where(.wcb-product-stock-marker-icon) .wcb-product-stock__status::before {
+		font-size: 18px;
+		mask: var(--wcb-stock-icon) center / contain no-repeat;
+	}
+
+	@each $status, $style in $statuses {
+		.wcb-product-stock__status.is-#{$status} {
+			--wcb-stock-icon: url("#{$svg}#{map-get($style, icon)}%3C/svg%3E");
+			color: map-get($style, color);
+		}
+	}
+}
+
+@include wcb-product-stock-align(desktop);
+
+@media (max-width: 1024px) {
+	@include wcb-product-stock-align(tablet);
+}
+
+@media (max-width: 767px) {
+	@include wcb-product-stock-align(mobile);
+}
