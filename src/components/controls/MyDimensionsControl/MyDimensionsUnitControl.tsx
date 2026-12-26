@@ -85,6 +85,7 @@ const SideSlider: FC<{
 interface Props {
 	label?: React.ReactNode;
 	values: Partial<DimensionSettings>;
+	inheritedValues?: Partial<DimensionSettings>;
 	onChange: (values: DimensionSettings) => void;
 	min?: number;
 	allowReset?: boolean;
@@ -93,6 +94,7 @@ interface Props {
 const MyDimensionsUnitControl: FC<Props> = ({
 	label,
 	values = {},
+	inheritedValues,
 	onChange,
 	min = 0,
 	allowReset = true,
@@ -100,15 +102,21 @@ const MyDimensionsUnitControl: FC<Props> = ({
 	styles.useInjectStyles();
 
 	const hasInitialValue = isValuesDefined(values);
-	const [isLinked, setIsLinked] = useState(!hasInitialValue || !isMixedValues(values));
-	const [isDirty, setIsDirty] = useState(hasInitialValue);
-
-	const merged: DimensionSettings = {
+	const saved: DimensionSettings = {
 		top: values.top ?? "",
 		right: values.right ?? "",
 		bottom: values.bottom ?? "",
 		left: values.left ?? "",
 	};
+	const merged = { ...saved };
+	for (const { key } of SIDES) {
+		if (merged[key] === "") {
+			merged[key] = inheritedValues?.[key] ?? "";
+		}
+	}
+	const initialValues = inheritedValues ? merged : values;
+	const [isLinked, setIsLinked] = useState(!isValuesDefined(initialValues) || !isMixedValues(initialValues));
+	const [isDirty, setIsDirty] = useState(hasInitialValue);
 
 	const allValue = getAllValue(merged);
 	const isMixed = isValuesDefined(merged) && isMixedValues(merged);
@@ -130,7 +138,7 @@ const MyDimensionsUnitControl: FC<Props> = ({
 	};
 
 	const handleSideChange = (side: Side, value: string) => {
-		onChange({ ...merged, [side]: clampToMin(value) });
+		onChange({ ...saved, [side]: clampToMin(value) });
 		setIsDirty(true);
 	};
 
@@ -154,7 +162,7 @@ const MyDimensionsUnitControl: FC<Props> = ({
 							variant="secondary"
 							isSmall
 							onClick={handleReset}
-							disabled={!isDirty}
+							disabled={!(inheritedValues ? hasInitialValue : isDirty)}
 						>
 							{__("Reset", "boostify-blocks")}
 						</Button>

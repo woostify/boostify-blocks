@@ -11,6 +11,14 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-products.
 require BOOSTIFY_BLOCKS_PATH . 'includes/woo/wcb-product-context.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-stock.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-description.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-rating.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-product-images.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-price.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-categories.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-meta.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-title.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-ajax-for-block-form.php';
 // 
 
@@ -65,6 +73,48 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 [
                     'render_callback' => 'boostify_blocks_render_product_stock',
                     'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-stock'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-description',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_description',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-description'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-rating',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_rating',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-rating'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ],
+            );
+            register_block_type(
+                    BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-price',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_price',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-price'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-categories',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_categories',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-categories'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-meta',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_meta',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-meta'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-title',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_title',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-title'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
                 ]
             );
             register_block_type(
@@ -154,6 +204,16 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                     ),
                     "render_callback"     => "boostify_blocks_block_products_render_callback",
                     "ancestor"            => (($boostify_blocks_enable_disable['boostify-blocks/products'] ?? "") !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                    "view_script_handles" => []
+                ]
+            );
+
+            // PRODUCT IMAGES BLOCK (Store Builder: single product template).
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-images',
+                [
+                    "render_callback"     => "boostify_blocks_block_product_images_render_callback",
+                    "ancestor"            => (($boostify_blocks_enable_disable['boostify-blocks/product-images'] ?? "") !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
                     "view_script_handles" => []
                 ]
             );

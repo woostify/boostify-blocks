@@ -197,12 +197,15 @@ add_action( 'enqueue_block_editor_assets', function() {
     $editor_context = array(
         'postType'     => $editor_post ? $editor_post->post_type : '',
         'templateType' => ( $editor_post && 'wst_template' === $editor_post->post_type ) ? (string) get_post_meta( $editor_post->ID, '_wst_type', true ) : '',
+<<<<<<< HEAD
         // Woostify Pro features some blocks build on. See src/utils/storeBuilderContext.ts.
         'compare'      => array(
             'enabled'     => function_exists( 'boostify_blocks_is_compare_enabled' ) && boostify_blocks_is_compare_enabled(),
             'hasPage'     => function_exists( 'boostify_blocks_get_compare_page_url' ) && '' !== boostify_blocks_get_compare_page_url(),
             'settingsUrl' => class_exists( 'Woostify_Compare' ) ? admin_url( 'admin.php?page=compare-settings' ) : '',
         ),
+=======
+>>>>>>> b7ee65d6f4cc2b420b0adbaf38522b6c7dae2cdc
     );
     wp_add_inline_script(
         'wp-blocks',
@@ -373,6 +376,8 @@ function boostify_blocks_resolve_css_font_family( string $raw_font ): string {
  *     opts: array,
  *     body_font_css: string,
  *     heading_font_css: string,
+ *     body_weight: string,
+ *     heading_weight: string,
  *     google_fonts: string[]
  * }|null
  */
@@ -407,6 +412,8 @@ function boostify_blocks_get_woostify_typography_context(): ?array {
         'opts'             => $opts,
         'body_font_css'    => $body_font_css,
         'heading_font_css' => $heading_font_css,
+        'body_weight'      => ! empty( $opts['body_font_weight'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['body_font_weight'] ) : '400',
+        'heading_weight'   => ! empty( $opts['heading_font_weight'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['heading_font_weight'] ) : '600',
         'google_fonts'     => array_values( array_unique( $google_fonts ) ),
     );
 }
@@ -432,7 +439,7 @@ function boostify_blocks_enqueue_theme_fonts_in_editor(): void {
 add_action( 'enqueue_block_assets', 'boostify_blocks_enqueue_theme_fonts_in_editor' );
 
 /**
- * Emits `--theme-body-font` and `--theme-heading-font` on the frontend so
+ * Expose the theme font families, weights and body size on the frontend so
  * blocks referencing those CSS variables match the block editor canvas.
  */
 function boostify_blocks_get_theme_frontend_typography_css(): string {
@@ -441,11 +448,21 @@ function boostify_blocks_get_theme_frontend_typography_css(): string {
         return '';
     }
 
-    return sprintf(
-        ":root {\n\t--theme-body-font: %s;\n\t--theme-heading-font: %s;\n}",
+    $css = sprintf(
+        ":root {\n\t--theme-body-font: %s;\n\t--theme-heading-font: %s;",
         $ctx['body_font_css'],
         $ctx['heading_font_css']
     );
+    if ( function_exists( 'woostify_options' ) ) {
+        $body_size = (int) ( $ctx['opts']['body_font_size'] ?? 0 );
+        if ( $body_size > 0 ) {
+            $css .= "\n\t--theme-body-font-size: {$body_size}px;";
+        }
+        $css .= "\n\t--theme-body-font-weight: {$ctx['body_weight']};";
+        $css .= "\n\t--theme-heading-font-weight: {$ctx['heading_weight']};";
+    }
+
+    return $css . "\n}";
 }
 
 /**
@@ -465,12 +482,14 @@ function boostify_blocks_get_theme_editor_typography_css() {
     $heading_font = $ctx['heading_font_css'];
 
     $body_size      = ! empty( $opts['body_font_size'] ) ? intval( $opts['body_font_size'] ) : 14;
-    $body_weight    = ! empty( $opts['body_font_weight'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['body_font_weight'] ) : '400';
+    $body_weight    = $ctx['body_weight'];
     $body_lh        = ! empty( $opts['body_line_height'] ) ? ( is_numeric( $opts['body_line_height'] ) ? $opts['body_line_height'] . 'px' : boostify_blocks_sanitize_css_font_value( (string) $opts['body_line_height'] ) ) : '28px';
-    $body_transform = ! empty( $opts['body_font_transform'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['body_font_transform'] ) : 'none';
-    $text_color     = ! empty( $opts['text_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['text_color'] ) : '#474747';
+    $body_transform   = ! empty( $opts['body_font_transform'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['body_font_transform'] ) : 'none';
+    $text_color       = ! empty( $opts['text_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['text_color'] ) : '#474747';
+    $link_color       = ! empty( $opts['accent_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['accent_color'] ) : '#2b2b2b';
+    $link_hover_color = ! empty( $opts['link_hover_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['link_hover_color'] ) : '#1346af';
 
-    $heading_weight    = ! empty( $opts['heading_font_weight'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['heading_font_weight'] ) : '600';
+    $heading_weight    = $ctx['heading_weight'];
     $heading_lh        = ! empty( $opts['heading_line_height'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['heading_line_height'] ) : '1.5';
     $heading_transform = ! empty( $opts['heading_font_transform'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['heading_font_transform'] ) : 'none';
     $heading_color     = ! empty( $opts['heading_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['heading_color'] ) : '#2b2b2b';
@@ -490,6 +509,8 @@ function boostify_blocks_get_theme_editor_typography_css() {
         --theme-body-line-height: {$body_lh};
         --theme-body-transform: {$body_transform};
         --theme-body-color: {$text_color};
+        --theme-link-color: {$link_color};
+        --theme-link-hover-color: {$link_hover_color};
         --theme-heading-font: {$heading_font};
         --theme-heading-font-weight: {$heading_weight};
         --theme-heading-line-height: {$heading_lh};

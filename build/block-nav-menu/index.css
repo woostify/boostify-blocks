@@ -1,17 +1,2 @@
-/*!**********************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/components/controls/MySpacingSizesControl/styles.scss ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************/
-.MySpacingSizesControl .components-base-control__field {
-  margin-bottom: 0;
-}
-/*!*******************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/block-nav-menu/editor.scss ***!
-  \*******************************************************************************************************************************************************************************************************************************************************/
-.wp-block-boostify-blocks-nav-menu .components-placeholder {
-  min-height: 120px;
-}
-.wp-block-boostify-blocks-nav-menu .wcb-nav-menu__link {
-  cursor: default;
-}
-
-/*# sourceMappingURL=index.css.map*/
+.MySpacingSizesControl .components-base-control__field{margin-bottom:0}
+.wp-block-boostify-blocks-nav-menu .components-placeholder{min-height:120px}.wp-block-boostify-blocks-nav-menu .wcb-nav-menu__link{cursor:default}
