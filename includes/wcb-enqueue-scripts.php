@@ -193,7 +193,7 @@ add_action( 'enqueue_block_editor_assets', function() {
     // Store Builder context (Woostify Pro): which template type is being edited.
     // Context blocks (single product, shop...) are only offered in the inserter
     // of the matching template type. See src/utils/storeBuilderContext.ts.
-    $editor_post    = get_post();
+    $editor_post   = get_post();
     $editor_context = array(
         'postType'     => $editor_post ? $editor_post->post_type : '',
         'templateType' => ( $editor_post && 'wst_template' === $editor_post->post_type ) ? (string) get_post_meta( $editor_post->ID, '_wst_type', true ) : '',
@@ -481,8 +481,10 @@ function boostify_blocks_get_theme_editor_typography_css() {
     $body_size      = ! empty( $opts['body_font_size'] ) ? intval( $opts['body_font_size'] ) : 14;
     $body_weight    = $ctx['body_weight'];
     $body_lh        = ! empty( $opts['body_line_height'] ) ? ( is_numeric( $opts['body_line_height'] ) ? $opts['body_line_height'] . 'px' : boostify_blocks_sanitize_css_font_value( (string) $opts['body_line_height'] ) ) : '28px';
-    $body_transform = ! empty( $opts['body_font_transform'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['body_font_transform'] ) : 'none';
-    $text_color     = ! empty( $opts['text_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['text_color'] ) : '#474747';
+    $body_transform   = ! empty( $opts['body_font_transform'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['body_font_transform'] ) : 'none';
+    $text_color       = ! empty( $opts['text_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['text_color'] ) : '#474747';
+    $link_color       = ! empty( $opts['accent_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['accent_color'] ) : '#2b2b2b';
+    $link_hover_color = ! empty( $opts['link_hover_color'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['link_hover_color'] ) : '#1346af';
 
     $heading_weight    = $ctx['heading_weight'];
     $heading_lh        = ! empty( $opts['heading_line_height'] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts['heading_line_height'] ) : '1.5';
@@ -504,6 +506,8 @@ function boostify_blocks_get_theme_editor_typography_css() {
         --theme-body-line-height: {$body_lh};
         --theme-body-transform: {$body_transform};
         --theme-body-color: {$text_color};
+        --theme-link-color: {$link_color};
+        --theme-link-hover-color: {$link_hover_color};
         --theme-heading-font: {$heading_font};
         --theme-heading-font-weight: {$heading_weight};
         --theme-heading-line-height: {$heading_lh};

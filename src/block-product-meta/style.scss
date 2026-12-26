@@ -1,0 +1,49 @@
+$justify: (
+	left: flex-start,
+	center: center,
+	right: flex-end,
+);
+
+@mixin wcb-product-meta-align($device) {
+	@each $alignment, $position in $justify {
+		.wp-block-boostify-blocks-product-meta.wcb-product-meta-#{$device}-#{$alignment} {
+			text-align: $alignment;
+
+			.product_meta {
+				justify-content: $position;
+			}
+		}
+	}
+}
+
+.wp-block-boostify-blocks-product-meta {
+
+	.product_meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 5px 20px;
+		// The theme adds a top margin; the Dimension panel owns it here.
+		margin: 0;
+	}
+
+	&.wcb-product-meta-layout-stacked .product_meta {
+		flex-flow: column nowrap;
+	}
+
+	// The block's toggles decide what is shown, not the Customizer, which hides
+	// items with body classes (.hid-skus, .hid-categories, .hid-tags).
+	&.wcb-product-meta-layout-stacked .product_meta > span,
+	&.wcb-product-meta-layout-inline .product_meta > span {
+		display: block;
+	}
+}
+
+@include wcb-product-meta-align(desktop);
+
+@media (max-width: 1024px) {
+	@include wcb-product-meta-align(tablet);
+}
+
+@media (max-width: 767px) {
+	@include wcb-product-meta-align(mobile);
+}
