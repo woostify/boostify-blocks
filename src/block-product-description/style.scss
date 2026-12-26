@@ -1,0 +1,41 @@
+@each $alignment in left, center, right {
+	.wp-block-boostify-blocks-product-description.wcb-product-description-desktop-#{$alignment} {
+		text-align: $alignment;
+	}
+}
+
+@media (max-width: 1024px) {
+	@each $alignment in left, center, right {
+		.wp-block-boostify-blocks-product-description.wcb-product-description-tablet-#{$alignment} {
+			text-align: $alignment;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	@each $alignment in left, center, right {
+		.wp-block-boostify-blocks-product-description.wcb-product-description-mobile-#{$alignment} {
+			text-align: $alignment;
+		}
+	}
+}
+
+.wcb-product-description__content {
+	overflow-wrap: break-word;
+
+	// Contain floated images (alignleft / alignright) inside the block.
+	&::after {
+		content: "";
+		display: table;
+		clear: both;
+	}
+
+	// The Dimension panel owns the space around the block.
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
