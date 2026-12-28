@@ -46,6 +46,12 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		isNew: true,
 		demoSlug: "product-title",
 	},
+	"boostify-blocks/product-compare-button": {
+		cat: "Content",
+		icon: "lni-shuffle",
+		isNew: true,
+		demoSlug: "product-compare-button",
+	},
 	"boostify-blocks/buttons": {
 		cat: "Content",
 		icon: "lni-page-break",
