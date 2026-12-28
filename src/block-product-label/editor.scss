@@ -1,0 +1,6 @@
+// The shape picker: nine icons in rows of five. !important: Tailwind's own
+// utilities (`flex`) carry it.
+.wcb-product-label-shapes {
+	display: grid !important;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
