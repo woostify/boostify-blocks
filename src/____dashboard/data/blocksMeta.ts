@@ -18,6 +18,12 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		icon: "heading",
 		demoSlug: "heading",
 	},
+	"boostify-blocks/breadcrumb": {
+		cat: "Content",
+		icon: "lni-angle-double-right",
+		isNew: true,
+		demoSlug: "breadcrumb",
+	},
 	"boostify-blocks/posts-grid": {
 		cat: "Content",
 		icon: "lni-grid-alt",
