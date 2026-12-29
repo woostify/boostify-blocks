@@ -1,0 +1,29 @@
+.wp-block-boostify-blocks-archive-description {
+	.wcb-archive-description__content {
+		font-size: var(--theme-body-font-size, inherit);
+		font-weight: var(--theme-body-font-weight, inherit);
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.wcb-archive-description__placeholder {
+		margin: 0;
+	}
+}
+
+// Match Woostify's storefront default link colors in the iframed block editor
+// without overriding custom Link colors or non-Woostify themes' link styles.
+:where(.editor-styles-wrapper) .wp-block-boostify-blocks-archive-description .wcb-archive-description__content a {
+	color: var(--theme-link-color, revert);
+	transition-duration: 0.3s;
+}
+
+:where(.editor-styles-wrapper) .wp-block-boostify-blocks-archive-description .wcb-archive-description__content a:is(:hover, :focus-visible) {
+	color: var(--theme-link-hover-color, revert);
+}
