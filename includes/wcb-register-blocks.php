@@ -10,6 +10,7 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-posts-gri
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-products.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/woo/wcb-product-context.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-sort.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-archive-title.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-archive-description.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-label.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-tabs.php';
@@ -78,6 +79,13 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 [
                     'render_callback' => 'boostify_blocks_render_sort',
                     'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/sort'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-archive-title',
+                [
+                    'render_callback' => 'boostify_blocks_render_archive_title',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/archive-title'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
                 ]
             );
             register_block_type(
