@@ -318,3 +318,9 @@
 		@apply text-white;
 	}
 }
+
+// WordPress 7.2 styles the settings sidebar's tabs in a CSS @layer: any reset
+// outside a layer (ours, other plugins') wins and removes their padding.
+.editor-sidebar__panel-tabs [role="tab"] {
+	padding: 0 16px;
+}
