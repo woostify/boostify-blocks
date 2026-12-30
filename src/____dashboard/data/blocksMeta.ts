@@ -18,6 +18,12 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		icon: "heading",
 		demoSlug: "heading",
 	},
+	"boostify-blocks/breadcrumb": {
+		cat: "Content",
+		icon: "lni-angle-double-right",
+		isNew: true,
+		demoSlug: "breadcrumb",
+	},
 	"boostify-blocks/posts-grid": {
 		cat: "Content",
 		icon: "lni-grid-alt",
@@ -39,6 +45,18 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		icon: "lni-folder",
 		isNew: true,
 		demoSlug: "product-categories",
+	},
+	"boostify-blocks/archive-title": {
+		cat: "Content",
+		icon: "lni-text-format",
+		isNew: true,
+		demoSlug: "archive-title",
+	},
+	"boostify-blocks/archive-description": {
+		cat: "Content",
+		icon: "lni-text-align-left",
+		isNew: true,
+		demoSlug: "archive-description",
 	},
 	"boostify-blocks/product-title": {
 		cat: "Content",
