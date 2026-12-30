@@ -122,7 +122,15 @@ if ( ! empty( $attr['labelBlock'] ) ) {
 }
 WCB_Block_Helper::add_responsive_css( $css, $label, 'color', $variations['labelColor'] ?? '' );
 WCB_Block_Helper::add_responsive_css( $css, $label . ' label', 'color', $variations['labelColor'] ?? '' );
-WCB_Block_Helper::add_responsive_css( $css, $select, 'border-color', $variations['selectBorderColor'] ?? '' );
+// Swatches replace the select: Woostify Pro's, and the outline of the Variation
+// Swatches for WooCommerce plugin (form: wins over the plugin's own color).
+foreach ( array(
+	$select,
+	$selector . ' table.variations .woostify-variation-swatches .swatch.selected',
+	'body ' . $selector . ' form.cart.variations_form table.variations .tawcvs-swatches .swatch.selected::before',
+) as $option ) {
+	WCB_Block_Helper::add_responsive_css( $css, $option, 'border-color', $variations['selectBorderColor'] ?? '' );
+}
 WCB_Block_Helper::add_responsive_css( $css, $select, 'border-radius', $variations['selectRadius'] ?? array() );
 WCB_Block_Helper::add_responsive_css( $css, $selector . ' table.variations th', 'padding-bottom', $variations['gap'] ?? array() );
 WCB_Block_Helper::add_responsive_css( $css, $selector . ' table.variations td', 'padding-bottom', $variations['gap'] ?? array() );

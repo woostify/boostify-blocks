@@ -67,6 +67,17 @@ function boostify_blocks_add_to_cart_preview_html( $html ) {
 		$html
 	) ?? $html;
 
+	// Swatches: show the selected state when the product has no default option.
+	$html = preg_replace_callback(
+		'/<div class="woostify-variation-swatches .*?<\/div>/s',
+		static function ( $swatches ) {
+			return preg_match( '/class="swatch [^"]*\bselected"/', $swatches[0] )
+				? $swatches[0]
+				: preg_replace( '/class="swatch /', 'class="swatch selected ', $swatches[0], 1 );
+		},
+		$html
+	) ?? $html;
+
 	// Stock progress bar: its width is set by the script.
 	return preg_replace( '/(stock-progress-bar" data-number="(\d+)")/', '$1 style="width:$2%"', $html ) ?? $html;
 }
@@ -92,6 +103,7 @@ function boostify_blocks_product_add_to_cart_editor_css() {
 			'buy-now-button'    => 'Woostify_Buy_Now_Button',
 			'countdown-urgency' => 'Woostify_Countdown_Urgency',
 			'size-guide'        => 'Woostify_Size_Guide',
+			'variation-swatches' => 'Woostify_Variation_Swatches',
 		) as $module => $class ) {
 			if ( class_exists( $class ) ) {
 				wp_enqueue_style( 'woostify-' . $module, WOOSTIFY_PRO_MODULES_URI . "woocommerce/{$module}/css/style.css", array(), WOOSTIFY_PRO_VERSION );
@@ -134,6 +146,8 @@ function boostify_blocks_product_add_to_cart_editor_css() {
 			. 'color:' . $color( 'shop_single_color_button_buynow', 'button_text_color' ),
 		"$root .woostify-svg-icon"          => 'display:inline-flex;align-self:center',
 		"$root .woostify-svg-icon svg"      => 'display:block;width:14px;height:14px;fill:currentColor',
+		// The icons' paths have a black fill of their own.
+		"$root .woostify-svg-icon svg path" => 'fill:currentColor',
 		"$root .quantity .product-qty"      => 'position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;width:40px',
 		"$root .quantity .product-qty svg"  => 'width:15px;height:15px',
 		"$root .quantity [data-qty=minus]"  => 'left:0',
@@ -158,6 +172,13 @@ function boostify_blocks_product_add_to_cart_editor_css() {
 		// Shown by WooCommerce's script once an option is chosen.
 		"$root .variations .reset_variations" => 'display:none',
 	);
+	if ( class_exists( 'Woostify_Variation_Swatches' ) ) {
+		$swatch_size = absint( get_option( 'woostify_variation_swatches_size', 34 ) );
+		// The select these swatches replace, not the one of another swatches plugin.
+		$css[ "$root .variation-selector.hidden:has(+ .woostify-variation-swatches)" ] = 'display:none';
+		$css[ "$root .woostify-variation-swatches .swatch" ]       = "min-width:{$swatch_size}px;min-height:{$swatch_size}px";
+		$css[ "$root .woostify-variation-swatches .swatch-image" ] = "width:{$swatch_size}px;height:{$swatch_size}px";
+	}
 	$output = '';
 	foreach ( $css as $selector => $rules ) {
 		$output .= $selector . '{' . $rules . '}';

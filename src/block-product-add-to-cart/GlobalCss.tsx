@@ -11,8 +11,10 @@ import type { AddToCartBorder, ProductAddToCartAttributes } from "./types";
 /** Mirrors $add_border in frontend.css.php. */
 function getBorderCss(
 	className: string,
-	{ borderStyle, borderWidth, borderColor }: Partial<AddToCartBorder> = {},
+	border?: Partial<AddToCartBorder> | null,
 ): CSSObject {
+	// A reset attribute is null.
+	const { borderStyle, borderWidth, borderColor } = border ?? {};
 	if (borderStyle === "none") {
 		return { [className]: { borderStyle } };
 	}
@@ -62,6 +64,12 @@ export default function GlobalCss({
 	const quantityEl = `body ${selector} .quantity`;
 	const label = `${selector} table.variations th.label`;
 	const select = `${selector} table.variations select`;
+	// Swatches replace the select: Woostify Pro's, and the outline of the Variation
+	// Swatches for WooCommerce plugin (form: wins over the plugin's own color).
+	const selectedSwatch = [
+		`${selector} table.variations .woostify-variation-swatches .swatch.selected`,
+		`body ${selector} form.cart.variations_form table.variations .tawcvs-swatches .swatch.selected::before`,
+	].join(", ");
 	const {
 		styles_button: style,
 		styles_quantity: quantity,
@@ -189,7 +197,7 @@ export default function GlobalCss({
 					[`${label}, ${label} label`]: {
 						color: variations?.labelColor || undefined,
 					},
-					[select]: {
+					[`${select}, ${selectedSwatch}`]: {
 						borderColor: variations?.selectBorderColor || undefined,
 					},
 				},
