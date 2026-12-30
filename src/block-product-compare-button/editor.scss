@@ -1,0 +1,30 @@
+// The editor does not load Woostify Pro's compare stylesheet: keep the preview
+// button the same as on the site. :where() keeps these defaults weaker than the
+// block's own styles (GlobalCss.tsx).
+:where(.editor-styles-wrapper .wp-block-boostify-blocks-product-compare-button) .wcb-compare-button__button {
+	color: #333;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+:where(.editor-styles-wrapper .wp-block-boostify-blocks-product-compare-button) .wcb-compare-button__button:where(.active) {
+	color: #4644b7;
+}
+
+// Full width, so the alignment of the button inside shows.
+.wp-block-boostify-blocks-product-compare-button > .components-disabled {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+// Woostify's icons carry their own black fill.
+:where(.editor-styles-wrapper .wp-block-boostify-blocks-product-compare-button) .wcb-compare-button__icon {
+
+	:where(svg, svg path) {
+		fill: currentcolor;
+	}
+
+	:where(.woostify-svg-icon) {
+		display: inline-flex;
+	}
+}

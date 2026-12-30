@@ -149,8 +149,20 @@ const classes: {
 		C: React.lazy(() => import("../block-product-categories/GlobalCss")),
 	},
 	{
+		D: ".wcb-archive-title__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-archive-title/GlobalCss")),
+	},
+	{
+		D: ".wcb-archive-description__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-archive-description/GlobalCss")),
+	},
+	{
 		D: ".wcb-product-title__wrap.wcb-update-div",
 		C: React.lazy(() => import("../block-product-title/GlobalCss")),
+	},
+	{
+		D: ".wcb-breadcrumb__wrap.wcb-update-div",
+		C: React.lazy(() => import("../block-breadcrumb/GlobalCss")),
 	},
 ];
 declare global {

@@ -5070,8 +5070,17 @@ const classes = [{
   D: ".wcb-product-categories__wrap.wcb-update-div",
   C: react__WEBPACK_IMPORTED_MODULE_0___default().lazy(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_color-rgba_index_mjs"), __webpack_require__.e("vendors-node_modules_heroicons_react_24_outline_ChevronDownIcon_js-node_modules_heroicons_rea-1da48b"), __webpack_require__.e("src_block-product-categories_GlobalCss_tsx")]).then(__webpack_require__.bind(__webpack_require__, /*! ../block-product-categories/GlobalCss */ "./src/block-product-categories/GlobalCss.tsx")))
 }, {
+  D: ".wcb-archive-title__wrap.wcb-update-div",
+  C: react__WEBPACK_IMPORTED_MODULE_0___default().lazy(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_color-rgba_index_mjs"), __webpack_require__.e("vendors-node_modules_heroicons_react_24_outline_ChevronDownIcon_js-node_modules_heroicons_rea-1da48b"), __webpack_require__.e("src_block-archive-title_GlobalCss_tsx")]).then(__webpack_require__.bind(__webpack_require__, /*! ../block-archive-title/GlobalCss */ "./src/block-archive-title/GlobalCss.tsx")))
+}, {
+  D: ".wcb-archive-description__wrap.wcb-update-div",
+  C: react__WEBPACK_IMPORTED_MODULE_0___default().lazy(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_color-rgba_index_mjs"), __webpack_require__.e("vendors-node_modules_heroicons_react_24_outline_ChevronDownIcon_js-node_modules_heroicons_rea-1da48b"), __webpack_require__.e("src_block-archive-description_GlobalCss_tsx")]).then(__webpack_require__.bind(__webpack_require__, /*! ../block-archive-description/GlobalCss */ "./src/block-archive-description/GlobalCss.tsx")))
+}, {
   D: ".wcb-product-title__wrap.wcb-update-div",
   C: react__WEBPACK_IMPORTED_MODULE_0___default().lazy(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_color-rgba_index_mjs"), __webpack_require__.e("vendors-node_modules_heroicons_react_24_outline_ChevronDownIcon_js-node_modules_heroicons_rea-1da48b"), __webpack_require__.e("src_block-product-title_GlobalCss_tsx")]).then(__webpack_require__.bind(__webpack_require__, /*! ../block-product-title/GlobalCss */ "./src/block-product-title/GlobalCss.tsx")))
+}, {
+  D: ".wcb-breadcrumb__wrap.wcb-update-div",
+  C: react__WEBPACK_IMPORTED_MODULE_0___default().lazy(() => Promise.all(/*! import() */[__webpack_require__.e("vendors-node_modules_color-rgba_index_mjs"), __webpack_require__.e("vendors-node_modules_heroicons_react_24_outline_ChevronDownIcon_js-node_modules_heroicons_rea-1da48b"), __webpack_require__.e("src_block-breadcrumb_GlobalCss_tsx")]).then(__webpack_require__.bind(__webpack_require__, /*! ../block-breadcrumb/GlobalCss */ "./src/block-breadcrumb/GlobalCss.tsx")))
 }];
 /**
  * When CSS is already loaded (either via static file or server-side inline CSS in <head>),

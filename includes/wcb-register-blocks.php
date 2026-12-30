@@ -9,6 +9,9 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-editor-defaults.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-posts-grid.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-products.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/woo/wcb-product-context.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-archive-title.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-archive-description.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-label.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-tabs.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-stock.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-block-nav-menu.php';
@@ -20,6 +23,8 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-categor
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-meta.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-title.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-add-to-cart.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-breadcrumb.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-compare-button.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-ajax-for-block-form.php';
 // 
 
@@ -69,6 +74,27 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
         // common - not deactive
 
         if (defined('WC_PLUGIN_FILE')) :
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-archive-title',
+                [
+                    'render_callback' => 'boostify_blocks_render_archive_title',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/archive-title'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-archive-description',
+                [
+                    'render_callback' => 'boostify_blocks_render_archive_description',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/archive-description'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+            register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-label',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_label',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-label'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
             register_block_type(
                 BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-tabs',
                 [
@@ -130,6 +156,13 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 [
                     'render_callback' => 'boostify_blocks_render_product_add_to_cart',
                     'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-add-to-cart'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+             register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-compare-button',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_compare_button',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-compare-button'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
                 ]
             );
             register_block_type(
@@ -233,6 +266,14 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 ]
             );
         endif;
+
+        register_block_type(
+            BOOSTIFY_BLOCKS_BUILD_PATH . '/block-breadcrumb',
+            [
+                'render_callback' => 'boostify_blocks_render_breadcrumb',
+                'ancestor'        => ( ( $boostify_blocks_enable_disable['boostify-blocks/breadcrumb'] ?? '' ) !== 'disabled' ) ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+            ]
+        );
 
         register_block_type(
             BOOSTIFY_BLOCKS_BUILD_PATH . '/block-heading',

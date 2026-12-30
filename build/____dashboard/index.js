@@ -6066,6 +6066,12 @@ const BLOCK_META = {
     icon: "heading",
     demoSlug: "heading"
   },
+  "boostify-blocks/breadcrumb": {
+    cat: "Content",
+    icon: "lni-angle-double-right",
+    isNew: true,
+    demoSlug: "breadcrumb"
+  },
   "boostify-blocks/posts-grid": {
     cat: "Content",
     icon: "lni-grid-alt",
@@ -6088,11 +6094,29 @@ const BLOCK_META = {
     isNew: true,
     demoSlug: "product-categories"
   },
+  "boostify-blocks/archive-title": {
+    cat: "Content",
+    icon: "lni-text-format",
+    isNew: true,
+    demoSlug: "archive-title"
+  },
+  "boostify-blocks/archive-description": {
+    cat: "Content",
+    icon: "lni-text-align-left",
+    isNew: true,
+    demoSlug: "archive-description"
+  },
   "boostify-blocks/product-title": {
     cat: "Content",
     icon: "lni-tag",
     isNew: true,
     demoSlug: "product-title"
+  },
+  "boostify-blocks/product-compare-button": {
+    cat: "Content",
+    icon: "lni-shuffle",
+    isNew: true,
+    demoSlug: "product-compare-button"
   },
   "boostify-blocks/buttons": {
     cat: "Content",
