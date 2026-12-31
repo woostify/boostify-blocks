@@ -46,6 +46,12 @@ export const BLOCK_META: Record<string, BlockMetaEntry> = {
 		isNew: true,
 		demoSlug: "product-categories",
 	},
+	"boostify-blocks/sort": {
+		cat: "Content",
+		icon: "lni-sort-amount-dsc",
+		isNew: true,
+		demoSlug: "sort",
+	},
 	"boostify-blocks/archive-title": {
 		cat: "Content",
 		icon: "lni-text-format",
