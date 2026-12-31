@@ -498,6 +498,18 @@ function boostify_blocks_get_theme_editor_typography_css() {
     $h5_size = ! empty( $opts['heading_h5_font_size'] ) ? intval( $opts['heading_h5_font_size'] ) : 26;
     $h6_size = ! empty( $opts['heading_h6_font_size'] ) ? intval( $opts['heading_h6_font_size'] ) : 18;
 
+    // Buttons: left out when not set, so blocks fall back to their own default.
+    $button_css = '';
+    if ( isset( $opts['buttons_border_radius'] ) && is_numeric( $opts['buttons_border_radius'] ) ) {
+        $button_css .= '--theme-button-radius: ' . (int) $opts['buttons_border_radius'] . 'px;';
+    }
+    foreach ( array( 'button_text_color' => 'color', 'button_background_color' => 'background' ) as $option => $name ) {
+        $value = ! empty( $opts[ $option ] ) ? boostify_blocks_sanitize_css_font_value( (string) $opts[ $option ] ) : '';
+        if ( '' !== $value ) {
+            $button_css .= "--theme-button-{$name}: {$value};";
+        }
+    }
+
     return "
     :root, .editor-styles-wrapper {
         --theme-body-font: {$body_font};
@@ -519,6 +531,7 @@ function boostify_blocks_get_theme_editor_typography_css() {
         --theme-h4-font-size: {$h4_size}px;
         --theme-h5-font-size: {$h5_size}px;
         --theme-h6-font-size: {$h6_size}px;
+        {$button_css}
     }
     ";
 }
