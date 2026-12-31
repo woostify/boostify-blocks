@@ -152,6 +152,11 @@ function boostify_blocks_render_product_sticky_add_to_cart( $attributes, $conten
 	$position  = 'top' === ( $attributes['position'] ?? '' ) ? 'top' : 'bottom';
 	$trigger   = 'scroll' === ( $attributes['trigger'] ?? '' ) ? 'scroll' : 'form';
 	$classes   = array( 'wcb-sticky-atc--' . $position );
+	// Woostify's script adds minus and plus buttons to the quantity. The styles need
+	// to know in the editor too, where that script does not run.
+	if ( 'woostify' === get_template() ) {
+		$classes[] = 'wcb-sticky-atc--qty-buttons';
+	}
 	$unique_id = $attributes['uniqueId'] ?? '';
 	if ( is_string( $unique_id ) && preg_match( '/^wcb-[a-z0-9-]+$/D', $unique_id ) ) {
 		$classes[] = $unique_id;

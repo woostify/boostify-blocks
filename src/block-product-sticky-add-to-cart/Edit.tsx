@@ -53,7 +53,7 @@ export default function Edit({
 		attributes.uniqueId,
 		setAttributes,
 	);
-	// Styles are applied in the editor; the server only needs the content settings.
+	// Styles are applied in the editor; the server only needs the markup settings.
 	const {
 		position,
 		showImage,
@@ -112,6 +112,7 @@ export default function Edit({
 							key={productId}
 							block={metadata.name}
 							attributes={{
+								position,
 								showImage,
 								showTitle,
 								showRating,

@@ -31,7 +31,8 @@ $button = is_array( $attr['styles_button'] ?? null ) ? $attr['styles_button'] : 
 
 $z_index = $bar['zIndex'] ?? '';
 if ( is_numeric( $z_index ) ) {
-	WCB_Block_Helper::add_responsive_css( $css, $selector, 'z-index', (string) (int) $z_index );
+	// An integer, set directly: generate_css() drops the string '0'.
+	$css['desktop'][ $selector ]['z-index'] = (int) $z_index;
 }
 WCB_Block_Helper::add_responsive_css( $css, $bar_el, 'background-color', $bar['backgroundColor'] ?? '' );
 WCB_Block_Helper::add_dimension_css( $css, 'body ' . $bar_el, 'padding', $bar['padding'] ?? array(), true );

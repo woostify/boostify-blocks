@@ -1,6 +1,7 @@
 // The bar is hidden until public/js/sticky-add-to-cart/wcb-sticky-add-to-cart-view.js
 // adds .is-visible. Without that script the bar stays hidden.
 $duration: 0.3s;
+$control-height: 50px;
 
 .wp-block-boostify-blocks-product-sticky-add-to-cart {
 	position: fixed;
@@ -121,20 +122,59 @@ $duration: 0.3s;
 		gap: 8px;
 		margin: 0;
 
+		// Sizes are set here, not left to the theme: the editor does not load the
+		// theme's styles, so the bar would have another size there.
 		.quantity {
+			position: relative;
+			display: inline-flex;
+			flex: none;
+			align-items: center;
+			box-sizing: border-box;
+			width: auto;
+			height: $control-height;
 			margin: 0;
 		}
 
-		.qty {
+		.quantity .qty {
+			box-sizing: border-box;
 			width: 4em;
+			height: 100%;
+			min-height: 0;
+			margin: 0;
+			padding: 0 8px;
+			font-size: 16px;
+			line-height: normal;
+			text-align: center;
 		}
 	}
 
-	.wcb-sticky-atc__button {
+	// Woostify lays a minus and a plus button over the sides of the input.
+	&.wcb-sticky-atc--qty-buttons .wcb-sticky-atc__form {
+		.quantity {
+			width: 170px;
+			overflow: hidden;
+			background-color: #fff;
+		}
+
+		.quantity .qty {
+			width: 100%;
+			padding: 0 40px;
+			border: 0;
+			border-radius: 0;
+			background-color: transparent;
+			box-shadow: none;
+			appearance: textfield;
+		}
+	}
+
+	.button.wcb-sticky-atc__button {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		box-sizing: border-box;
+		min-height: $control-height;
 		margin: 0;
+		padding: 0.35em 1.5em;
 		white-space: nowrap;
 
 		&.disabled {
@@ -183,25 +223,24 @@ body.wcb-sticky-atc-has-bottom-bar {
 			display: none;
 		}
 
-		.wcb-sticky-atc__form .qty {
+		.wcb-sticky-atc__form .quantity .qty {
 			width: 3em;
 		}
 
-		// Themes may give the quantity a wide fixed width (Woostify: 170px),
-		// which leaves no room for the title and price.
-		.wcb-sticky-atc__form .quantity {
-			max-width: 90px;
-		}
+		// Leaves room for the title and price.
+		&.wcb-sticky-atc--qty-buttons .wcb-sticky-atc__form {
+			.quantity {
+				width: 90px;
+			}
 
-		// Woostify's minus and plus buttons, laid over the sides of the input.
-		.wcb-sticky-atc__form .quantity .product-qty {
-			width: 28px;
-		}
+			.quantity .product-qty {
+				width: 28px;
+			}
 
-		.wcb-sticky-atc__form .product-qty ~ .qty {
-			width: 100%;
-			padding-right: 28px;
-			padding-left: 28px;
+			.quantity .qty {
+				width: 100%;
+				padding: 0 28px;
+			}
 		}
 	}
 }

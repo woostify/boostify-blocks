@@ -1,1 +1,26 @@
-.wp-block-boostify-blocks-archive-title,.editor-styles-wrapper .wp-block-boostify-blocks-archive-title{margin-block:0}:is(h1,h2,h3,h4,h5,h6).wp-block-boostify-blocks-archive-title,.editor-styles-wrapper :is(h1,h2,h3,h4,h5,h6).wp-block-boostify-blocks-archive-title{font-weight:var(--theme-heading-font-weight, revert)}:is(p,div,span).wp-block-boostify-blocks-archive-title{font-weight:var(--theme-body-font-weight, inherit)}:is(p,div).wp-block-boostify-blocks-archive-title{font-size:var(--theme-body-font-size, inherit)}span.wp-block-boostify-blocks-archive-title{font-size:inherit}
+/*!***********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/block-archive-title/style.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************/
+.wp-block-boostify-blocks-archive-title,
+.editor-styles-wrapper .wp-block-boostify-blocks-archive-title {
+  margin-block: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6).wp-block-boostify-blocks-archive-title,
+.editor-styles-wrapper :is(h1, h2, h3, h4, h5, h6).wp-block-boostify-blocks-archive-title {
+  font-weight: var(--theme-heading-font-weight, revert);
+}
+
+:is(p, div, span).wp-block-boostify-blocks-archive-title {
+  font-weight: var(--theme-body-font-weight, inherit);
+}
+
+:is(p, div).wp-block-boostify-blocks-archive-title {
+  font-size: var(--theme-body-font-size, inherit);
+}
+
+span.wp-block-boostify-blocks-archive-title {
+  font-size: inherit;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

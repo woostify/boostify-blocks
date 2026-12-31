@@ -159,12 +159,21 @@
 					behavior: prefersReducedMotion() ? "auto" : "smooth",
 					block: "center",
 				});
-				var field = productForm.querySelector(
+				// Swatches hide the select they replace, and a hidden field takes no focus.
+				var fields = productForm.querySelectorAll(
 					'select:not([disabled]), input:not([type="hidden"]):not([disabled])',
 				);
-				if (field) {
-					field.focus({ preventScroll: true });
+				var target = null;
+				for (var i = 0; i < fields.length && !target; i++) {
+					if (fields[i].offsetWidth > 0) {
+						target = fields[i];
+					}
 				}
+				if (!target) {
+					target = productForm;
+					target.setAttribute("tabindex", "-1");
+				}
+				target.focus({ preventScroll: true });
 			});
 		}
 	}
