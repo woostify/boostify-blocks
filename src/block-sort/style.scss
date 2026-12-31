@@ -1,0 +1,70 @@
+.wp-block-boostify-blocks-sort {
+	.wcb-sort__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.wcb-sort__label {
+		margin: 0;
+		font-family: var(--theme-body-font, inherit);
+		font-size: var(--theme-body-font-size, 14px);
+		font-weight: var(--theme-body-font-weight, 400);
+		line-height: 1.4;
+		color: inherit;
+	}
+
+	// Normalize Woostify's storefront `.woocommerce-ordering` margin/border
+	// (including Woostify Pro's `.w-result-filter.site-main .woocommerce-ordering`
+	// at specificity 0,3,0) so Editor and Frontend share an identical box model.
+	.wcb-sort__inner > form.woocommerce-ordering {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		order: unset;
+		position: relative;
+		display: inline-block;
+		max-width: 100%;
+
+		&::after {
+			content: none;
+		}
+	}
+
+	select.orderby {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		min-height: 38px;
+		margin: 0;
+		padding: 6px 32px 6px 12px;
+		font-family: var(--theme-body-font, inherit);
+		font-size: var(--theme-body-font-size, 14px);
+		font-weight: var(--theme-body-font-weight, 400);
+		line-height: 1.4;
+		color: inherit;
+		background-color: #ffffff;
+		border: 1px solid #dddddd;
+		border-radius: 2px;
+		box-sizing: border-box;
+		cursor: pointer;
+		appearance: none;
+		-webkit-appearance: none;
+		-moz-appearance: none;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 10px center;
+		background-size: 12px 12px;
+	}
+
+	.wcb-sort__placeholder {
+		margin: 0;
+	}
+}
+
+// Keep native select crisp in the editor canvas while allowing clicks to select the block.
+:where(.editor-styles-wrapper) .wp-block-boostify-blocks-sort select.orderby {
+	pointer-events: none;
+}
