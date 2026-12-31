@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'wp-blocks'), 'version' => 'f62510ac434d83f62d09');
+<?php return array('dependencies' => array('react', 'wp-blocks'), 'version' => '1f2cba33fb6f8411c253');
