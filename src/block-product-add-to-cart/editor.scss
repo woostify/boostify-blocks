@@ -1,0 +1,6 @@
+// The preview is WooCommerce's form, rendered by the server, without the
+// WooCommerce and Woostify scripts. The theme's styles and what its scripts add
+// come from includes/wcb-render-callback-for-product-add-to-cart.php.
+.editor-styles-wrapper .wp-block-boostify-blocks-product-add-to-cart .quantity .qty {
+	padding-inline: 8px;
+}

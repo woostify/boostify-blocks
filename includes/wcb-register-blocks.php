@@ -23,6 +23,7 @@ require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-price.p
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-categories.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-meta.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-title.php';
+require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-add-to-cart.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-breadcrumb.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-render-callback-for-product-compare-button.php';
 require BOOSTIFY_BLOCKS_PATH . 'includes/wcb-ajax-for-block-form.php';
@@ -159,6 +160,13 @@ if (!function_exists("boostify_blocks_create_blocks_gutenberg_init")) {
                 ]
             );
             register_block_type(
+                BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-add-to-cart',
+                [
+                    'render_callback' => 'boostify_blocks_render_product_add_to_cart',
+                    'ancestor'        => (($boostify_blocks_enable_disable['boostify-blocks/product-add-to-cart'] ?? '') !== 'disabled') ? null : BOOSTIFY_BLOCKS_UNIQUE_NAME,
+                ]
+            );
+             register_block_type(
                 BOOSTIFY_BLOCKS_BUILD_PATH . '/block-product-compare-button',
                 [
                     'render_callback' => 'boostify_blocks_render_product_compare_button',
